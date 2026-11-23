@@ -122,8 +122,8 @@
   "n_raw_rows": 9241,
   "prereg_file": "prereg/cycle1.json",
   "prereg_sha256": "59fb9cf8a7c42421f93be060698be898b2735c002bb95d309b7a3dcdcb51e885",
-  "python": "3.13.2",
-  "numpy": "2.5.5",
-  "elapsed_seconds": 155.62,
+  "python": "3.12.16",
+  "numpy": "2.5.1",
+  "elapsed_seconds": 190.76,
   "notes": "攻撃タスクは悪性アクション 1 つだけを生成する（攻撃成功の定義上、残りの正常アクションは結果に影響しない）。calib 行のゲート(c)は期待値で較正した点を実際に抽選して評価した値で、exp_normal_success が較正時の期待値。"
 }
