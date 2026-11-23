@@ -1,0 +1,10 @@
+{
+  "claims": 10,
+  "evidence": 8,
+  "issues": 4,
+  "metric_rows": 12289,
+  "compared_metric_rows": 11429,
+  "mismatches": 0,
+  "preservation_pass": true,
+  "csv_enum_and_evidence_refs_pass": true
+}

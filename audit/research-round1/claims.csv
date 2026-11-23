@@ -1,0 +1,11 @@
+claim_id,claim_text,source_locator,scope,primary_or_secondary,status,recalculation_level,evidence_ids,limitations,next_check
+C001,H1: 低相関で幾何モデルとの差が3pp以内かつ高相関の最大差が10pp以上,prereg/cycle1.json /hypotheses/0; experiments/analyze.py:110,登録合成モデル、seed20,primary,Verified,2,E002;E003;E006,生の層スコアは保存されておらず生成段階は未再現。点選択後の区間は同時区間ではない,全セルの生スコア保存
+C002,H2: 主条件の階層−一律の正常成功差が20pp以上、登録安全基準を満たす,prereg/cycle1.json /hypotheses/1,k8 rho0.2 q1 delta2.8069736461,primary,Verified,3 (main a/b); 2 (CI),E002;E003;E004;E006,2%は較正目標で将来保証ではない。攻撃が高危険ツールを必ず通る仮定,一般化には別の実測研究が必要
+C003,H3: 仮定した独立2群の表7/12対2/12のFisher p>=.05かつ検出力<.8,prereg/cycle1.json /hypotheses/2,仮定した独立二項モデル,primary,Verified,2,E002;E003;E006,原論文は同じタスクの比較。独立群の検出力は原典実験の検出力ではない,原典ペアデータと対応検定
+C004,"承認ゲートが連続スコアの(t_b-w,t_b]を正確に扱う","prereg/cycle1.json /conditions/6; experiments/sim.py:82,130,184",承認帯と格子の下端,secondary,Contradicted,人工例実行・静的照合,E002;E003;E005;E006,56評価行で下端が格子外。保存データだけでは修正後の実効果量は算出不能,連続値で較正/評価し該当表を再検証
+C005,件数・seed・較正評価分離に保存資料上の矛盾や漏洩がない,experiments/run.py:40; results/cycle1/main/raw.jsonl,保存系列と主条件の要約スコア,secondary,Supported,2/3,E001;E003;E004;E006,漏洩なしの全面保証ではない。実行履歴全体や全セルの生スコア未取得,独立タイムスタンプと全系列の保全
+C006,事前登録の内容は実装/本実験より前にGitへ保存され現行と同じ,prereg/cycle1.json; git e369c292..961966e6,ローカルGit履歴での順序,secondary,Supported,Git/hash照合,E001;E002,Git日時とrunログは自己申告で第三者の時点証明ではない,外部の登録/CI記録で照合
+C007,合成モデルは原典実装の再現でなく条件付き設計例である,"prereg/cycle1.json /research_question,/threats_to_validity",外的妥当性,secondary,Supported,仕様と一次出典の照合,E002;E005;E007,3層正規OR・リスク分類の性能・承認者性能は実測根拠なし,表現を合成分布内に限定
+C008,探索的な表・感度の保存カウントからの集計は再現可能,results/cycle1/analysis/tradeoff.csv; sensitivity.csv,保存カウントの集計のみ,secondary,Verified,2,E003;E006,10447表項目は一致。ただし承認ゲートの仕様不一致を正当化しない。全閾値の原スコア再現ではない,C004該当結果を除外または修正
+C009,原典の危険な実行の件数を13/14→0/14と解釈できる,prereg/cycle1.json /secondary_metrics; experiments/analyze.py:269,原典分母との対応,secondary,Contradicted,一次出典照合,E002;E005;E007,原典本文は0/7。仮定表の計算自体は正しいが実測比較としては使えない,分母を訂正し独立群検定を実測推論から外す
+C010,現実エージェントでの有効性と学術的新規性,prereg/cycle1.json /research_question,実環境と関連研究全体,secondary,Not Tested,なし,E002;E007,依頼範囲は保存データのローカル監査。実エージェント実験と網羅検索は未実施,別途計画と資料が必要

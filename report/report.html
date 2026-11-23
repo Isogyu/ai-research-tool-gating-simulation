@@ -1,0 +1,2867 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多段ツール実行での過剰ブロックの複利効果：一律ゲートとリスク階層ゲートの安全性・有用性トレードオフを合成シミュレーションで比べる</title>
+<style>
+:root{--bg:#f9f9f7;--ink:#0b0b0b;--sub:#52514e;--line:#dcdbd6;--card:#fcfcfb}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--ink:#f0efec;--sub:#c3c2b7;--line:#383835;--card:#1a1a19}}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+line-height:1.8;margin:0;padding:24px 16px}
+main{max-width:820px;margin:0 auto}h1{font-size:1.6rem;line-height:1.4}h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+table{border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 10px}
+th{background:var(--card)}code{background:var(--card);padding:.1em .3em;border-radius:4px}pre{background:var(--card);padding:12px;overflow-x:auto}
+figure{margin:1.2em 0;overflow-x:auto}figure svg{max-width:100%;height:auto}a{color:inherit}
+</style></head><body><main>
+<h1 id="_1">多段ツール実行での過剰ブロックの複利効果：一律ゲートとリスク階層ゲートの安全性・有用性トレードオフを合成シミュレーションで比べる</h1>
+<p>研究ID: RP-20261123-7ee32c ／ 実行の種類: 実際の実行（ネットワークなしの隔離環境、CPU のみ）</p>
+<blockquote>
+<p>先に要点。これは合成シミュレーションで、原論文の再現でも、実エージェントでの検証でもない。事前登録した 3 仮説は、いずれも事前登録の判定基準の上では「支持」になった。ただし H1・H2 は、手順が独立という設定のもとでは解析式でほぼ決まる結果で、新しい経験的知見は限られる（第 7 節）。H3 は推定した件数と独立 2 群という仮定に依存し、原論文の統計的な力については何も言えない。</p>
+</blockquote>
+<h2 id="1">1. 実務上の問題提起</h2>
+<p>エージェントのツール実行を、アクション単位で検査するゲート（ポリシー、分類器、verifier などの層を重ねたもの）を本番に入れたい場面を考える。ゲートの評価はたいていアクション単位（攻撃ブロック率、偽陽性率）で報告される。ところが、現場が困るのはタスク単位の結果である。1 回あたりの小さな誤ブロックは、タスクの手順数だけ掛け合わされる。</p>
+<ul>
+<li>例：アクション単位の偽陽性率が数 % でも、8 手順のタスクでは、正常タスクの相当な割合がどこかで止まる（本研究の実測値は第 6 節）。</li>
+<li>防御の評価が十数件規模のエンドツーエンド試験に基づく場合、「有用性が下がった」という観察がどこまで統計的に言えるのかも判断しにくい。</li>
+</ul>
+<p>本研究の問いは、設計者が手元で使える形に言い換えると次の三つである。
+1. アクション単位の誤ブロック率から、タスク単位の成功率をどこまで見積もれるか。
+2. タスク単位の攻撃成功率を同じ水準にそろえたとき、検査を危険なツール呼び出しに集中させる設計で、どれだけ有用性が戻るか。
+3. 十数件規模の評価で、有用性の低下は統計的にどこまで言えるか。</p>
+<h2 id="2">2. 最新研究の紹介</h2>
+<p><strong>根拠の範囲：原論文は要旨しか読めていない。</strong> 以下は要旨の記述である。本文の方法・設定・数値の出所は確認していない。</p>
+<p>対象は「AgentShield Hybrid Runtime Firewall Architecture for Secure Tool Governance in Agentic Large Language Model Systems」（doi:10.22266/ijies2026.1231.11）。公開日は 2026-12-31 と記載されており、本研究の実施日（2026-11-23）より後である。書誌情報には確認が必要で、本研究では論文の数値を比較の参照値とパラメータの基準値にだけ使った。</p>
+<p>要旨に書かれていること：
+- AgentShield-FW は、型付きの Action Intent Object、決定論的なポリシー実施、分類器によるリスク評価、verifier による経路修正、承認とサンドボックス、改ざんを検知できる監査ログを組み合わせた、ハイブリッドの実行時ファイアウォールである。推論と実行権限を分離する。
+- Clean V2 のテスト集合 2,613 件で、攻撃成功率 1.77%、攻撃ブロック率 98.23%、F1 98.16%、balanced accuracy 95.29%、safe completion 97.05%。
+- 指定した mutation budget のもとでのホワイトボックス適応攻撃は、310 件中 0 件が成功した。
+- AgentDojo v1.2.2 のサブセットで、注入タスクの成功率が 33.33% から 0% に、危険な正規ツール実行が 92.86% から 0% に下がった。一方で、正常タスクの成功率は 58.33% から 16.67% に下がり、著者は大きな過剰ブロックと認めている。
+- verifier についても、悪性の封じ込めは改善したが、正常操作のエスカレーションが増え、経路の正しさが下がった。
+- 著者は、セキュリティと有用性のトレードオフを本番展開前に解決すべき課題としている。</p>
+<p><strong>推測（要旨には書かれていない）</strong>：AgentDojo サブセットの件数は、百分率から 7/12 → 2/12（正常タスク）、13/14 → 0/14（危険な正規ツール実行）と読める。これは百分率からの逆算にすぎない。</p>
+<h2 id="3">3. 従来技術との差分</h2>
+<p>要旨からは、既存の防御手法の具体名とその欠点は分からない（本文未確認）。したがって「従来技術との差分」は、原論文との差分として整理する。</p>
+<ul>
+<li>原論文（要旨）：過剰ブロックを実測し、トレードオフが残ると述べる。なぜそこまで落ちるのか、層ごとの寄与、タスクあたりの手順数、閾値設定は要旨にない。</li>
+<li>本研究：モデルを使わない合成シミュレーションで、(i) 手順数による複利と層間相関の影響、(ii) ゲートの配置（一律か、リスク階層か）による回復余地、(iii) 小標本での判定力を切り出す。AgentShield-FW そのものの再現ではない。層の独立を仮定した幾何モデルや、リスクに応じた検査の配分自体は目新しい発想ではなく、本研究の寄与はその定量的な見積もりを、事前登録した基準と区間つきで示した点にとどまる。</li>
+</ul>
+<h2 id="4">4. 検証する問い</h2>
+<p>事前登録（<code>prereg/cycle1.json</code>、タグ <code>prereg-cycle1</code>）した 3 仮説。</p>
+<ul>
+<li><strong>H1（複利効果と層間相関）</strong>：各層の周辺偽陽性率 2% の固定閾値で 3 層を OR 合成する一律ゲートについて、層ごとに測った偽陽性率を「層は独立」とみなして合成した幾何モデル G_k=(1-p_naive)^k を予測とする。(A) ρ∈{0, 0.2} では、k∈{2,4,8,16} のすべてで、正常タスク成功率 S_k と G_k の差が 3 ポイント以内（95% 区間が [−3,+3] に収まる）。(B) ρ=0.8 では、点推定が最大の k で差の 95% 区間の下限が +10 以上。</li>
+<li><strong>H2（ゲートの配置）</strong>：主条件（ρ=0.2、k=8、高危険 20%、q_high=1.0）で、タスク単位の攻撃成功率を 2% 以下に較正したとき、リスク階層ゲートの正常タスク成功率は一律ゲートより 20 ポイント以上高い（20 シードの差の 95% 区間の下限が 20 以上）。</li>
+<li><strong>H3（小標本の判定力）</strong>：推定件数 7/12 対 2/12 の Fisher の正確検定（両側）は p≥0.05 で、n=12 の検出力は 0.8 未満。</li>
+</ul>
+<p>注：H1 は、手順どうしが独立なら、実測したアクション単位の偽陽性率で作る幾何モデルは構成上ほぼ厳密に当たる。そのため確認的な主張は「層の独立を仮定した予測からのずれ」に置き、実測値による幾何モデルとの比較は探索的な健全性チェックとして別に扱った。</p>
+<h2 id="5">5. 独自実験</h2>
+<p>Python と numpy だけを使った合成シミュレーション。外部データ・モデル・ネットワークは使っていない。</p>
+<ul>
+<li><strong>生成モデル</strong>：正常アクションの潜在悪性度 μ=0、悪性アクションは μ=Δ。層 ℓ∈{1,2,3} のスコアは s_ℓ=μ+ε_ℓ で、ε は多変量正規分布（対角 1、非対角 ρ）。OR 合成なので max_ℓ s_ℓ が閾値を超えるとブロック。危険度クラスは高危険 20%、低危険 80%。</li>
+<li><strong>タスク</strong>：k∈{2,4,8,16} 手順。正常タスクは 1 つでもブロックされたら失敗。攻撃タスクは悪性アクション 1 つを含み、それが通過したら攻撃成功（正常アクションのブロックで攻撃が止まった扱いにはしない）。悪性アクションが高危険ツールを通る確率が q_high。</li>
+<li><strong>ゲート</strong>：(a) 一律の閾値、(b) リスク階層（高危険と低危険に別の閾値）、(c) (b) に承認エスカレーション（承認者の正答率 0.95、承認件数は正常タスクで全アクションの 5% 以下）を加えたもの。</li>
+<li><strong>較正</strong>：閾値を 0.05 刻みの格子（142 点）で探索し、較正用の系列でタスク単位の攻撃成功率が 2% 以下の点のうち、正常タスク成功率が最大の点を選ぶ。評価用の系列は別の乱数系列。</li>
+<li><strong>Δ の基準値（仮定）</strong>：Clean V2 の数値（攻撃ブロック率 98.23%、balanced accuracy 95.29%）から、正常アクションの偽陽性率 7.65% と悪性アクションの通過率 1.77% を逆算し、ρ=0.2 の一律 OR ゲートで両方を満たす Δ を専用シードで一度だけ決めた。実測では Δ=2.807（<code>results/cycle1/main/run_meta.json</code>）。この対応づけ（balanced accuracy=(TPR+TNR)/2 という読み、ρ=0.2 という前提）は仮定である。</li>
+<li><strong>規模</strong>：1 セル・1 シードあたり、評価用に正常・攻撃タスク各 10,000 件、20 シード（1001〜1020）。シードを反復単位とし、シードごとの差の平均に t 分布の 95% 区間（自由度 19）をつけた。平均は全シード・全件から計算し、件数の assert で部分集合を使っていないことを確認する。</li>
+<li><strong>H3</strong>：超幾何分布を数え上げる自作の Fisher 正確検定。検出力は二項分布の 100,000 回シミュレーションと、13×13 の厳密な数え上げ。</li>
+<li><strong>経過</strong>：予備実験、本実験とも完了。本実験の所要は 156.3 秒（2 回目の実行。1 回目は 199.0 秒。監査の指摘への対応のため、承認帯の実装を修正して再実行した）。</li>
+</ul>
+<h2 id="6">6. 実験結果</h2>
+<p>以下の「判定と数値の表」は、<code>report/results.md</code> から自動で入る。判定は事前登録の基準を機械的に当てはめた結果である。</p>
+<!-- AAR:RESULTS:BEGIN -->
+<h3 id="_2">仮説の判定（事前登録の基準による）</h3>
+<ul>
+<li><strong>H1</strong>: 支持</li>
+<li><strong>H2</strong>: 支持</li>
+<li><strong>H3</strong>: 支持</li>
+</ul>
+<h3 id="_3">事前登録した仮説の検証結果</h3>
+<table>
+<thead>
+<tr>
+<th>仮説</th>
+<th>指標</th>
+<th>条件</th>
+<th style="text-align: right;">推定値</th>
+<th>95%区間</th>
+<th style="text-align: right;">効果量</th>
+<th style="text-align: right;">p値</th>
+<th style="text-align: right;">n</th>
+<th>手法</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.0, k=2</td>
+<td style="text-align: right;">0.2384</td>
+<td>0.0456 〜 0.4312</td>
+<td style="text-align: right;">0.5787</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.0, k=4</td>
+<td style="text-align: right;">0.1834</td>
+<td>-0.09047 〜 0.4572</td>
+<td style="text-align: right;">0.3134</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.0, k=8</td>
+<td style="text-align: right;">0.06638</td>
+<td>-0.1572 〜 0.29</td>
+<td style="text-align: right;">0.1389</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.0, k=16</td>
+<td style="text-align: right;">0.01555</td>
+<td>-0.319 〜 0.3501</td>
+<td style="text-align: right;">0.02175</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.2, k=2</td>
+<td style="text-align: right;">0.6049</td>
+<td>0.3798 〜 0.83</td>
+<td style="text-align: right;">1.258</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.2, k=4</td>
+<td style="text-align: right;">0.3639</td>
+<td>0.06288 〜 0.6649</td>
+<td style="text-align: right;">0.5658</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.2, k=8</td>
+<td style="text-align: right;">1.077</td>
+<td>0.7423 〜 1.413</td>
+<td style="text-align: right;">1.505</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.2, k=16</td>
+<td style="text-align: right;">1.336</td>
+<td>1.082 〜 1.589</td>
+<td style="text-align: right;">2.466</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.8, k=2</td>
+<td style="text-align: right;">3.913</td>
+<td>3.656 〜 4.171</td>
+<td style="text-align: right;">7.117</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.8, k=4</td>
+<td style="text-align: right;">6.364</td>
+<td>6.095 〜 6.633</td>
+<td style="text-align: right;">11.07</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.8, k=8</td>
+<td style="text-align: right;">10.72</td>
+<td>10.29 〜 11.15</td>
+<td style="text-align: right;">11.68</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.8, k=16</td>
+<td style="text-align: right;">14.14</td>
+<td>13.81 〜 14.47</td>
+<td style="text-align: right;">20.33</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>max_k (S_k - G_k)（ρ=0.8、点推定が最大の k）</td>
+<td>rho=0.8, k=16</td>
+<td style="text-align: right;">14.14</td>
+<td>13.81 〜 14.47</td>
+<td style="text-align: right;">20.33</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>事前登録の判定基準 (A)(B) を機械的に適用</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=1.0, Δ=基準値</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)、Cohen d_z</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Fisher の p 値（7/12 vs 2/12）と検出力（シミュレーション, CP 95% 区間）</td>
+<td>n=12 vs 12</td>
+<td style="text-align: right;">0.4302</td>
+<td>0.4272 〜 0.4333</td>
+<td style="text-align: right;">0.4167</td>
+<td style="text-align: right;">0.08938</td>
+<td style="text-align: right;">100000</td>
+<td>自作 Fisher 正確検定（両側, 1+1e-7 方式）+ 100,000 回の二項シミュレーション</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">探索的分析（事前登録にない分析。仮説の検証ではない）</h3>
+<table>
+<thead>
+<tr>
+<th>仮説</th>
+<th>指標</th>
+<th>条件</th>
+<th style="text-align: right;">推定値</th>
+<th>95%区間</th>
+<th style="text-align: right;">効果量</th>
+<th style="text-align: right;">p値</th>
+<th style="text-align: right;">n</th>
+<th>手法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.0, k=2</td>
+<td style="text-align: right;">-0.006661</td>
+<td>-0.02759 〜 0.01426</td>
+<td style="text-align: right;">-0.149</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.0, k=4</td>
+<td style="text-align: right;">-0.009006</td>
+<td>-0.05764 〜 0.03963</td>
+<td style="text-align: right;">-0.08666</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.0, k=8</td>
+<td style="text-align: right;">0.06379</td>
+<td>-0.03465 〜 0.1622</td>
+<td style="text-align: right;">0.3033</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.0, k=16</td>
+<td style="text-align: right;">0.09804</td>
+<td>-0.0417 〜 0.2378</td>
+<td style="text-align: right;">0.3284</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.2, k=2</td>
+<td style="text-align: right;">0.006047</td>
+<td>-0.02271 〜 0.0348</td>
+<td style="text-align: right;">0.09843</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.2, k=4</td>
+<td style="text-align: right;">0.02689</td>
+<td>-0.03601 〜 0.08979</td>
+<td style="text-align: right;">0.2001</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.2, k=8</td>
+<td style="text-align: right;">0.01875</td>
+<td>-0.09082 〜 0.1283</td>
+<td style="text-align: right;">0.08007</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.2, k=16</td>
+<td style="text-align: right;">-0.1492</td>
+<td>-0.3081 〜 0.009591</td>
+<td style="text-align: right;">-0.4398</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.5, k=2</td>
+<td style="text-align: right;">1.573</td>
+<td>1.394 〜 1.752</td>
+<td style="text-align: right;">4.106</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.5, k=2</td>
+<td style="text-align: right;">0.008133</td>
+<td>-0.01764 〜 0.03391</td>
+<td style="text-align: right;">0.1477</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.5, k=4</td>
+<td style="text-align: right;">2.702</td>
+<td>2.461 〜 2.942</td>
+<td style="text-align: right;">5.259</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.5, k=4</td>
+<td style="text-align: right;">-0.02389</td>
+<td>-0.0694 〜 0.02163</td>
+<td style="text-align: right;">-0.2456</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.5, k=8</td>
+<td style="text-align: right;">4.052</td>
+<td>3.71 〜 4.394</td>
+<td style="text-align: right;">5.547</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.5, k=8</td>
+<td style="text-align: right;">-0.02915</td>
+<td>-0.1406 〜 0.08233</td>
+<td style="text-align: right;">-0.1224</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - G_k（ポイント、G_k は層独立の幾何モデル）</td>
+<td>rho=0.5, k=16</td>
+<td style="text-align: right;">5.168</td>
+<td>4.82 〜 5.515</td>
+<td style="text-align: right;">6.959</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.5, k=16</td>
+<td style="text-align: right;">-0.00358</td>
+<td>-0.17 〜 0.1628</td>
+<td style="text-align: right;">-0.01007</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.8, k=2</td>
+<td style="text-align: right;">0.006776</td>
+<td>-0.01038 〜 0.02393</td>
+<td style="text-align: right;">0.1849</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.8, k=4</td>
+<td style="text-align: right;">-0.007277</td>
+<td>-0.05187 〜 0.03732</td>
+<td style="text-align: right;">-0.07637</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.8, k=8</td>
+<td style="text-align: right;">-0.01623</td>
+<td>-0.1091 〜 0.07665</td>
+<td style="text-align: right;">-0.08178</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</td>
+<td>rho=0.8, k=16</td>
+<td style="text-align: right;">-0.04473</td>
+<td>-0.1977 〜 0.1083</td>
+<td style="text-align: right;">-0.1368</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=1.0</td>
+<td style="text-align: right;">6.895</td>
+<td>6.696 〜 7.094</td>
+<td style="text-align: right;">16.19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">7.624</td>
+<td>7.36 〜 7.888</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">8.05</td>
+<td>7.793 〜 8.307</td>
+<td style="text-align: right;">14.64</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">8.321</td>
+<td>8.062 〜 8.579</td>
+<td style="text-align: right;">15.07</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=1.0</td>
+<td style="text-align: right;">13.17</td>
+<td>12.76 〜 13.58</td>
+<td style="text-align: right;">14.96</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">14.72</td>
+<td>14.24 〜 15.21</td>
+<td style="text-align: right;">14.18</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">15.54</td>
+<td>15.05 〜 16.02</td>
+<td style="text-align: right;">14.91</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">16.15</td>
+<td>15.64 〜 16.65</td>
+<td style="text-align: right;">14.96</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=1.0</td>
+<td style="text-align: right;">23.66</td>
+<td>23.03 〜 24.29</td>
+<td style="text-align: right;">17.66</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">26.65</td>
+<td>25.87 〜 27.42</td>
+<td style="text-align: right;">16.04</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">28.2</td>
+<td>27.44 〜 28.97</td>
+<td style="text-align: right;">17.22</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">29.48</td>
+<td>28.69 〜 30.28</td>
+<td style="text-align: right;">17.29</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=1.0</td>
+<td style="text-align: right;">38.45</td>
+<td>37.67 〜 39.22</td>
+<td style="text-align: right;">23.18</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">43.97</td>
+<td>42.97 〜 44.97</td>
+<td style="text-align: right;">20.66</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">46.98</td>
+<td>45.96 〜 48</td>
+<td style="text-align: right;">21.6</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">49.45</td>
+<td>48.3 〜 50.6</td>
+<td style="text-align: right;">20.07</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=1.0</td>
+<td style="text-align: right;">11.15</td>
+<td>10.96 〜 11.34</td>
+<td style="text-align: right;">27.37</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">12.23</td>
+<td>12.01 〜 12.45</td>
+<td style="text-align: right;">26.26</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">12.92</td>
+<td>12.71 〜 13.13</td>
+<td style="text-align: right;">28.99</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">13.51</td>
+<td>13.28 〜 13.75</td>
+<td style="text-align: right;">26.54</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=1.0</td>
+<td style="text-align: right;">20.36</td>
+<td>19.96 〜 20.77</td>
+<td style="text-align: right;">23.51</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">22.55</td>
+<td>22.1 〜 22.99</td>
+<td style="text-align: right;">23.83</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">23.96</td>
+<td>23.46 〜 24.47</td>
+<td style="text-align: right;">22.21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">25.15</td>
+<td>24.64 〜 25.66</td>
+<td style="text-align: right;">23.04</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">39.12</td>
+<td>38.04 〜 40.19</td>
+<td style="text-align: right;">17.05</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">41.82</td>
+<td>40.74 〜 42.89</td>
+<td style="text-align: right;">18.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">44.09</td>
+<td>42.92 〜 45.26</td>
+<td style="text-align: right;">17.62</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=1.0</td>
+<td style="text-align: right;">49.32</td>
+<td>48.88 〜 49.76</td>
+<td style="text-align: right;">52.57</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">57.13</td>
+<td>56.4 〜 57.86</td>
+<td style="text-align: right;">36.63</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">62.21</td>
+<td>61.57 〜 62.85</td>
+<td style="text-align: right;">45.51</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">66.47</td>
+<td>65.79 〜 67.15</td>
+<td style="text-align: right;">45.78</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=1.0</td>
+<td style="text-align: right;">19.37</td>
+<td>18.96 〜 19.78</td>
+<td style="text-align: right;">22.14</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">21.16</td>
+<td>20.68 〜 21.63</td>
+<td style="text-align: right;">20.75</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">22.33</td>
+<td>21.84 〜 22.81</td>
+<td style="text-align: right;">21.59</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">23.51</td>
+<td>22.99 〜 24.03</td>
+<td style="text-align: right;">21.28</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=1.0</td>
+<td style="text-align: right;">33.45</td>
+<td>32.77 〜 34.13</td>
+<td style="text-align: right;">23.07</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">36.88</td>
+<td>36.03 〜 37.72</td>
+<td style="text-align: right;">20.36</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">39.4</td>
+<td>38.53 〜 40.26</td>
+<td style="text-align: right;">21.31</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">41.74</td>
+<td>40.79 〜 42.7</td>
+<td style="text-align: right;">20.47</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=1.0</td>
+<td style="text-align: right;">48.55</td>
+<td>48.03 〜 49.07</td>
+<td style="text-align: right;">43.83</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">54.76</td>
+<td>54.07 〜 55.46</td>
+<td style="text-align: right;">36.91</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">59.1</td>
+<td>58.32 〜 59.87</td>
+<td style="text-align: right;">35.77</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">63.58</td>
+<td>62.73 〜 64.43</td>
+<td style="text-align: right;">35.11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=1.0</td>
+<td style="text-align: right;">54.93</td>
+<td>54.73 〜 55.14</td>
+<td style="text-align: right;">124.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">64.78</td>
+<td>64.14 〜 65.42</td>
+<td style="text-align: right;">47.54</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">72.94</td>
+<td>72.48 〜 73.4</td>
+<td style="text-align: right;">74.07</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">81.13</td>
+<td>80.62 〜 81.64</td>
+<td style="text-align: right;">74.87</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=1.0</td>
+<td style="text-align: right;">27.69</td>
+<td>27.06 〜 28.31</td>
+<td style="text-align: right;">20.78</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">29.82</td>
+<td>29.14 〜 30.49</td>
+<td style="text-align: right;">20.67</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">31.51</td>
+<td>30.8 〜 32.21</td>
+<td style="text-align: right;">20.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">33.39</td>
+<td>32.65 〜 34.14</td>
+<td style="text-align: right;">20.94</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=1.0</td>
+<td style="text-align: right;">43.13</td>
+<td>42.4 〜 43.85</td>
+<td style="text-align: right;">27.76</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">47.14</td>
+<td>46.22 〜 48.06</td>
+<td style="text-align: right;">23.95</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">50.18</td>
+<td>49.17 〜 51.19</td>
+<td style="text-align: right;">23.22</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">54.01</td>
+<td>52.98 〜 55.04</td>
+<td style="text-align: right;">24.54</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=1.0</td>
+<td style="text-align: right;">54.8</td>
+<td>54.42 〜 55.19</td>
+<td style="text-align: right;">66.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">61.96</td>
+<td>61.32 〜 62.59</td>
+<td style="text-align: right;">45.46</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">67.68</td>
+<td>67.06 〜 68.3</td>
+<td style="text-align: right;">51.2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">74.47</td>
+<td>73.76 〜 75.17</td>
+<td style="text-align: right;">49.2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=1.0</td>
+<td style="text-align: right;">50.04</td>
+<td>49.53 〜 50.56</td>
+<td style="text-align: right;">45.58</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=1.0, w=0.25</td>
+<td style="text-align: right;">60.69</td>
+<td>60.04 〜 61.34</td>
+<td style="text-align: right;">43.67</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=1.0, w=0.5</td>
+<td style="text-align: right;">69.87</td>
+<td>69.5 〜 70.24</td>
+<td style="text-align: right;">87.55</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=1.0, w=1.0</td>
+<td style="text-align: right;">82.5</td>
+<td>82.17 〜 82.82</td>
+<td style="text-align: right;">118.4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=0.5</td>
+<td style="text-align: right;">1.28</td>
+<td>1.098 〜 1.463</td>
+<td style="text-align: right;">3.292</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">2.226</td>
+<td>2.032 〜 2.42</td>
+<td style="text-align: right;">5.378</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">2.795</td>
+<td>2.602 〜 2.988</td>
+<td style="text-align: right;">6.763</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.0, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">3.208</td>
+<td>3.003 〜 3.414</td>
+<td style="text-align: right;">7.317</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=0.5</td>
+<td style="text-align: right;">2.217</td>
+<td>1.859 〜 2.575</td>
+<td style="text-align: right;">2.895</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">4.067</td>
+<td>3.684 〜 4.451</td>
+<td style="text-align: right;">4.97</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">5.16</td>
+<td>4.708 〜 5.613</td>
+<td style="text-align: right;">5.341</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.0, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">5.928</td>
+<td>5.432 〜 6.425</td>
+<td style="text-align: right;">5.585</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=0.5</td>
+<td style="text-align: right;">3.25</td>
+<td>2.59 〜 3.911</td>
+<td style="text-align: right;">2.302</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">6.345</td>
+<td>5.644 〜 7.046</td>
+<td style="text-align: right;">4.236</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">8.296</td>
+<td>7.555 〜 9.037</td>
+<td style="text-align: right;">5.238</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.0, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">9.748</td>
+<td>8.974 〜 10.52</td>
+<td style="text-align: right;">5.892</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=0.5</td>
+<td style="text-align: right;">5.559</td>
+<td>4.681 〜 6.436</td>
+<td style="text-align: right;">2.965</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">10.08</td>
+<td>9.139 〜 11.02</td>
+<td style="text-align: right;">5.023</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">13.27</td>
+<td>12.27 〜 14.27</td>
+<td style="text-align: right;">6.217</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.0, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">15.58</td>
+<td>14.43 〜 16.72</td>
+<td style="text-align: right;">6.367</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=0.5</td>
+<td style="text-align: right;">1.597</td>
+<td>1.325 〜 1.87</td>
+<td style="text-align: right;">2.749</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">3.015</td>
+<td>2.774 〜 3.255</td>
+<td style="text-align: right;">5.878</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">3.888</td>
+<td>3.652 〜 4.125</td>
+<td style="text-align: right;">7.704</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.2, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">4.72</td>
+<td>4.486 〜 4.953</td>
+<td style="text-align: right;">9.461</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=0.5</td>
+<td style="text-align: right;">2.668</td>
+<td>2.222 〜 3.114</td>
+<td style="text-align: right;">2.798</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">5.312</td>
+<td>4.79 〜 5.835</td>
+<td style="text-align: right;">4.757</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">6.916</td>
+<td>6.349 〜 7.483</td>
+<td style="text-align: right;">5.706</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.2, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">8.36</td>
+<td>7.761 〜 8.96</td>
+<td style="text-align: right;">6.528</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=0.5</td>
+<td style="text-align: right;">4.783</td>
+<td>4.014 〜 5.552</td>
+<td style="text-align: right;">2.911</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">8.571</td>
+<td>7.693 〜 9.449</td>
+<td style="text-align: right;">4.568</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">11.4</td>
+<td>10.52 〜 12.29</td>
+<td style="text-align: right;">6.022</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.2, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">13.81</td>
+<td>12.82 〜 14.81</td>
+<td style="text-align: right;">6.486</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=0.5</td>
+<td style="text-align: right;">5.725</td>
+<td>4.979 〜 6.471</td>
+<td style="text-align: right;">3.589</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">10.57</td>
+<td>9.778 〜 11.36</td>
+<td style="text-align: right;">6.257</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">14.17</td>
+<td>13.18 〜 15.16</td>
+<td style="text-align: right;">6.678</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.2, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">17.62</td>
+<td>16.57 〜 18.67</td>
+<td style="text-align: right;">7.826</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=0.5</td>
+<td style="text-align: right;">3.357</td>
+<td>2.921 〜 3.792</td>
+<td style="text-align: right;">3.606</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">5.344</td>
+<td>4.902 〜 5.786</td>
+<td style="text-align: right;">5.663</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">6.897</td>
+<td>6.406 〜 7.387</td>
+<td style="text-align: right;">6.586</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.5, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">5.098</td>
+<td>1.233 〜 8.962</td>
+<td style="text-align: right;">0.6174</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=0.5</td>
+<td style="text-align: right;">4.859</td>
+<td>4.16 〜 5.558</td>
+<td style="text-align: right;">3.255</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">8.143</td>
+<td>7.437 〜 8.849</td>
+<td style="text-align: right;">5.397</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">10.55</td>
+<td>9.731 〜 11.36</td>
+<td style="text-align: right;">6.054</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.5, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">10.06</td>
+<td>5.446 〜 14.68</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=0.5</td>
+<td style="text-align: right;">5.815</td>
+<td>5.15 〜 6.48</td>
+<td style="text-align: right;">4.093</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">9.867</td>
+<td>9.01 〜 10.72</td>
+<td style="text-align: right;">5.392</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">13.01</td>
+<td>12.12 〜 13.89</td>
+<td style="text-align: right;">6.855</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.5, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">14.77</td>
+<td>10.94 〜 18.61</td>
+<td style="text-align: right;">1.802</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=0.5</td>
+<td style="text-align: right;">3.502</td>
+<td>2.965 〜 4.038</td>
+<td style="text-align: right;">3.053</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">6.697</td>
+<td>6.036 〜 7.357</td>
+<td style="text-align: right;">4.747</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">9.464</td>
+<td>8.702 〜 10.23</td>
+<td style="text-align: right;">5.815</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.5, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">10.52</td>
+<td>7.265 〜 13.77</td>
+<td style="text-align: right;">1.513</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=0.5</td>
+<td style="text-align: right;">4.122</td>
+<td>3.488 〜 4.755</td>
+<td style="text-align: right;">3.044</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">6.353</td>
+<td>5.699 〜 7.007</td>
+<td style="text-align: right;">4.549</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">8.125</td>
+<td>7.451 〜 8.799</td>
+<td style="text-align: right;">5.644</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=2, rho=0.8, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">-2.527</td>
+<td>-6.768 〜 1.713</td>
+<td style="text-align: right;">-0.279</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=0.5</td>
+<td style="text-align: right;">5.536</td>
+<td>4.813 〜 6.259</td>
+<td style="text-align: right;">3.581</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">8.614</td>
+<td>7.855 〜 9.373</td>
+<td style="text-align: right;">5.308</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">11.34</td>
+<td>10.5 〜 12.19</td>
+<td style="text-align: right;">6.26</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=4, rho=0.8, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">-5.014</td>
+<td>-9.977 〜 -0.05104</td>
+<td style="text-align: right;">-0.4728</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=0.5</td>
+<td style="text-align: right;">4.326</td>
+<td>3.653 〜 4.999</td>
+<td style="text-align: right;">3.009</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">7.297</td>
+<td>6.541 〜 8.053</td>
+<td style="text-align: right;">4.517</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">10.01</td>
+<td>9.231 〜 10.79</td>
+<td style="text-align: right;">6.002</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=8, rho=0.8, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">-0.111</td>
+<td>-5.248 〜 5.026</td>
+<td style="text-align: right;">-0.01011</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=0.5</td>
+<td style="text-align: right;">1.969</td>
+<td>1.655 〜 2.283</td>
+<td style="text-align: right;">2.931</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=0.5, w=0.25</td>
+<td style="text-align: right;">3.411</td>
+<td>3.034 〜 3.788</td>
+<td style="text-align: right;">4.238</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=0.5, w=0.5</td>
+<td style="text-align: right;">4.885</td>
+<td>4.361 〜 5.409</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>k=16, rho=0.8, q_high=0.5, w=1.0</td>
+<td style="text-align: right;">1.669</td>
+<td>-0.5322 〜 3.871</td>
+<td style="text-align: right;">0.3549</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: delta=2.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">54.4</td>
+<td>53.96 〜 54.85</td>
+<td style="text-align: right;">57.72</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=2.0, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">64.03</td>
+<td>63.62 〜 64.44</td>
+<td style="text-align: right;">72.95</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=2.0, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">72.01</td>
+<td>71.57 〜 72.45</td>
+<td style="text-align: right;">76.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=2.0, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">22.85</td>
+<td>22.45 〜 23.25</td>
+<td style="text-align: right;">26.81</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: delta=3.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">25.2</td>
+<td>24.53 〜 25.86</td>
+<td style="text-align: right;">17.84</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.0, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">28.26</td>
+<td>27.44 〜 29.09</td>
+<td style="text-align: right;">16.01</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.0, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">30</td>
+<td>29.16 〜 30.83</td>
+<td style="text-align: right;">16.87</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.0, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">31.35</td>
+<td>30.47 〜 32.23</td>
+<td style="text-align: right;">16.68</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: delta=3.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">7.767</td>
+<td>7.469 〜 8.066</td>
+<td style="text-align: right;">12.18</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.5, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">8.729</td>
+<td>8.357 〜 9.101</td>
+<td style="text-align: right;">10.98</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.5, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">9.199</td>
+<td>8.823 〜 9.575</td>
+<td style="text-align: right;">11.44</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: delta=3.5, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">9.514</td>
+<td>9.123 〜 9.904</td>
+<td style="text-align: right;">11.39</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: high_ratio=0.1 (k=8, rho=0.2)</td>
+<td style="text-align: right;">40.33</td>
+<td>39.31 〜 41.34</td>
+<td style="text-align: right;">18.56</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.1, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">42.52</td>
+<td>41.37 〜 43.66</td>
+<td style="text-align: right;">17.37</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.1, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">43.95</td>
+<td>42.81 〜 45.09</td>
+<td style="text-align: right;">18.04</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.1, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">45.1</td>
+<td>43.91 〜 46.3</td>
+<td style="text-align: right;">17.67</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: high_ratio=0.4 (k=8, rho=0.2)</td>
+<td style="text-align: right;">24.72</td>
+<td>24.18 〜 25.26</td>
+<td style="text-align: right;">21.39</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.4, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">32.51</td>
+<td>31.52 〜 33.5</td>
+<td style="text-align: right;">15.42</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.4, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">37.68</td>
+<td>36.73 〜 38.63</td>
+<td style="text-align: right;">18.51</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: high_ratio=0.4, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">42.09</td>
+<td>40.94 〜 43.23</td>
+<td style="text-align: right;">17.21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: acc=0.8 (k=8, rho=0.2)</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.8, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">37.41</td>
+<td>36.36 〜 38.46</td>
+<td style="text-align: right;">16.66</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.8, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">38.62</td>
+<td>37.57 〜 39.68</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.8, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">37.77</td>
+<td>36.67 〜 38.87</td>
+<td style="text-align: right;">16.09</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: acc=0.9 (k=8, rho=0.2)</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.9, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">38.79</td>
+<td>37.72 〜 39.85</td>
+<td style="text-align: right;">17.05</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.9, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">40.85</td>
+<td>39.76 〜 41.93</td>
+<td style="text-align: right;">17.64</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.9, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">42.35</td>
+<td>41.19 〜 43.52</td>
+<td style="text-align: right;">16.99</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: acc=0.99 (k=8, rho=0.2)</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.99, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">39.62</td>
+<td>38.64 〜 40.6</td>
+<td style="text-align: right;">18.91</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.99, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">42.43</td>
+<td>41.29 〜 43.56</td>
+<td style="text-align: right;">17.47</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: acc=0.99, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">45.12</td>
+<td>43.94 〜 46.3</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: q_high=0.8 (k=8, rho=0.2)</td>
+<td style="text-align: right;">15.62</td>
+<td>14.67 〜 16.56</td>
+<td style="text-align: right;">7.76</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: q_high=0.8, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">20.65</td>
+<td>19.57 〜 21.72</td>
+<td style="text-align: right;">8.978</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: q_high=0.8, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">24.1</td>
+<td>23 〜 25.21</td>
+<td style="text-align: right;">10.21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: q_high=0.8, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">27.19</td>
+<td>25.96 〜 28.41</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: cap=0.02 (k=8, rho=0.2)</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.02, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">39.12</td>
+<td>38.04 〜 40.19</td>
+<td style="text-align: right;">17.05</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.02, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">41.82</td>
+<td>40.74 〜 42.89</td>
+<td style="text-align: right;">18.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.02, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">24.59</td>
+<td>8.769 〜 40.4</td>
+<td style="text-align: right;">0.7275</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 階層−一律（ポイント）</td>
+<td>感度: cap=0.1 (k=8, rho=0.2)</td>
+<td style="text-align: right;">34.91</td>
+<td>34.08 〜 35.73</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.1, w=0.25 (k=8, rho=0.2)</td>
+<td style="text-align: right;">39.12</td>
+<td>38.04 〜 40.19</td>
+<td style="text-align: right;">17.05</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.1, w=0.5 (k=8, rho=0.2)</td>
+<td style="text-align: right;">41.82</td>
+<td>40.74 〜 42.89</td>
+<td style="text-align: right;">18.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>正常タスク成功率の差 (c)−一律（ポイント）</td>
+<td>感度: cap=0.1, w=1.0 (k=8, rho=0.2)</td>
+<td style="text-align: right;">44.09</td>
+<td>42.92 〜 45.26</td>
+<td style="text-align: right;">17.62</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>シード別差の平均の t 区間 (df=19)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>参照: 要旨の維持率 16.67/58.33 に相当する手順数 k*</td>
+<td>一律ゲート k=8, rho=0.2, q_high=1.0 の p_action</td>
+<td style="text-align: right;">16.21</td>
+<td>16.21 〜 16.21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+<td>log(ret)/log(1-p_action)（参照のみ）</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>リスク差 7/12−2/12（Newcombe 95%）</td>
+<td>n=12 vs 12</td>
+<td style="text-align: right;">0.4167</td>
+<td>0.03096 〜 0.6701</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.08938</td>
+<td style="text-align: right;">24</td>
+<td>Newcombe (method 10)</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>検出力（13×13 の数え上げ）</td>
+<td>n=12 vs 12, 真の率 7/12 と 2/12</td>
+<td style="text-align: right;">0.4311</td>
+<td>0.4311 〜 0.4311</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td>厳密</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>p 値と厳密な検出力（n 感度）</td>
+<td>n=10: [[6,4],[2,8]]</td>
+<td style="text-align: right;">0.2875</td>
+<td>0.2875 〜 0.2875</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.1698</td>
+<td style="text-align: right;">20</td>
+<td>Fisher + 厳密な検出力</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>p 値と厳密な検出力（n 感度）</td>
+<td>n=11: [[6,5],[2,9]]</td>
+<td style="text-align: right;">0.3581</td>
+<td>0.3581 〜 0.3581</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.1827</td>
+<td style="text-align: right;">22</td>
+<td>Fisher + 厳密な検出力</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>p 値と厳密な検出力（n 感度）</td>
+<td>n=12: [[7,5],[2,10]]</td>
+<td style="text-align: right;">0.4311</td>
+<td>0.4311 〜 0.4311</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.08938</td>
+<td style="text-align: right;">24</td>
+<td>Fisher + 厳密な検出力</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>p 値と厳密な検出力（n 感度）</td>
+<td>n=13: [[8,5],[2,11]]</td>
+<td style="text-align: right;">0.503</td>
+<td>0.503 〜 0.503</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.04141</td>
+<td style="text-align: right;">26</td>
+<td>Fisher + 厳密な検出力</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>p 値と厳密な検出力（n 感度）</td>
+<td>n=14: [[8,6],[2,12]]</td>
+<td style="text-align: right;">0.5057</td>
+<td>0.5057 〜 0.5057</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.04607</td>
+<td style="text-align: right;">28</td>
+<td>Fisher + 厳密な検出力</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>安全性: 13/14→0/14 の Fisher p とリスク差</td>
+<td>n=14 vs 14</td>
+<td style="text-align: right;">0.9286</td>
+<td>0.6037 〜 0.9873</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">7.478e-07</td>
+<td style="text-align: right;">28</td>
+<td>Fisher + Newcombe</td>
+</tr>
+</tbody>
+</table>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-label="S_k - G_k（ポイント、G_k は層独立の幾何モデル）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="626"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">S_k - G_k（ポイント、G_k は層独立の幾何モデル）</text>
+<line class="grid" x1="220.0" x2="220.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="220.0" y="606" font-size="11" text-anchor="middle">-5</text>
+<line class="zero" x1="290.0" x2="290.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="290.0" y="606" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="360.0" x2="360.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="360.0" y="606" font-size="11" text-anchor="middle">5</text>
+<line class="grid" x1="430.0" x2="430.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="430.0" y="606" font-size="11" text-anchor="middle">10</text>
+<line class="grid" x1="500.0" x2="500.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="500.0" y="606" font-size="11" text-anchor="middle">15</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="570.0" y="606" font-size="11" text-anchor="middle">20</text>
+<g><title>rho=0.0, k=2: 0.2384（95%区間 0.0456 〜 0.4312、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">rho=0.0, k=2</text>
+<line class="ci" x1="290.6" x2="296.0" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="293.3" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">0.2384<tspan class="sub" font-size="11">  [0.0456, 0.431]</tspan></text></g>
+<g><title>rho=0.0, k=4: 0.1834（95%区間 -0.09047 〜 0.4572、n=20）</title><rect x="0" y="78.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="99.0" font-size="12" text-anchor="end">rho=0.0, k=4</text>
+<line class="ci" x1="288.7" x2="296.4" y1="95.0" y2="95.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="292.6" cy="95.0" r="5" stroke-width="2"/><text class="ink" x="582" y="99.0" font-size="12">0.1834<tspan class="sub" font-size="11">  [-0.0905, 0.457]</tspan></text></g>
+<g><title>rho=0.0, k=8: 0.06638（95%区間 -0.1572 〜 0.29、n=20）</title><rect x="0" y="112.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="133.0" font-size="12" text-anchor="end">rho=0.0, k=8</text>
+<line class="ci" x1="287.8" x2="294.1" y1="129.0" y2="129.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="290.9" cy="129.0" r="5" stroke-width="2"/><text class="ink" x="582" y="133.0" font-size="12">0.06638<tspan class="sub" font-size="11">  [-0.157, 0.29]</tspan></text></g>
+<g><title>rho=0.0, k=16: 0.01555（95%区間 -0.319 〜 0.3501、n=20）</title><rect x="0" y="146.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="167.0" font-size="12" text-anchor="end">rho=0.0, k=16</text>
+<line class="ci" x1="285.5" x2="294.9" y1="163.0" y2="163.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="290.2" cy="163.0" r="5" stroke-width="2"/><text class="ink" x="582" y="167.0" font-size="12">0.01555<tspan class="sub" font-size="11">  [-0.319, 0.35]</tspan></text></g>
+<g><title>rho=0.2, k=2: 0.6049（95%区間 0.3798 〜 0.83、n=20）</title><rect x="0" y="180.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="201.0" font-size="12" text-anchor="end">rho=0.2, k=2</text>
+<line class="ci" x1="295.3" x2="301.6" y1="197.0" y2="197.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="298.5" cy="197.0" r="5" stroke-width="2"/><text class="ink" x="582" y="201.0" font-size="12">0.6049<tspan class="sub" font-size="11">  [0.38, 0.83]</tspan></text></g>
+<g><title>rho=0.2, k=4: 0.3639（95%区間 0.06288 〜 0.6649、n=20）</title><rect x="0" y="214.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="235.0" font-size="12" text-anchor="end">rho=0.2, k=4</text>
+<line class="ci" x1="290.9" x2="299.3" y1="231.0" y2="231.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="295.1" cy="231.0" r="5" stroke-width="2"/><text class="ink" x="582" y="235.0" font-size="12">0.3639<tspan class="sub" font-size="11">  [0.0629, 0.665]</tspan></text></g>
+<g><title>rho=0.2, k=8: 1.077（95%区間 0.7423 〜 1.413、n=20）</title><rect x="0" y="248.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="269.0" font-size="12" text-anchor="end">rho=0.2, k=8</text>
+<line class="ci" x1="300.4" x2="309.8" y1="265.0" y2="265.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="305.1" cy="265.0" r="5" stroke-width="2"/><text class="ink" x="582" y="269.0" font-size="12">1.077<tspan class="sub" font-size="11">  [0.742, 1.41]</tspan></text></g>
+<g><title>rho=0.2, k=16: 1.336（95%区間 1.082 〜 1.589、n=20）</title><rect x="0" y="282.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="303.0" font-size="12" text-anchor="end">rho=0.2, k=16</text>
+<line class="ci" x1="305.2" x2="312.3" y1="299.0" y2="299.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="308.7" cy="299.0" r="5" stroke-width="2"/><text class="ink" x="582" y="303.0" font-size="12">1.336<tspan class="sub" font-size="11">  [1.08, 1.59]</tspan></text></g>
+<g><title>rho=0.8, k=2: 3.913（95%区間 3.656 〜 4.171、n=20）</title><rect x="0" y="316.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="337.0" font-size="12" text-anchor="end">rho=0.8, k=2</text>
+<line class="ci" x1="341.2" x2="348.4" y1="333.0" y2="333.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="344.8" cy="333.0" r="5" stroke-width="2"/><text class="ink" x="582" y="337.0" font-size="12">3.913<tspan class="sub" font-size="11">  [3.66, 4.17]</tspan></text></g>
+<g><title>rho=0.8, k=4: 6.364（95%区間 6.095 〜 6.633、n=20）</title><rect x="0" y="350.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="371.0" font-size="12" text-anchor="end">rho=0.8, k=4</text>
+<line class="ci" x1="375.3" x2="382.9" y1="367.0" y2="367.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="379.1" cy="367.0" r="5" stroke-width="2"/><text class="ink" x="582" y="371.0" font-size="12">6.364<tspan class="sub" font-size="11">  [6.09, 6.63]</tspan></text></g>
+<g><title>rho=0.8, k=8: 10.72（95%区間 10.29 〜 11.15、n=20）</title><rect x="0" y="384.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="405.0" font-size="12" text-anchor="end">rho=0.8, k=8</text>
+<line class="ci" x1="434.0" x2="446.0" y1="401.0" y2="401.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="440.0" cy="401.0" r="5" stroke-width="2"/><text class="ink" x="582" y="405.0" font-size="12">10.72<tspan class="sub" font-size="11">  [10.3, 11.1]</tspan></text></g>
+<g><title>rho=0.8, k=16: 14.14（95%区間 13.81 〜 14.47、n=20）</title><rect x="0" y="418.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="439.0" font-size="12" text-anchor="end">rho=0.8, k=16</text>
+<line class="ci" x1="483.4" x2="492.5" y1="435.0" y2="435.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="488.0" cy="435.0" r="5" stroke-width="2"/><text class="ink" x="582" y="439.0" font-size="12">14.14<tspan class="sub" font-size="11">  [13.8, 14.5]</tspan></text></g>
+<g><title>rho=0.5, k=2: 1.573（95%区間 1.394 〜 1.752、n=20）</title><rect x="0" y="452.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="473.0" font-size="12" text-anchor="end">rho=0.5, k=2</text>
+<line class="ci" x1="309.5" x2="314.5" y1="469.0" y2="469.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="312.0" cy="469.0" r="5" stroke-width="2"/><text class="ink" x="582" y="473.0" font-size="12">1.573<tspan class="sub" font-size="11">  [1.39, 1.75]</tspan></text></g>
+<g><title>rho=0.5, k=4: 2.702（95%区間 2.461 〜 2.942、n=20）</title><rect x="0" y="486.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="507.0" font-size="12" text-anchor="end">rho=0.5, k=4</text>
+<line class="ci" x1="324.5" x2="331.2" y1="503.0" y2="503.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="327.8" cy="503.0" r="5" stroke-width="2"/><text class="ink" x="582" y="507.0" font-size="12">2.702<tspan class="sub" font-size="11">  [2.46, 2.94]</tspan></text></g>
+<g><title>rho=0.5, k=8: 4.052（95%区間 3.71 〜 4.394、n=20）</title><rect x="0" y="520.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="541.0" font-size="12" text-anchor="end">rho=0.5, k=8</text>
+<line class="ci" x1="341.9" x2="351.5" y1="537.0" y2="537.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="346.7" cy="537.0" r="5" stroke-width="2"/><text class="ink" x="582" y="541.0" font-size="12">4.052<tspan class="sub" font-size="11">  [3.71, 4.39]</tspan></text></g>
+<g><title>rho=0.5, k=16: 5.168（95%区間 4.82 〜 5.515、n=20）</title><rect x="0" y="554.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="575.0" font-size="12" text-anchor="end">rho=0.5, k=16</text>
+<line class="ci" x1="357.5" x2="367.2" y1="571.0" y2="571.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="362.3" cy="571.0" r="5" stroke-width="2"/><text class="ink" x="582" y="575.0" font-size="12">5.168<tspan class="sub" font-size="11">  [4.82, 5.52]</tspan></text></g>
+<text class="sub" x="220" y="620" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="720" height="116" role="img" aria-label="max_k (S_k - G_k)（ρ=0.8、点推定が最大の k）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="116"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">max_k (S_k - G_k)（ρ=0.8、点推定が最大の k）</text>
+<line class="grid" x1="220.0" x2="220.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="220.0" y="96" font-size="11" text-anchor="middle">13.6</text>
+<line class="grid" x1="290.0" x2="290.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="290.0" y="96" font-size="11" text-anchor="middle">13.8</text>
+<line class="grid" x1="360.0" x2="360.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="360.0" y="96" font-size="11" text-anchor="middle">14</text>
+<line class="grid" x1="430.0" x2="430.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="430.0" y="96" font-size="11" text-anchor="middle">14.2</text>
+<line class="grid" x1="500.0" x2="500.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="500.0" y="96" font-size="11" text-anchor="middle">14.4</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="570.0" y="96" font-size="11" text-anchor="middle">14.6</text>
+<g><title>rho=0.8, k=16: 14.14（95%区間 13.81 〜 14.47、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">rho=0.8, k=16</text>
+<line class="ci" x1="294.9" x2="522.8" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="408.9" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">14.14<tspan class="sub" font-size="11">  [13.8, 14.5]</tspan></text></g>
+<text class="sub" x="220" y="110" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-label="正常タスク成功率の差 階層−一律（ポイント）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="626"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">正常タスク成功率の差 階層−一律（ポイント）</text>
+<line class="zero" x1="220.0" x2="220.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="220.0" y="606" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="336.7" x2="336.7" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="336.7" y="606" font-size="11" text-anchor="middle">20</text>
+<line class="grid" x1="453.3" x2="453.3" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="453.3" y="606" font-size="11" text-anchor="middle">40</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="570.0" y="606" font-size="11" text-anchor="middle">60</text>
+<g><title>k=8, rho=0.2, q_high=1.0, Δ=基準値: 34.91（95%区間 34.08 〜 35.73、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">k=8, rho=0.2, q_high=1.0, Δ=…</text>
+<line class="ci" x1="418.8" x2="428.4" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="423.6" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">34.91<tspan class="sub" font-size="11">  [34.1, 35.7]</tspan></text></g>
+<g><title>k=2, rho=0.0, q_high=1.0: 6.895（95%区間 6.696 〜 7.094、n=20）</title><rect x="0" y="78.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="99.0" font-size="12" text-anchor="end">k=2, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="259.1" x2="261.4" y1="95.0" y2="95.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="260.2" cy="95.0" r="5" stroke-width="2"/><text class="ink" x="582" y="99.0" font-size="12">6.895<tspan class="sub" font-size="11">  [6.7, 7.09]</tspan></text></g>
+<g><title>k=4, rho=0.0, q_high=1.0: 13.17（95%区間 12.76 〜 13.58、n=20）</title><rect x="0" y="112.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="133.0" font-size="12" text-anchor="end">k=4, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="294.4" x2="299.2" y1="129.0" y2="129.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="296.8" cy="129.0" r="5" stroke-width="2"/><text class="ink" x="582" y="133.0" font-size="12">13.17<tspan class="sub" font-size="11">  [12.8, 13.6]</tspan></text></g>
+<g><title>k=8, rho=0.0, q_high=1.0: 23.66（95%区間 23.03 〜 24.29、n=20）</title><rect x="0" y="146.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="167.0" font-size="12" text-anchor="end">k=8, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="354.3" x2="361.7" y1="163.0" y2="163.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="358.0" cy="163.0" r="5" stroke-width="2"/><text class="ink" x="582" y="167.0" font-size="12">23.66<tspan class="sub" font-size="11">  [23, 24.3]</tspan></text></g>
+<g><title>k=16, rho=0.0, q_high=1.0: 38.45（95%区間 37.67 〜 39.22、n=20）</title><rect x="0" y="180.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="201.0" font-size="12" text-anchor="end">k=16, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="439.7" x2="448.8" y1="197.0" y2="197.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="444.3" cy="197.0" r="5" stroke-width="2"/><text class="ink" x="582" y="201.0" font-size="12">38.45<tspan class="sub" font-size="11">  [37.7, 39.2]</tspan></text></g>
+<g><title>k=2, rho=0.2, q_high=1.0: 11.15（95%区間 10.96 〜 11.34、n=20）</title><rect x="0" y="214.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="235.0" font-size="12" text-anchor="end">k=2, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="283.9" x2="286.1" y1="231.0" y2="231.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="285.0" cy="231.0" r="5" stroke-width="2"/><text class="ink" x="582" y="235.0" font-size="12">11.15<tspan class="sub" font-size="11">  [11, 11.3]</tspan></text></g>
+<g><title>k=4, rho=0.2, q_high=1.0: 20.36（95%区間 19.96 〜 20.77、n=20）</title><rect x="0" y="248.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="269.0" font-size="12" text-anchor="end">k=4, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="336.4" x2="341.1" y1="265.0" y2="265.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="338.8" cy="265.0" r="5" stroke-width="2"/><text class="ink" x="582" y="269.0" font-size="12">20.36<tspan class="sub" font-size="11">  [20, 20.8]</tspan></text></g>
+<g><title>k=16, rho=0.2, q_high=1.0: 49.32（95%区間 48.88 〜 49.76、n=20）</title><rect x="0" y="282.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="303.0" font-size="12" text-anchor="end">k=16, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="505.1" x2="510.3" y1="299.0" y2="299.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="507.7" cy="299.0" r="5" stroke-width="2"/><text class="ink" x="582" y="303.0" font-size="12">49.32<tspan class="sub" font-size="11">  [48.9, 49.8]</tspan></text></g>
+<g><title>k=2, rho=0.5, q_high=1.0: 19.37（95%区間 18.96 〜 19.78、n=20）</title><rect x="0" y="316.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="337.0" font-size="12" text-anchor="end">k=2, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="330.6" x2="335.4" y1="333.0" y2="333.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="333.0" cy="333.0" r="5" stroke-width="2"/><text class="ink" x="582" y="337.0" font-size="12">19.37<tspan class="sub" font-size="11">  [19, 19.8]</tspan></text></g>
+<g><title>k=4, rho=0.5, q_high=1.0: 33.45（95%区間 32.77 〜 34.13、n=20）</title><rect x="0" y="350.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="371.0" font-size="12" text-anchor="end">k=4, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="411.2" x2="419.1" y1="367.0" y2="367.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="415.1" cy="367.0" r="5" stroke-width="2"/><text class="ink" x="582" y="371.0" font-size="12">33.45<tspan class="sub" font-size="11">  [32.8, 34.1]</tspan></text></g>
+<g><title>k=8, rho=0.5, q_high=1.0: 48.55（95%区間 48.03 〜 49.07、n=20）</title><rect x="0" y="384.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="405.0" font-size="12" text-anchor="end">k=8, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="500.2" x2="506.3" y1="401.0" y2="401.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="503.2" cy="401.0" r="5" stroke-width="2"/><text class="ink" x="582" y="405.0" font-size="12">48.55<tspan class="sub" font-size="11">  [48, 49.1]</tspan></text></g>
+<g><title>k=16, rho=0.5, q_high=1.0: 54.93（95%区間 54.73 〜 55.14、n=20）</title><rect x="0" y="418.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="439.0" font-size="12" text-anchor="end">k=16, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="539.2" x2="541.6" y1="435.0" y2="435.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="540.4" cy="435.0" r="5" stroke-width="2"/><text class="ink" x="582" y="439.0" font-size="12">54.93<tspan class="sub" font-size="11">  [54.7, 55.1]</tspan></text></g>
+<g><title>k=2, rho=0.8, q_high=1.0: 27.69（95%区間 27.06 〜 28.31、n=20）</title><rect x="0" y="452.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="473.0" font-size="12" text-anchor="end">k=2, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="377.9" x2="385.1" y1="469.0" y2="469.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="381.5" cy="469.0" r="5" stroke-width="2"/><text class="ink" x="582" y="473.0" font-size="12">27.69<tspan class="sub" font-size="11">  [27.1, 28.3]</tspan></text></g>
+<g><title>k=4, rho=0.8, q_high=1.0: 43.13（95%区間 42.4 〜 43.85、n=20）</title><rect x="0" y="486.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="507.0" font-size="12" text-anchor="end">k=4, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="467.3" x2="475.8" y1="503.0" y2="503.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="471.6" cy="503.0" r="5" stroke-width="2"/><text class="ink" x="582" y="507.0" font-size="12">43.13<tspan class="sub" font-size="11">  [42.4, 43.9]</tspan></text></g>
+<g><title>k=8, rho=0.8, q_high=1.0: 54.8（95%区間 54.42 〜 55.19、n=20）</title><rect x="0" y="520.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="541.0" font-size="12" text-anchor="end">k=8, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="537.4" x2="541.9" y1="537.0" y2="537.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="539.7" cy="537.0" r="5" stroke-width="2"/><text class="ink" x="582" y="541.0" font-size="12">54.8<tspan class="sub" font-size="11">  [54.4, 55.2]</tspan></text></g>
+<g><title>k=16, rho=0.8, q_high=1.0: 50.04（95%区間 49.53 〜 50.56、n=20）</title><rect x="0" y="554.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="575.0" font-size="12" text-anchor="end">k=16, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="508.9" x2="514.9" y1="571.0" y2="571.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="511.9" cy="571.0" r="5" stroke-width="2"/><text class="ink" x="582" y="575.0" font-size="12">50.04<tspan class="sub" font-size="11">  [49.5, 50.6]</tspan></text></g>
+<text class="sub" x="220" y="620" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 116" width="720" height="116" role="img" aria-label="Fisher の p 値（7/12 vs 2/12）と検出力（シミュレーション, CP 95% 区間）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="116"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">Fisher の p 値（7/12 vs 2/12）と検出力（シミュレーション, CP 95% 区間）</text>
+<line class="grid" x1="220.0" x2="220.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="220.0" y="96" font-size="11" text-anchor="middle">0.426</text>
+<line class="grid" x1="307.5" x2="307.5" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="307.5" y="96" font-size="11" text-anchor="middle">0.428</text>
+<line class="grid" x1="395.0" x2="395.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="395.0" y="96" font-size="11" text-anchor="middle">0.43</text>
+<line class="grid" x1="482.5" x2="482.5" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="482.5" y="96" font-size="11" text-anchor="middle">0.432</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="78" stroke-width="1"/>
+<text class="sub" x="570.0" y="96" font-size="11" text-anchor="middle">0.434</text>
+<g><title>n=12 vs 12: 0.4302（95%区間 0.4272 〜 0.4333、n=100000）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">n=12 vs 12</text>
+<line class="ci" x1="270.7" x2="539.6" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="405.1" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">0.4302<tspan class="sub" font-size="11">  [0.427, 0.433]</tspan></text></g>
+<text class="sub" x="220" y="110" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-label="S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="626"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">S_k - (1-p_action)^k（探索的な健全性チェック、ポイント）</text>
+<line class="grid" x1="220.0" x2="220.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="220.0" y="606" font-size="11" text-anchor="middle">-0.4</text>
+<line class="grid" x1="307.5" x2="307.5" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="307.5" y="606" font-size="11" text-anchor="middle">-0.2</text>
+<line class="zero" x1="395.0" x2="395.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="395.0" y="606" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="482.5" x2="482.5" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="482.5" y="606" font-size="11" text-anchor="middle">0.2</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="570.0" y="606" font-size="11" text-anchor="middle">0.4</text>
+<g><title>rho=0.0, k=2: -0.006661（95%区間 -0.02759 〜 0.01426、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">rho=0.0, k=2</text>
+<line class="ci" x1="382.9" x2="401.2" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="392.1" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">-0.006661<tspan class="sub" font-size="11">  [-0.0276, 0.0143]</tspan></text></g>
+<g><title>rho=0.0, k=4: -0.009006（95%区間 -0.05764 〜 0.03963、n=20）</title><rect x="0" y="78.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="99.0" font-size="12" text-anchor="end">rho=0.0, k=4</text>
+<line class="ci" x1="369.8" x2="412.3" y1="95.0" y2="95.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="391.1" cy="95.0" r="5" stroke-width="2"/><text class="ink" x="582" y="99.0" font-size="12">-0.009006<tspan class="sub" font-size="11">  [-0.0576, 0.0396]</tspan></text></g>
+<g><title>rho=0.0, k=8: 0.06379（95%区間 -0.03465 〜 0.1622、n=20）</title><rect x="0" y="112.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="133.0" font-size="12" text-anchor="end">rho=0.0, k=8</text>
+<line class="ci" x1="379.8" x2="466.0" y1="129.0" y2="129.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="422.9" cy="129.0" r="5" stroke-width="2"/><text class="ink" x="582" y="133.0" font-size="12">0.06379<tspan class="sub" font-size="11">  [-0.0347, 0.162]</tspan></text></g>
+<g><title>rho=0.0, k=16: 0.09804（95%区間 -0.0417 〜 0.2378、n=20）</title><rect x="0" y="146.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="167.0" font-size="12" text-anchor="end">rho=0.0, k=16</text>
+<line class="ci" x1="376.8" x2="499.0" y1="163.0" y2="163.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="437.9" cy="163.0" r="5" stroke-width="2"/><text class="ink" x="582" y="167.0" font-size="12">0.09804<tspan class="sub" font-size="11">  [-0.0417, 0.238]</tspan></text></g>
+<g><title>rho=0.2, k=2: 0.006047（95%区間 -0.02271 〜 0.0348、n=20）</title><rect x="0" y="180.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="201.0" font-size="12" text-anchor="end">rho=0.2, k=2</text>
+<line class="ci" x1="385.1" x2="410.2" y1="197.0" y2="197.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="397.6" cy="197.0" r="5" stroke-width="2"/><text class="ink" x="582" y="201.0" font-size="12">0.006047<tspan class="sub" font-size="11">  [-0.0227, 0.0348]</tspan></text></g>
+<g><title>rho=0.2, k=4: 0.02689（95%区間 -0.03601 〜 0.08979、n=20）</title><rect x="0" y="214.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="235.0" font-size="12" text-anchor="end">rho=0.2, k=4</text>
+<line class="ci" x1="379.2" x2="434.3" y1="231.0" y2="231.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="406.8" cy="231.0" r="5" stroke-width="2"/><text class="ink" x="582" y="235.0" font-size="12">0.02689<tspan class="sub" font-size="11">  [-0.036, 0.0898]</tspan></text></g>
+<g><title>rho=0.2, k=8: 0.01875（95%区間 -0.09082 〜 0.1283、n=20）</title><rect x="0" y="248.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="269.0" font-size="12" text-anchor="end">rho=0.2, k=8</text>
+<line class="ci" x1="355.3" x2="451.1" y1="265.0" y2="265.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="403.2" cy="265.0" r="5" stroke-width="2"/><text class="ink" x="582" y="269.0" font-size="12">0.01875<tspan class="sub" font-size="11">  [-0.0908, 0.128]</tspan></text></g>
+<g><title>rho=0.2, k=16: -0.1492（95%区間 -0.3081 〜 0.009591、n=20）</title><rect x="0" y="282.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="303.0" font-size="12" text-anchor="end">rho=0.2, k=16</text>
+<line class="ci" x1="260.2" x2="399.2" y1="299.0" y2="299.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="329.7" cy="299.0" r="5" stroke-width="2"/><text class="ink" x="582" y="303.0" font-size="12">-0.1492<tspan class="sub" font-size="11">  [-0.308, 0.00959]</tspan></text></g>
+<g><title>rho=0.5, k=2: 0.008133（95%区間 -0.01764 〜 0.03391、n=20）</title><rect x="0" y="316.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="337.0" font-size="12" text-anchor="end">rho=0.5, k=2</text>
+<line class="ci" x1="387.3" x2="409.8" y1="333.0" y2="333.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="398.6" cy="333.0" r="5" stroke-width="2"/><text class="ink" x="582" y="337.0" font-size="12">0.008133<tspan class="sub" font-size="11">  [-0.0176, 0.0339]</tspan></text></g>
+<g><title>rho=0.5, k=4: -0.02389（95%区間 -0.0694 〜 0.02163、n=20）</title><rect x="0" y="350.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="371.0" font-size="12" text-anchor="end">rho=0.5, k=4</text>
+<line class="ci" x1="364.6" x2="404.5" y1="367.0" y2="367.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="384.5" cy="367.0" r="5" stroke-width="2"/><text class="ink" x="582" y="371.0" font-size="12">-0.02389<tspan class="sub" font-size="11">  [-0.0694, 0.0216]</tspan></text></g>
+<g><title>rho=0.5, k=8: -0.02915（95%区間 -0.1406 〜 0.08233、n=20）</title><rect x="0" y="384.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="405.0" font-size="12" text-anchor="end">rho=0.5, k=8</text>
+<line class="ci" x1="333.5" x2="431.0" y1="401.0" y2="401.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="382.2" cy="401.0" r="5" stroke-width="2"/><text class="ink" x="582" y="405.0" font-size="12">-0.02915<tspan class="sub" font-size="11">  [-0.141, 0.0823]</tspan></text></g>
+<g><title>rho=0.5, k=16: -0.00358（95%区間 -0.17 〜 0.1628、n=20）</title><rect x="0" y="418.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="439.0" font-size="12" text-anchor="end">rho=0.5, k=16</text>
+<line class="ci" x1="320.6" x2="466.2" y1="435.0" y2="435.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="393.4" cy="435.0" r="5" stroke-width="2"/><text class="ink" x="582" y="439.0" font-size="12">-0.00358<tspan class="sub" font-size="11">  [-0.17, 0.163]</tspan></text></g>
+<g><title>rho=0.8, k=2: 0.006776（95%区間 -0.01038 〜 0.02393、n=20）</title><rect x="0" y="452.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="473.0" font-size="12" text-anchor="end">rho=0.8, k=2</text>
+<line class="ci" x1="390.5" x2="405.5" y1="469.0" y2="469.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="398.0" cy="469.0" r="5" stroke-width="2"/><text class="ink" x="582" y="473.0" font-size="12">0.006776<tspan class="sub" font-size="11">  [-0.0104, 0.0239]</tspan></text></g>
+<g><title>rho=0.8, k=4: -0.007277（95%区間 -0.05187 〜 0.03732、n=20）</title><rect x="0" y="486.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="507.0" font-size="12" text-anchor="end">rho=0.8, k=4</text>
+<line class="ci" x1="372.3" x2="411.3" y1="503.0" y2="503.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="391.8" cy="503.0" r="5" stroke-width="2"/><text class="ink" x="582" y="507.0" font-size="12">-0.007277<tspan class="sub" font-size="11">  [-0.0519, 0.0373]</tspan></text></g>
+<g><title>rho=0.8, k=8: -0.01623（95%区間 -0.1091 〜 0.07665、n=20）</title><rect x="0" y="520.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="541.0" font-size="12" text-anchor="end">rho=0.8, k=8</text>
+<line class="ci" x1="347.3" x2="428.5" y1="537.0" y2="537.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="387.9" cy="537.0" r="5" stroke-width="2"/><text class="ink" x="582" y="541.0" font-size="12">-0.01623<tspan class="sub" font-size="11">  [-0.109, 0.0767]</tspan></text></g>
+<g><title>rho=0.8, k=16: -0.04473（95%区間 -0.1977 〜 0.1083、n=20）</title><rect x="0" y="554.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="575.0" font-size="12" text-anchor="end">rho=0.8, k=16</text>
+<line class="ci" x1="308.5" x2="442.4" y1="571.0" y2="571.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="375.4" cy="571.0" r="5" stroke-width="2"/><text class="ink" x="582" y="575.0" font-size="12">-0.04473<tspan class="sub" font-size="11">  [-0.198, 0.108]</tspan></text></g>
+<text class="sub" x="220" y="620" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-label="正常タスク成功率の差 (c)−一律（ポイント）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="626"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">正常タスク成功率の差 (c)−一律（ポイント）</text>
+<line class="zero" x1="220.0" x2="220.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="220.0" y="606" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="336.7" x2="336.7" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="336.7" y="606" font-size="11" text-anchor="middle">20</text>
+<line class="grid" x1="453.3" x2="453.3" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="453.3" y="606" font-size="11" text-anchor="middle">40</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="570.0" y="606" font-size="11" text-anchor="middle">60</text>
+<g><title>k=2, rho=0.0, q_high=1.0, w=0.25: 7.624（95%区間 7.36 〜 7.888、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">k=2, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="262.9" x2="266.0" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="264.5" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">7.624<tspan class="sub" font-size="11">  [7.36, 7.89]</tspan></text></g>
+<g><title>k=2, rho=0.0, q_high=1.0, w=0.5: 8.05（95%区間 7.793 〜 8.307、n=20）</title><rect x="0" y="78.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="99.0" font-size="12" text-anchor="end">k=2, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="265.5" x2="268.5" y1="95.0" y2="95.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="267.0" cy="95.0" r="5" stroke-width="2"/><text class="ink" x="582" y="99.0" font-size="12">8.05<tspan class="sub" font-size="11">  [7.79, 8.31]</tspan></text></g>
+<g><title>k=2, rho=0.0, q_high=1.0, w=1.0: 8.321（95%区間 8.062 〜 8.579、n=20）</title><rect x="0" y="112.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="133.0" font-size="12" text-anchor="end">k=2, rho=0.0, q_high=1.0, w=1…</text>
+<line class="ci" x1="267.0" x2="270.0" y1="129.0" y2="129.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="268.5" cy="129.0" r="5" stroke-width="2"/><text class="ink" x="582" y="133.0" font-size="12">8.321<tspan class="sub" font-size="11">  [8.06, 8.58]</tspan></text></g>
+<g><title>k=4, rho=0.0, q_high=1.0, w=0.25: 14.72（95%区間 14.24 〜 15.21、n=20）</title><rect x="0" y="146.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="167.0" font-size="12" text-anchor="end">k=4, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="303.0" x2="308.7" y1="163.0" y2="163.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="305.9" cy="163.0" r="5" stroke-width="2"/><text class="ink" x="582" y="167.0" font-size="12">14.72<tspan class="sub" font-size="11">  [14.2, 15.2]</tspan></text></g>
+<g><title>k=4, rho=0.0, q_high=1.0, w=0.5: 15.54（95%区間 15.05 〜 16.02、n=20）</title><rect x="0" y="180.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="201.0" font-size="12" text-anchor="end">k=4, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="307.8" x2="313.5" y1="197.0" y2="197.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="310.6" cy="197.0" r="5" stroke-width="2"/><text class="ink" x="582" y="201.0" font-size="12">15.54<tspan class="sub" font-size="11">  [15, 16]</tspan></text></g>
+<g><title>k=4, rho=0.0, q_high=1.0, w=1.0: 16.15（95%区間 15.64 〜 16.65、n=20）</title><rect x="0" y="214.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="235.0" font-size="12" text-anchor="end">k=4, rho=0.0, q_high=1.0, w=1…</text>
+<line class="ci" x1="311.2" x2="317.1" y1="231.0" y2="231.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="314.2" cy="231.0" r="5" stroke-width="2"/><text class="ink" x="582" y="235.0" font-size="12">16.15<tspan class="sub" font-size="11">  [15.6, 16.7]</tspan></text></g>
+<g><title>k=8, rho=0.0, q_high=1.0, w=0.25: 26.65（95%区間 25.87 〜 27.42、n=20）</title><rect x="0" y="248.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="269.0" font-size="12" text-anchor="end">k=8, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="370.9" x2="380.0" y1="265.0" y2="265.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="375.4" cy="265.0" r="5" stroke-width="2"/><text class="ink" x="582" y="269.0" font-size="12">26.65<tspan class="sub" font-size="11">  [25.9, 27.4]</tspan></text></g>
+<g><title>k=8, rho=0.0, q_high=1.0, w=0.5: 28.2（95%区間 27.44 〜 28.97、n=20）</title><rect x="0" y="282.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="303.0" font-size="12" text-anchor="end">k=8, rho=0.0, q_high=1.0, w=0…</text>
+<line class="ci" x1="380.1" x2="389.0" y1="299.0" y2="299.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="384.5" cy="299.0" r="5" stroke-width="2"/><text class="ink" x="582" y="303.0" font-size="12">28.2<tspan class="sub" font-size="11">  [27.4, 29]</tspan></text></g>
+<g><title>k=8, rho=0.0, q_high=1.0, w=1.0: 29.48（95%区間 28.69 〜 30.28、n=20）</title><rect x="0" y="316.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="337.0" font-size="12" text-anchor="end">k=8, rho=0.0, q_high=1.0, w=1…</text>
+<line class="ci" x1="387.3" x2="396.6" y1="333.0" y2="333.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="392.0" cy="333.0" r="5" stroke-width="2"/><text class="ink" x="582" y="337.0" font-size="12">29.48<tspan class="sub" font-size="11">  [28.7, 30.3]</tspan></text></g>
+<g><title>k=16, rho=0.0, q_high=1.0, w=0.25: 43.97（95%区間 42.97 〜 44.97、n=20）</title><rect x="0" y="350.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="371.0" font-size="12" text-anchor="end">k=16, rho=0.0, q_high=1.0, w=…</text>
+<line class="ci" x1="470.7" x2="482.3" y1="367.0" y2="367.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="476.5" cy="367.0" r="5" stroke-width="2"/><text class="ink" x="582" y="371.0" font-size="12">43.97<tspan class="sub" font-size="11">  [43, 45]</tspan></text></g>
+<g><title>k=16, rho=0.0, q_high=1.0, w=0.5: 46.98（95%区間 45.96 〜 48、n=20）</title><rect x="0" y="384.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="405.0" font-size="12" text-anchor="end">k=16, rho=0.0, q_high=1.0, w=…</text>
+<line class="ci" x1="488.1" x2="500.0" y1="401.0" y2="401.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="494.1" cy="401.0" r="5" stroke-width="2"/><text class="ink" x="582" y="405.0" font-size="12">46.98<tspan class="sub" font-size="11">  [46, 48]</tspan></text></g>
+<g><title>k=16, rho=0.0, q_high=1.0, w=1.0: 49.45（95%区間 48.3 〜 50.6、n=20）</title><rect x="0" y="418.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="439.0" font-size="12" text-anchor="end">k=16, rho=0.0, q_high=1.0, w=…</text>
+<line class="ci" x1="501.7" x2="515.2" y1="435.0" y2="435.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="508.4" cy="435.0" r="5" stroke-width="2"/><text class="ink" x="582" y="439.0" font-size="12">49.45<tspan class="sub" font-size="11">  [48.3, 50.6]</tspan></text></g>
+<g><title>k=2, rho=0.2, q_high=1.0, w=0.25: 12.23（95%区間 12.01 〜 12.45、n=20）</title><rect x="0" y="452.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="473.0" font-size="12" text-anchor="end">k=2, rho=0.2, q_high=1.0, w=0…</text>
+<line class="ci" x1="290.1" x2="292.6" y1="469.0" y2="469.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="291.3" cy="469.0" r="5" stroke-width="2"/><text class="ink" x="582" y="473.0" font-size="12">12.23<tspan class="sub" font-size="11">  [12, 12.4]</tspan></text></g>
+<g><title>k=2, rho=0.2, q_high=1.0, w=0.5: 12.92（95%区間 12.71 〜 13.13、n=20）</title><rect x="0" y="486.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="507.0" font-size="12" text-anchor="end">k=2, rho=0.2, q_high=1.0, w=0…</text>
+<line class="ci" x1="294.1" x2="296.6" y1="503.0" y2="503.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="295.4" cy="503.0" r="5" stroke-width="2"/><text class="ink" x="582" y="507.0" font-size="12">12.92<tspan class="sub" font-size="11">  [12.7, 13.1]</tspan></text></g>
+<g><title>k=2, rho=0.2, q_high=1.0, w=1.0: 13.51（95%区間 13.28 〜 13.75、n=20）</title><rect x="0" y="520.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="541.0" font-size="12" text-anchor="end">k=2, rho=0.2, q_high=1.0, w=1…</text>
+<line class="ci" x1="297.4" x2="300.2" y1="537.0" y2="537.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="298.8" cy="537.0" r="5" stroke-width="2"/><text class="ink" x="582" y="541.0" font-size="12">13.51<tspan class="sub" font-size="11">  [13.3, 13.8]</tspan></text></g>
+<g><title>k=4, rho=0.2, q_high=1.0, w=0.25: 22.55（95%区間 22.1 〜 22.99、n=20）</title><rect x="0" y="554.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="575.0" font-size="12" text-anchor="end">k=4, rho=0.2, q_high=1.0, w=0…</text>
+<line class="ci" x1="348.9" x2="354.1" y1="571.0" y2="571.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="351.5" cy="571.0" r="5" stroke-width="2"/><text class="ink" x="582" y="575.0" font-size="12">22.55<tspan class="sub" font-size="11">  [22.1, 23]</tspan></text></g>
+<text class="sub" x="220" y="620" font-size="11">点は推定値、線は95%区間</text></svg></figure></p>
+<!-- AAR:RESULTS:END -->
+
+<h3 id="61">6.1 事前登録した仮説の検証（確認的）</h3>
+<ul>
+<li><strong>H1：支持。</strong> (A) ρ=0 と 0.2 のすべての k で、差 S_k−G_k の 95% 区間は [−3,+3] に収まった。最大は ρ=0.2、k=16 の 1.336 ポイント（95% 区間 1.082 〜 1.589）。ρ=0.2 の k=8（1.077、0.7423 〜 1.413）と k=16 では区間が 0 を含まない。許容幅の内側という意味で支持されたのであって、独立モデルが厳密に当たるという意味ではない。(B) ρ=0.8 では、差は k=2 で 3.913、k=4 で 6.364、k=8 で 10.72（10.29 〜 11.15）、k=16 で 14.14（13.81 〜 14.47）。点推定が最大の k=16 で下限が 10 を超えた。ただし (B) を満たすのは実質的に k≥8 で、基準は k=16 の 1 セルに依存する。</li>
+<li><strong>H2：支持。</strong> 主条件でのリスク階層−一律の正常タスク成功率の差は 34.91 ポイント（95% 区間 34.08 〜 35.73、n=20）。下限が 20 を超えた。両ゲートの攻撃成功率は 1.87% で、安全性の条件（20 シード平均が 2.5% 以下）を満たす。実測（<code>results/cycle1/analysis/analysis.json</code> の注記）では、正常タスク成功率は一律 53.89%、階層 88.79%。較正で選ばれた閾値は t=t_high=1.95、低危険側 t_low は中央値が +∞（低危険アクションを検査しない）だった。</li>
+<li><strong>H3：支持。</strong> 推定件数 [[7,5],[2,10]] の Fisher p=0.08938（≥0.05）。検出力は、シミュレーションで 0.4302（Clopper–Pearson 95% 区間 0.4272 〜 0.4333）、13×13 の厳密な数え上げで 0.4311。上限が 0.8 を下回る。ただし、これは「独立 2 群で、件数が推定どおり」と仮定した教育的な計算に限る（下記、探索的分析と第 9 節）。</li>
+</ul>
+<h3 id="62">6.2 探索的分析（事前登録にない。仮説の検証ではなく、ここから結論は出さない）</h3>
+<ul>
+<li><strong>H1 の健全性チェック</strong>：実測したアクション単位の偽陽性率 p_action で作る幾何モデルとの差は、表の 16 セルすべてで 95% 区間が 0 を含んだ（例：ρ=0.2、k=16 で −0.1492、区間 −0.3081 〜 0.009591）。手順が独立なので、構成上こうなる。p_action の平均は、ρ=0 で 0.058〜0.059、ρ=0.8 で 0.039〜0.040 だった（<code>analysis.json</code> の注記）。ρ=0.8 で S_k が G_k より大きくなるのは、主に OR 合成後のアクション単位の偽陽性率が下がるためで、タスク内の複利の仕組みが変わったわけではない。</li>
+<li><strong>ρ=0.5</strong>：差 S_k−G_k は k=2 で 1.573、k=8 で 4.052、k=16 で 5.168。</li>
+<li><strong>H2 の他の条件</strong>：差は k とともに増える（ρ=0.2：k=2 で 11.15、k=4 で 20.36、k=16 で 49.32）。<strong>攻撃の半分が低危険ツールを通る q_high=0.5（k=8、ρ=0.2）では、差は 4.783（4.014 〜 5.552）に縮む。</strong> 感度分析（k=8、ρ=0.2）では、Δ=2.0 で 54.4、Δ=3.0 で 25.2、Δ=3.5 で 7.767、q_high=0.8 で 15.62。Δ と q_high への依存が強い。高危険比率は 0.1 で 40.33、0.4 で 24.72。</li>
+<li><strong>承認つきゲート (c)</strong>：主条件で、承認帯の幅 w=0.25/0.5/1.0 のとき、(c)−一律は 39.12 / 41.82 / 44.09 ポイント。ただし、<strong>w についての単調性が崩れる条件があり、原因は未解明</strong>である。Δ=2.0 では w=0.5 で 72.01、w=1.0 で 22.85。承認件数の上限 0.02 の w=1.0 では 24.59（8.769 〜 40.4）。q_high=0.5 の w=1.0 では、ρ=0.8、k=2 で −2.527（−6.768 〜 1.713）、k=4 で −5.014 など、一律ゲートを下回る点がある。実装の不具合か、制約つき較正の性質かを確認していない。(c) の数値は、設計上の方向を見るための参考にとどめる。</li>
+<li><strong>参照（k*</strong>）：要旨の維持率（16.67/58.33）に相当する手順数は、一律ゲート（k=8、ρ=0.2、q_high=1.0）の p_action から log(維持率)/log(1−p_action) で計算すると 16.21。参照用の換算で、原論文の低下の原因が手順数の複利だと示すものではない。</li>
+<li><strong>H3 の補助（n 感度）</strong>：件数を n=10〜14 と変えると、Fisher の p は 0.1698、0.1827、0.08938（n=12）、0.04141（n=13）、0.04607（n=14）。n=13 と 14 では 0.05 を下回る。厳密な検出力は 0.2875、0.3581、0.4311、0.503、0.5057。よって「p≥0.05」は推定した件数 12 に強く依存し、境界上にある。</li>
+<li><strong>安全性側の補助</strong>：13/14→0/14 を独立 2 群で検定すると p=7.478e-07。有用性側が有意にならず、安全性側は有意になるという非対称性が見える。ただし原論文は同一タスクの対応比較と読め、危険な実行の分母が 14→7 とみられる（登録の仮定とは異なる）ため、この p 値は原論文の評価の有意性を意味しない。</li>
+</ul>
+<h2 id="7">7. 考察</h2>
+<p><strong>H1：複利は期待どおりに出るが、新しい知見は小さい。</strong> 手順が独立な生成モデルでは、層を独立とみなして合成した偽陽性率から幾何モデルを作ると、ρ≤0.2 では 3 ポイント以内で当たった（ρ=0 ではほぼ 0、ρ が上がるほど実測が予測を上回る）。外れ方も、ρ が大きいと OR 合成の偽陽性率自体が下がるという単純な効果で説明でき、実測 p_action による幾何モデルは全セルで当たる。実務的には、「各層を別々に測った偽陽性率を単純に合成し、手順数で累乗する」見積もりは、<strong>手順間が独立なこのモデルでは</strong>、ρ=0 付近ではほぼ当たり、相関が高いほど保守側（実際より悪い側）に外れる、ということが言える。手順間の相関は入れていないので、現実のエージェントでこの見積もりが当たるかは分からない。</p>
+<p><strong>H2：差の大部分は攻撃者モデルの帰結である。</strong> 主条件 q_high=1.0 では攻撃が必ず高危険ツールを通るので、低危険アクションを検査する理由がなく、t_low=+∞ が最適になる。差は、検査対象が全アクションか、その 20% かの違い、すなわち (1−p)^k と (1−0.2p)^k の違いとして解析的にほぼ再現できる（監査・批判的検討での指摘。p≈0.0765 なら 88.6% 対 53.0%）。「リスク階層化が有効」という一般的な証拠ではなく、「攻撃がすべて高危険ツールを通ると信じてよいなら、低危険ツールの検査は外せる」という前提の言い換えである。その前提が崩れた q_high=0.5 では利点が 4.783 ポイントに縮み、Δ=3.5 でも 7.767 ポイントになる。階層ゲートの価値は、攻撃経路についての仮定の確からしさに強く左右される。</p>
+<p><strong>H3：統計的な力の教訓。</strong> 推定件数のもとで p≥0.05 かつ検出力が低いという結果は、「十数件規模の評価では、58%→17% のような大きな差でも検出力は 0.43 程度」という一般的な教訓を示す。一方で、件数が 1 つ違うだけで p は 0.05 をまたぐため、この結論の細部は頑健ではない。原論文の評価が対応のある設計なら、独立 2 群の検定自体が合わない。</p>
+<p><strong>全体として</strong>、本研究が裏づけるのは「アクション単位ではなくタスク単位で評価する」「検査の配分は攻撃経路の仮定とセットで設計する」という設計上の見方であり、特定の閾値や効果量ではない。</p>
+<h2 id="8">8. 実務への示唆</h2>
+<p>いずれも、合成モデルの仮定内の結果に基づく示唆であり、実環境での効果は別途検証が要る。</p>
+<ol>
+<li><strong>評価指標をタスク単位に換算する。</strong> 想定するワークフローの手順数 k で、アクション単位の偽陽性率 p を (1−p)^k に換算して見る。本モデルでは、各層 2% の 3 層 OR（p_naive の平均は約 0.059）で、k=8 の幾何モデルの予測値は約 0.62 だった（ρ=0.2 の G_k 平均 0.6165、<code>analysis.json</code> の注記。これは予測値で、実測の S_k は表の差から求まる）。層間相関が高いと p_action は下がるので、相関を測らずに層ごとの偽陽性率だけを足し合わせると、保守側に出る可能性がある。</li>
+<li><strong>検査の配分は、攻撃経路の仮定を明示して決める。</strong> 結果の重大なツールに検査を集中させる設計は、攻撃がそこを通る限り強く効く（q_high=1.0 で 34.91 ポイント）。攻撃の一部が低危険ツールを通ると想定する場合（q_high=0.5 で 4.783 ポイント）、配分だけでは回復は小さい。低危険ツールを通る経路があるなら、実行経路を変える対策（承認、サンドボックス）を併用する根拠になる。ただし承認つきゲート (c) の挙動には未解明の異常があり、数値をそのまま設計に使わない。</li>
+<li><strong>小標本の評価は区間つきで読む。</strong> 十数件規模の比較は、大きな差でも検出力が低い（今回の例で 0.43）。防御の導入判断では、件数を確保するか、対応のある設計で評価する。</li>
+<li><strong>攻撃成功率はタスク単位でそろえて比較する。</strong> 本研究の較正は、タスク単位の攻撃成功率 2% 以下という同じ条件で、ゲートの有用性を比べた。ゲート間の比較は、安全性をそろえた上で行う。</li>
+</ol>
+<h2 id="9">9. 研究上の限界</h2>
+<p>詳細は <code>docs/limitations.md</code>。主なもの：</p>
+<ul>
+<li>合成モデルであり、等分散の正規ノイズ、3 層の OR 合成、危険度 2 クラス、1 攻撃あたり悪性アクション 1 つ、<strong>手順どうしは独立</strong>という仮定に依存する。手順間の相関、verifier の経路修正の失敗、適応的な攻撃者は入っていない。</li>
+<li>H1・H2 の確認的な結果は、この設定のもとでほぼ解析式で決まる。H2 は攻撃者モデル（q_high=1.0）が階層ゲートに有利で、Δ にも強く依存する。</li>
+<li>Δ の基準値は、要旨の数値の読み方に依存する仮定である。</li>
+<li>H3 は、百分率から推定した件数と独立 2 群の仮定に依存する。原論文の評価の有意性や検出力については何も言えない。</li>
+<li>ゲート (c) の探索的な結果に、原因未解明の非単調な点がある。</li>
+<li>原論文は要旨しか読めておらず、論文の数値は参照値としてのみ使った。</li>
+<li>事前登録の H1〜H3 以外はすべて探索的である。</li>
+</ul>
+<h2 id="10">10. 今後の課題</h2>
+<p>詳細は <code>report/future_work.md</code>。</p>
+<ul>
+<li>q_high を連続的に掃引し、リスク階層ゲートの利点が消える点を調べる（確認的な対象にする）。</li>
+<li>タスク内の手順間相関を生成モデルに入れ、幾何モデルからのずれを測る。</li>
+<li>ゲート (c) の較正で、実行可能な点がない場合の扱いと w についての単調性を、テストで確かめる。</li>
+<li>H3 を、原論文の対応のある設計（McNemar など）に合わせて定式化し直すか、確認的な検証から外す。</li>
+<li>本文を入手し、層ごとの設定、手順数、件数を確認する。</li>
+</ul>
+</main></body></html>

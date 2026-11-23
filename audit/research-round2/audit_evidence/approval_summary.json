@@ -1,0 +1,6 @@
+{
+  "count_fields_checked": 720,
+  "mismatches": [],
+  "boundary_examples": "passed",
+  "scope": "main condition only; stored seeds replayed, not independent fresh experiment"
+}

@@ -1,0 +1,10 @@
+claim_id,claim_text,source_locator,scope,primary_or_secondary,status,recalculation_level,evidence_ids,limitations,next_check
+C001,H1の事前規定(A)(B)が支持される,prereg/cycle1.json#/hypotheses/0,合成モデルの全16セル,primary,Verified,2,E001;E002;E005;E007,H1個票の層スコアは未保存。seed間のMonte Carlo区間であり実環境の区間ではない,
+C002,主条件で階層ゲートの正常成功率改善が20ポイント以上、両方式の攻撃成功率平均2.5%以下,prereg/cycle1.json#/hypotheses/1,"k8,rho.2,q1,Delta2.80697",primary,Verified,3,E001;E002;E003;E005;E007,q1は高危険クラスが全攻撃を包含する仮定。一般的安全性の保証ではない,
+C003,独立2群の教育的H3でp>=.05かつ検出力<.8,prereg/cycle1.json#/hypotheses/2,仮想独立12対12,secondary,Verified,2,E001;E002;E005;E007,原典への有意性/検出力の推論には使えない,
+C004,承認帯の格子下端の不一致は解消し再実行値は主条件で仕様と整合する,experiments/sim.py:81-103; results/cycle1/main/raw.jsonl,主条件の3幅・2系列・20seed,secondary,Verified,3 (stored-seed replay),E002;E004;E007,全条件のc最適化と抽選の独立再構築は未実施。既存テスト20件成功,
+C005,較正データから選んだ主条件a/b閾値を別評価系列へ固定する,experiments/run.py:49-90; raw_tasks.npz,主条件20seed,secondary,Verified,3,E003;E004;E007,Git時刻で外部の事前固定は証明できず、共通乱数による条件間の依存はある,
+C006,H3/安全性補助検定の原典への解釈は撤回・制限されている,experiments/analyze.py H3 note; docs/limitations.md:3-10,現行analysis.json,secondary,Verified,document + independent paired-table bounds,E004;E005;E006;E007,原典rawの独立再解析ではない,
+C007,原典のDOI・本文と参照数値は出版元で照合できる,"publisher PDF pp219,234,238",2026-11-23に閲覧できた版,secondary,Supported,primary source text,E006,PDF画像取得は失敗。発行未来日だけから不存在とは判断できない,
+C008,現実のエージェントでも同じ改善幅・安全性を実現する,監査上の外的妥当性検査,実環境への一般化,secondary,Not Tested,none,E001;E004,実モデル/適応攻撃/手順依存のデータなし,別の未使用実環境データが必要
+C009,関連研究に対する学術的新規性が確立している,監査上の新規性検査,網羅的文献比較,secondary,Not Tested,none,E006,原典照合のみ。網羅的探索は未実施,関連研究の系統的比較

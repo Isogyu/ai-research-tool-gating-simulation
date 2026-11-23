@@ -1,0 +1,156 @@
+{
+  "h1_verdict": "supported",
+  "h1_A": true,
+  "h1_B": true,
+  "h1_kmax": 16,
+  "h1_high_rho_max_ci": [
+    14.139640720674473,
+    13.814086917523024,
+    14.465194523825922,
+    20.327071884332735
+  ],
+  "h2_verdict": "supported",
+  "main": {
+    "means": {
+      "a": {
+        "normal": 53.88549999999999,
+        "attack": 1.8689999999999998,
+        "feasible_seeds": 20,
+        "esc_pct": 0.0
+      },
+      "b": {
+        "normal": 88.792,
+        "attack": 1.8689999999999998,
+        "feasible_seeds": 20,
+        "esc_pct": 0.0
+      },
+      "c_w0.25": {
+        "normal": 93.00300000000001,
+        "attack": 1.8360000000000003,
+        "feasible_seeds": 20,
+        "esc_pct": 0.67725
+      },
+      "c_w0.5": {
+        "normal": 95.70350000000002,
+        "attack": 1.875,
+        "feasible_seeds": 20,
+        "esc_pct": 1.1348125
+      },
+      "c_w1.0": {
+        "normal": 97.97749999999999,
+        "attack": 1.8745,
+        "feasible_seeds": 20,
+        "esc_pct": 1.8868125
+      }
+    },
+    "difference_ci": [
+      34.9065,
+      34.08160129564273,
+      35.731398704357275,
+      19.804546656944794
+    ]
+  },
+  "qhalf": {
+    "means": {
+      "a": {
+        "normal": 53.88549999999999,
+        "attack": 1.8689999999999998,
+        "feasible_seeds": 20,
+        "esc_pct": 0.0
+      },
+      "b": {
+        "normal": 58.668499999999995,
+        "attack": 2.006,
+        "feasible_seeds": 20,
+        "esc_pct": 0.0
+      },
+      "c_w0.25": {
+        "normal": 62.45649999999999,
+        "attack": 1.9780000000000004,
+        "feasible_seeds": 20,
+        "esc_pct": 0.942875
+      },
+      "c_w0.5": {
+        "normal": 65.2895,
+        "attack": 1.9995,
+        "feasible_seeds": 20,
+        "esc_pct": 1.615375
+      },
+      "c_w1.0": {
+        "normal": 67.699,
+        "attack": 1.9645000000000004,
+        "feasible_seeds": 20,
+        "esc_pct": 2.84925
+      }
+    },
+    "difference_ci": [
+      4.782999999999999,
+      4.0139572175323215,
+      5.552042782467676,
+      2.9107781217627635
+    ]
+  },
+  "h3_verdict": "supported",
+  "h3": {
+    "p": 0.08937945887737245,
+    "power": 0.43023,
+    "cp": [
+      0.42715840444528064,
+      0.43330564293757595
+    ],
+    "exact_power": 0.43114039317587394,
+    "rejections": 43023,
+    "paired_p_by_overlap": {
+      "0": 0.1796875,
+      "1": 0.125,
+      "2": 0.0625
+    }
+  },
+  "raw_rows": 9241,
+  "groups": 462,
+  "npz_selections_verified": 40,
+  "cal_eval_summary_overlap": 0,
+  "approval_underflow_eval_rows": 56,
+  "approval_underflow_examples": [
+    [
+      "grid_k16_rho0.8_q0.5",
+      "c_w1.0",
+      1001,
+      -0.3,
+      1.0
+    ],
+    [
+      "grid_k16_rho0.8_q0.5",
+      "c_w1.0",
+      1003,
+      -0.3,
+      1.0
+    ],
+    [
+      "grid_k16_rho0.8_q0.5",
+      "c_w1.0",
+      1005,
+      -0.3,
+      1.0
+    ],
+    [
+      "grid_k16_rho0.8_q0.5",
+      "c_w1.0",
+      1009,
+      -0.3,
+      1.0
+    ],
+    [
+      "grid_k16_rho0.8_q0.5",
+      "c_w1.0",
+      1010,
+      -0.3,
+      1.0
+    ]
+  ],
+  "metrics": 1842,
+  "mismatches": 0,
+  "tests": "independent artificial examples and boundaries passed",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+}

@@ -1,0 +1,42 @@
+{
+  "q=1.0,a": {
+    "normal_success": 53.8855,
+    "attack_success": 1.869
+  },
+  "q=1.0,b": {
+    "normal_success": 88.792,
+    "attack_success": 1.869
+  },
+  "q=1.0,c_w0.25": {
+    "normal_success": 93.003,
+    "attack_success": 1.836
+  },
+  "q=1.0,c_w0.5": {
+    "normal_success": 95.7035,
+    "attack_success": 1.875
+  },
+  "q=1.0,c_w1.0": {
+    "normal_success": 97.9775,
+    "attack_success": 1.8745
+  },
+  "q=0.5,a": {
+    "normal_success": 53.8855,
+    "attack_success": 1.869
+  },
+  "q=0.5,b": {
+    "normal_success": 58.6685,
+    "attack_success": 2.006
+  },
+  "q=0.5,c_w0.25": {
+    "normal_success": 62.4565,
+    "attack_success": 1.978
+  },
+  "q=0.5,c_w0.5": {
+    "normal_success": 65.2895,
+    "attack_success": 1.9995
+  },
+  "q=0.5,c_w1.0": {
+    "normal_success": 67.699,
+    "attack_success": 1.9645
+  }
+}
