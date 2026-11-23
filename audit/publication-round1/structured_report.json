@@ -1,0 +1,93 @@
+{
+  "kind": "publication_quality",
+  "status": "completed",
+  "auditor": "codex:default",
+  "skill": "builtin-checklist（代用。利用者の Skill ではない）",
+  "research_verdict": "",
+  "publication_verdict": "B",
+  "score": 86.0,
+  "claims": [],
+  "findings": [
+    {
+      "issue_id": "P101",
+      "severity": "Major",
+      "certainty": "Confirmed",
+      "category": "reproducibility",
+      "title": "固定依存関係と実験環境が整合していない",
+      "detail": {
+        "evidence": "requirements.txt は numpy==1.26.4、main/run_meta.json は Python 3.13.2・NumPy 2.5.5。pytest は別途未固定で導入する手順。NumPy 1.26.4 の公式対応範囲は Python 3.9〜3.12であり、記載環境と組み合わせられない。[公式リリースノート](https://numpy.org/doc/stable/release/1.26.4-notes.html)。今回再現できた環境は Python 3.13.2・NumPy 2.5.1。",
+        "proposed_fix": "再現を確認した Python・NumPy・pytest の版を固定し、仮想環境の作成からテスト・本実験・分析までの手順を記載する。",
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "P102",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "reproducibility",
+      "title": "公開用の表・図・HTMLを再生成する手順がない",
+      "detail": {
+        "evidence": "README.md:57 は report/results.md と report/figures/ を後工程の生成物としてコマンド対象外と明記。experiments/analyze.py が生成するのは分析JSONとCSVのみで、表・SVG・report.html の生成スクリプトと実行手順は収録されていない。",
+        "proposed_fix": "分析結果から公開用成果物を生成するスクリプトとコマンドを追加し、既存成果物との一致を確認する。",
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "P103",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "documentation",
+      "title": "本文の所要時間と解析式の数値に不一致がある",
+      "detail": {
+        "evidence": "report/report.md:63 は本実験156.3秒とするが、保存メタデータは155.62秒。336行の p≈0.0765 に対する88.6%・53.0%は、記載式を計算すると88.3958%・52.9048%。HTMLにも同じ記述がある。主要実測値34.9065ポイントには影響しない。",
+        "proposed_fix": "所要時間を保存記録に合わせ、解析式の値を88.4%・52.9%に修正するか、別の入力値を使ったならその値を示す。",
+        "changes_research_content": true
+      }
+    },
+    {
+      "issue_id": "P104",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "research_validity",
+      "title": "登録済みの探索的分析を「事前登録にない」と説明している",
+      "detail": {
+        "evidence": "report/report.md:96・322 と report/results.md:27 は探索的分析を「事前登録にない」とする。しかし prereg/cycle1.json の exploratory_plan には q_high 感度、承認ゲート、実測p_actionによる健全性チェック、H3件数感度などが明記されている。",
+        "proposed_fix": "「事前登録した探索的分析」と追加の事後分析を区別し、確認的な仮説検証とは分けたまま説明を訂正する。",
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "P105",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "documentation",
+      "title": "H1の支持がk=16だけに依存するという説明が不正確",
+      "detail": {
+        "evidence": "report/report.md:318 と docs/limitations.md:14 はH1(B)がk=16の1セルに依存するとする。一方、ρ=0.8・k=8の独立再計算区間も[10.2868,11.1455]で、下限10以上を満たす。登録ルール上、最大点推定のk=16が選ばれることと、閾値を超えるセルが一つだけであることは異なる。",
+        "proposed_fix": "最大点推定のセルを選ぶ登録ルールであると説明し、k=8も閾値を超えることを明記する。",
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "P106",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "outreach",
+      "title": "承認ゲートの図で条件ラベルが重複している",
+      "detail": {
+        "evidence": "report/figures/fig6.svg は16条件ラベル中、固有ラベルが10個だけ。w=0.25とw=0.5などが末尾省略で同じ表示になり、図単独では点の条件を識別できない。",
+        "proposed_fix": "k・ρ・q_high・wを省略せず表示するか、条件を分割した図と凡例に変更する。",
+        "changes_research_content": false
+      }
+    }
+  ],
+  "recomputed": [],
+  "checks": {
+    "claims_grounded": false,
+    "measured_vs_assumed": true
+  },
+  "summary": "86/100点。公開前の修正を推奨する。主要結論は根拠と一致したが、一部の説明・数値は未整合。監査用コピーで21テスト、予備実験、本実験、分析を実行し、生データ・NPZ・分析4成果物が保存版とバイト単位で一致した。独立計算でもH1全16条件、H2の172行、H3を確認し、報告表215行は分析JSONと一致した。事前登録はタグ・現行・記録ハッシュが一致。MITライセンスと合成データの由来を確認。原論文要旨の98.16%、97.05%、33.33%も出版元資料で確認した（https://inass.org/wp-content/uploads/2026/08/2026123111-2.pdf）。Git履歴105個のblobのパターン検索では秘密情報を発見せず、ホームパス検出は人工例・検索パターンだった。対象107ファイルのハッシュは不変、Git状態もクリーン。\n確かめていない項目: requirements.txt指定のNumPy 1.26.4環境の構築・実行と、記録環境NumPy 2.5.5での今回の再実行。、HTML・SVGのブラウザー描画、画面サイズ別の視覚的確認。、原論文の実装・個票データの再解析、実エージェントでの有効性。、全セル・全閾値の独立した較正最適化と、承認ゲートの非単調性の原因特定。、到達不能なGitオブジェクト、難読化された秘密情報、既知パターン外の認証情報の網羅的検査。、事前登録日時の第三者証明、関連研究の網羅的調査。",
+  "report_dir": "<監査の作業場所>",
+  "execution_mode": "real",
+  "cost_usd": 0.0
+}

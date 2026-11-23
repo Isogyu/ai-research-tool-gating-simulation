@@ -1,0 +1,1 @@
+H1: supported; H2: supported; H3: supported。件数の監査を通過（412 グループ、各 20 シード×10000 件）。主条件の独立再計算の照合: 一致。H1 以外の分析と H2 の他条件はすべて exploratory で verdict は null。
