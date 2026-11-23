@@ -1,6 +1,6 @@
-exit=0 duration=199.0s sandbox=seatbelt
+exit=0 duration=156.3s sandbox=seatbelt
 --- stdout ---
-done: stage=main rows=9241 elapsed=197.51s delta=2.8070
+done: stage=main rows=9241 elapsed=155.62s delta=2.8070
 
 --- stderr ---
 
