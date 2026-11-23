@@ -1,0 +1,6 @@
+exit=0 duration=0.6s sandbox=seatbelt
+--- stdout ---
+done: stage=pilot rows=48 elapsed=0.41s delta=2.8070
+
+--- stderr ---
+
