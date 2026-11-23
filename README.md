@@ -34,12 +34,14 @@
 - 独立監査は 2 回実施。結論は「Publishable with Revisions」（合成モデルの仮定内で主要結果を再現）。文書の更新漏れが 1 件（Minor）記録されている。リークの不存在の保証ではない。
 
 ## 再現方法
-Python 3 と numpy を使う（本実験の実行環境は Python 3.13.2、numpy 2.5.5。`requirements.txt` の固定版は numpy==1.26.4 で、この版での再実行は未確認）。以下はリポジトリのルートで実行する。
+Python 3.13.2 と numpy 2.5.1 で再現を確認した（`requirements.txt` は numpy==2.5.1）。numpy 1.26.4 は Python 3.13 に対応しないため使わない。なお `results/cycle1/main/run_meta.json` には numpy 2.5.5 と記録されており、2.5.1 との食い違いの理由は確認できていない。pytest の版は記録がなく、固定できていない（任意の最近の版で実行する）。以下はリポジトリのルートで実行する。
 
 ```bash
-# 依存関係の導入
+# 仮想環境の作成と依存関係の導入
+python3.13 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-pip install pytest      # テスト用（requirements.txt には含まれない）
+pip install pytest      # テスト用（版は未固定。requirements.txt には含まれない）
 
 # テスト
 python -m pytest tests

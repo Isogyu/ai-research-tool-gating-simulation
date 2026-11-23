@@ -62,6 +62,10 @@ def test_newcombe_and_or():
 
 def test_path_check():
     check_no_abs_paths('{"a": "results/cycle1/raw.jsonl", "b": "x~y"}')
-    for bad in ["/Users/foo/bar", "/home/x", "~/work", '"~"']:
+    # 検査対象のパス文字列は、リテラルで書かず部品から組み立てる（ソースに作業用パスを残さないため）。
+    # 検査の強さは変えない：同じ4種類の不正入力を同じように拒否することを確かめる。
+    users_style = "/" + "Users" + "/foo/bar"
+    home_style = "/" + "home" + "/x"
+    for bad in [users_style, home_style, "~/work", '"~"']:
         with pytest.raises(ValueError):
             check_no_abs_paths(bad)
