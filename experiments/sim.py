@@ -82,10 +82,25 @@ class Series:
         """ゲート(c)：各 t_b(j) での 1 タスクあたり承認件数 (N,G)。j=INF_IDX は承認なし。"""
         j = np.arange(G)
         up = self.Cext[:, j + 1]
-        low = self.Cext[:, np.maximum(j - w_steps + 1, 0)]
+        low = self.Cext[:, np.maximum(j - w_steps + 1, 0)].copy()
+        # 帯の下端 t_b-w が格子の下端(-1.00)より下になる j では、元の連続スコアで
+        # 「score <= t_b-w は承認なしで通過」を数える（格子添字へ丸めない）。
+        for jj in range(min(w_steps, G)):
+            thr = GRID[jj] - w_steps * STEP
+            low[:, jj] = ((self.m_n <= thr) & self.cls_n).sum(axis=1)
         n_esc = up - low
         n_esc[:, INF_IDX] = 0
         return n_esc
+
+    def band_masks_attack(self, jb: int, w_steps: int):
+        """高危険の攻撃アクションについて (承認帯に入る, 承認なしで通過) の真偽値配列。連続スコアで判定。"""
+        a_high = self.cls_a
+        if jb == INF_IDX:
+            return np.zeros(self.N, dtype=bool), a_high & (self.idx_a <= jb)
+        lower = GRID[jb] - w_steps * STEP
+        in_band = a_high & (self.m_a > lower) & (self.idx_a <= jb)
+        full_pass = a_high & (self.m_a <= lower)
+        return in_band, full_pass
 
 
 def argmax_lex(succ: np.ndarray, feasible: np.ndarray):
@@ -140,12 +155,11 @@ def calibrate_c(cal: Series, jl: int, w: float, acc: float, cap: float):
     idx = cal.idx_a
     pass_high = np.zeros(G)
     for jj in range(G):
+        in_b, full_p = cal.band_masks_attack(jj, ws)
         if jj == INF_IDX:
-            pass_high[jj] = (idx[cal.cls_a] <= jj).sum()
+            pass_high[jj] = full_p.sum()
             continue
-        full = (idx[cal.cls_a] <= jj - ws).sum()
-        band = ((idx[cal.cls_a] > jj - ws) & (idx[cal.cls_a] <= jj)).sum()
-        pass_high[jj] = full + band * (1 - acc)
+        pass_high[jj] = full_p.sum() + in_b.sum() * (1 - acc)
     pass_low = float((idx[~cal.cls_a] <= jl).sum())
     atk_exp = pass_high + pass_low
     feas = (atk_exp <= ATTACK_TARGET * cal.N + 1e-9) & (esc_frac <= cap + 1e-12)
@@ -188,12 +202,7 @@ def eval_c(s: Series, jl: int, jb: int, w: float, acc: float, rng):
     wrong = rng.binomial(n_esc, 1.0 - acc)  # 承認件数ごとに誤判断（正常→拒否）を抽選
     normal_ok = (s.hi <= jb) & (s.lo <= jl) & (wrong == 0)
     a_high = s.cls_a
-    if jb == INF_IDX:
-        in_band = np.zeros(s.N, dtype=bool)
-        full_pass = a_high & (s.idx_a <= jb)
-    else:
-        in_band = a_high & (s.idx_a > jb - ws) & (s.idx_a <= jb)
-        full_pass = a_high & (s.idx_a <= jb - ws)
+    in_band, full_pass = s.band_masks_attack(jb, ws)
     err = in_band & (rng.random(s.N) < (1.0 - acc))  # 承認者の誤り（悪性→承認）
     atk_pass = full_pass | err | (~a_high & (s.idx_a <= jl))
     return {

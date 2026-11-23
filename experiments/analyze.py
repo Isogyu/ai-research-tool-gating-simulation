@@ -233,7 +233,7 @@ def main():
     add("H3", "Fisher の p 値（7/12 vs 2/12）と検出力（シミュレーション, CP 95% 区間）", "n=12 vs 12",
         None, "confirmatory", verdict=h3_verdict, ci=(pw, cp[0], cp[1]), eff=rd[0], p=p_obs, n=cnt.sum(),
         test="自作 Fisher 正確検定（両側, 1+1e-7 方式）+ 100,000 回の二項シミュレーション",
-        note=f"p={p_obs:.4f}; 検出力(sim)={pw:.4f}; 厳密な検出力={pw_exact:.4f}; "
+        note=f"【独立2群モデルの教育的例。原典は同一タスクの対応比較なので、この検出力を原典評価の検出力とは断定できない】p={p_obs:.4f};検出力(sim)={pw:.4f}; 厳密な検出力={pw_exact:.4f}; "
              f"リスク差={rd[0]:.4f} Newcombe95%[{rd[1]:.4f},{rd[2]:.4f}]; OR={odds_ratio(7, 5, 2, 10)}")
     add("H3", "リスク差 7/12−2/12（Newcombe 95%）", "n=12 vs 12", None, "exploratory", ci=rd, eff=odds_ratio(7, 5, 2, 10),
         p=p_obs, n=24, test="Newcombe (method 10)", note="effect_size はオッズ比")
@@ -250,7 +250,9 @@ def main():
     rd_s = newcombe_diff(13, 14, 0, 14)
     add("H3", "安全性: 13/14→0/14 の Fisher p とリスク差", "n=14 vs 14", None, "exploratory", ci=rd_s,
         eff=odds_ratio(13, 1, 0, 14), p=p_s, n=28, test="Fisher + Newcombe",
-        note=f"安全性の改善は p={p_s:.2e} で有意。有用性 7/12→2/12 は p={p_obs:.4f} で非有意（非対称性）。OR は 0 セルのため None")
+        note=f"独立2群を仮定した教育的な計算（14→14）。原典は同一タスクの対応比較で、危険分母は14→7であり、"
+             f"この p={p_s:.2e} を原典評価の有意性として解釈してはならない。有用性 7/12→2/12 の独立Fisher p={p_obs:.4f} も同様に"
+             "原典の対応構造を反映しない（対応を仮定した McNemar の範囲は .0625〜.1797）。OR は 0 セルのため None")
 
     # ------------------------------------------------------------------ 再計算の照合（主条件）
     npz = inp / "raw_tasks.npz"

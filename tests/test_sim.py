@@ -21,6 +21,42 @@ def test_grid():
     assert gi.tolist() == [0, 20, 21, 141, 141]
 
 
+def _manual_series(m_n_rows, cls_rows, m_a, cls_a):
+    """手で与えたスコアで Series を作る（乱数は使わない）。"""
+    s = small_series(N=len(m_n_rows), k=len(m_n_rows[0]))
+    s.m_n = np.array(m_n_rows, float)
+    s.cls_n = np.array(cls_rows, bool)
+    s.idx_n = sim.grid_index(s.m_n)
+    s.m_a = np.array(m_a, float)
+    s.cls_a = np.array(cls_a, bool)
+    s.idx_a = sim.grid_index(s.m_a)
+    N = len(m_n_rows)
+    flat = (np.arange(N)[:, None] * sim.G + s.idx_n)[s.cls_n]
+    cnt = np.bincount(flat, minlength=N * sim.G).reshape(N, sim.G)
+    s.Cext = np.concatenate([np.zeros((N, 1), dtype=np.int64), cnt.cumsum(axis=1)], axis=1)
+    return s
+
+
+def test_approval_band_below_grid_floor():
+    """score <= t_b - w は承認なしで通過。t_b=-0.3, w=1 → 下端 -1.3。score=-2 は承認帯に入らない。"""
+    s = _manual_series([[-2.0, -1.2, -0.5]], [[True, True, True]], [-2.0], [True])
+    jb = int(sim.grid_index(np.array([-0.3]))[0])
+    ws = 20
+    # -2.0 は帯の外(承認なし)、-1.2 と -0.5 は (-1.3, -0.3] の中 → 2 件
+    assert s.esc_counts(ws)[0, jb] == 2
+    in_band, full = s.band_masks_attack(jb, ws)
+    assert not in_band[0] and full[0]
+
+
+def test_approval_band_equality_and_inf():
+    """下端ちょうど(-1.3 ≒ 格子上の点)は承認なし側。無限閾値では承認なし。"""
+    s = _manual_series([[0.0, 0.5]], [[True, True]], [0.0], [True])
+    jb = int(sim.grid_index(np.array([1.0]))[0])  # t_b=1.0, w=0.5 → 下端 0.5
+    # 0.0 も 0.5(=下端, 等号は承認なし側) も承認帯 (0.5, 1.0] の外 → 0 件
+    assert s.esc_counts(10)[0, jb] == 0
+    assert s.esc_counts(10)[0, sim.INF_IDX] == 0
+
+
 def test_geometric_model_hand():
     p = 0.0588
     assert (1 - p) ** 8 == pytest.approx(0.6149, abs=1e-3)
