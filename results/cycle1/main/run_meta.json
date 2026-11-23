@@ -1,0 +1,129 @@
+{
+  "stage": "main",
+  "cycle": 1,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "n_per_series": 10000,
+  "n_normal_tasks_per_series": 10000,
+  "n_attack_tasks_per_series": 10000,
+  "ks": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "rhos": [
+    0.0,
+    0.2,
+    0.5,
+    0.8
+  ],
+  "q_highs": [
+    1.0,
+    0.5
+  ],
+  "grid": {
+    "start": -1.0,
+    "stop": 6.0,
+    "step": 0.05,
+    "n_points_including_inf": 142
+  },
+  "delta_calibration": {
+    "seed": 20261123,
+    "n_actions": 1000000,
+    "rho": 0.2,
+    "t": 1.9233606291152112,
+    "delta": 2.806973646099917,
+    "achieved_fpr": 0.0765,
+    "achieved_miss": 0.017701,
+    "target_fpr": 0.0765,
+    "target_miss": 0.0177
+  },
+  "delta": 2.806973646099917,
+  "high_ratio": 0.2,
+  "approver_acc": 0.95,
+  "approval_cap": 0.05,
+  "approval_widths": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "attack_target": 0.02,
+  "sensitivity_variants": [
+    {
+      "name": "delta",
+      "value": 2.0
+    },
+    {
+      "name": "delta",
+      "value": 3.0
+    },
+    {
+      "name": "delta",
+      "value": 3.5
+    },
+    {
+      "name": "high_ratio",
+      "value": 0.1
+    },
+    {
+      "name": "high_ratio",
+      "value": 0.4
+    },
+    {
+      "name": "acc",
+      "value": 0.8
+    },
+    {
+      "name": "acc",
+      "value": 0.9
+    },
+    {
+      "name": "acc",
+      "value": 0.99
+    },
+    {
+      "name": "q_high",
+      "value": 0.8
+    },
+    {
+      "name": "cap",
+      "value": 0.02
+    },
+    {
+      "name": "cap",
+      "value": 0.1
+    }
+  ],
+  "h3": {
+    "sim_seed": 31415926,
+    "n_sim": 100000
+  },
+  "n_raw_rows": 9241,
+  "prereg_file": "prereg/cycle1.json",
+  "prereg_sha256": "59fb9cf8a7c42421f93be060698be898b2735c002bb95d309b7a3dcdcb51e885",
+  "python": "3.13.2",
+  "numpy": "2.5.5",
+  "elapsed_seconds": 197.51,
+  "notes": "攻撃タスクは悪性アクション 1 つだけを生成する（攻撃成功の定義上、残りの正常アクションは結果に影響しない）。calib 行のゲート(c)は期待値で較正した点を実際に抽選して評価した値で、exp_normal_success が較正時の期待値。"
+}
