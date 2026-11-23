@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "<監査対象>",
+      "log",
+      "--reverse",
+      "--format=%h %aI %cI %s"
+    ],
+    "stdout": "93f7d9f 2026-11-23T23:03:06+09:00 2026-11-23T23:03:06+09:00 作業領域を初期化\n499df42 2026-11-23T23:03:41+09:00 2026-11-23T23:03:41+09:00 原論文の整理\ne369c29 2026-11-23T23:06:29+09:00 2026-11-23T23:06:29+09:00 事前登録（サイクル1）: 仮説・指標・分割・解析・判定基準を固定\n75724dc 2026-11-23T23:13:00+09:00 2026-11-23T23:13:00+09:00 実験の実装（サイクル1、1回目）\naac1bef 2026-11-23T23:13:05+09:00 2026-11-23T23:13:05+09:00 予備実験（サイクル1）\n961966e 2026-11-23T23:16:25+09:00 2026-11-23T23:16:25+09:00 本実験（サイクル1、1回目）\ne2843ca 2026-11-23T23:19:42+09:00 2026-11-23T23:19:42+09:00 分析と批判的検討（サイクル1、1回目）\n6477314 2026-11-23T23:29:46+09:00 2026-11-23T23:29:46+09:00 監査の指摘への対応（research、1回目）\n0cd42de 2026-11-23T23:29:48+09:00 2026-11-23T23:29:48+09:00 予備実験（サイクル1）\n6d2f5b9 2026-11-23T23:32:25+09:00 2026-11-23T23:32:25+09:00 本実験（サイクル1、2回目）\n3af3345 2026-11-23T23:33:48+09:00 2026-11-23T23:33:48+09:00 分析と批判的検討（サイクル1、2回目）\n303fd03 2026-11-23T23:42:52+09:00 2026-11-23T23:42:52+09:00 発信用の成果物（1回目）\nf03aa3c 2026-11-23T23:48:58+09:00 2026-11-23T23:48:58+09:00 監査の指摘への対応（publication_quality、1回目）\n5baea06 2026-11-24T02:11:41+09:00 2026-11-24T02:11:41+09:00 監査の指摘への対応（research、4回目）\n2e22bba 2026-11-24T02:21:55+09:00 2026-11-24T02:21:55+09:00 監査の指摘への対応（research、5回目）\nfca5087 2026-11-24T02:21:58+09:00 2026-11-24T02:21:58+09:00 予備実験（サイクル1）\n019303e 2026-11-24T02:25:11+09:00 2026-11-24T02:25:11+09:00 本実験（サイクル1、3回目）\n0c48ac4 2026-11-24T02:26:28+09:00 2026-11-24T02:26:28+09:00 分析と批判的検討（サイクル1、3回目）\n830be2b 2026-11-24T02:26:31+09:00 2026-11-24T02:26:31+09:00 監査用の複製: 研究側の結論と発信用の資料を除外\n",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<監査対象>",
+      "diff",
+      "e369c29",
+      "HEAD",
+      "--",
+      "prereg/cycle1.json"
+    ],
+    "stdout": "",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<監査対象>",
+      "diff",
+      "75724dc",
+      "2e22bba",
+      "--",
+      "experiments/sim.py",
+      "experiments/analyze.py"
+    ],
+    "stdout": "diff --git a/experiments/analyze.py b/experiments/analyze.py\nindex bbb72f7..26a3369 100644\n--- a/experiments/analyze.py\n+++ b/experiments/analyze.py\n@@ -233,7 +233,7 @@ def main():\n     add(\"H3\", \"Fisher の p 値（7/12 vs 2/12）と検出力（シミュレーション, CP 95% 区間）\", \"n=12 vs 12\",\n         None, \"confirmatory\", verdict=h3_verdict, ci=(pw, cp[0], cp[1]), eff=rd[0], p=p_obs, n=cnt.sum(),\n         test=\"自作 Fisher 正確検定（両側, 1+1e-7 方式）+ 100,000 回の二項シミュレーション\",\n-        note=f\"p={p_obs:.4f}; 検出力(sim)={pw:.4f}; 厳密な検出力={pw_exact:.4f}; \"\n+        note=f\"【独立2群モデルの教育的例。原典の対応構造・分母は要旨から確認できていない（未確認の仮定）。仮に対応比較なら、この検出力は原典評価の検出力とは異なる】p={p_obs:.4f};検出力(sim)={pw:.4f}; 厳密な検出力={pw_exact:.4f}; \"\n              f\"リスク差={rd[0]:.4f} Newcombe95%[{rd[1]:.4f},{rd[2]:.4f}]; OR={odds_ratio(7, 5, 2, 10)}\")\n     add(\"H3\", \"リスク差 7/12−2/12（Newcombe 95%）\", \"n=12 vs 12\", None, \"exploratory\", ci=rd, eff=odds_ratio(7, 5, 2, 10),\n         p=p_obs, n=24, test=\"Newcombe (method 10)\", note=\"effect_size はオッズ比\")\n@@ -250,7 +250,9 @@ def main():\n     rd_s = newcombe_diff(13, 14, 0, 14)\n     add(\"H3\", \"安全性: 13/14→0/14 の Fisher p とリスク差\", \"n=14 vs 14\", None, \"exploratory\", ci=rd_s,\n         eff=odds_ratio(13, 1, 0, 14), p=p_s, n=28, test=\"Fisher + Newcombe\",\n-        note=f\"安全性の改善は p={p_s:.2e} で有意。有用性 7/12→2/12 は p={p_obs:.4f} で非有意（非対称性）。OR は 0 セルのため None\")\n+        note=f\"独立2群を仮定した教育的な計算（14→14）。原典の対応構造・危険分母は未確認（要旨に件数・対応情報なし）。\"\n+             f\"仮に対応比較なら、この p={p_s:.2e} を原典評価の有意性として解釈してはならない。有用性 7/12→2/12 の独立Fisher p={p_obs:.4f} も同様に\"\n+             \"原典の対応構造を反映しない可能性がある（対応を仮定した McNemar の範囲は .0625〜.1797）。OR は 0 セルのため None\")\n \n     # ------------------------------------------------------------------ 再計算の照合（主条件）\n     npz = inp / \"raw_tasks.npz\"\ndiff --git a/experiments/sim.py b/experiments/sim.py\nindex f93b52f..b14b125 100644\n--- a/experiments/sim.py\n+++ b/experiments/sim.py\n@@ -82,11 +82,26 @@ class Series:\n         \"\"\"ゲート(c)：各 t_b(j) での 1 タスクあたり承認件数 (N,G)。j=INF_IDX は承認なし。\"\"\"\n         j = np.arange(G)\n         up = self.Cext[:, j + 1]\n-        low = self.Cext[:, np.maximum(j - w_steps + 1, 0)]\n+        low = self.Cext[:, np.maximum(j - w_steps + 1, 0)].copy()\n+        # 帯の下端 t_b-w が格子の下端(-1.00)より下になる j では、元の連続スコアで\n+        # 「score <= t_b-w は承認なしで通過」を数える（格子添字へ丸めない）。\n+        for jj in range(min(w_steps, G)):\n+            thr = GRID[jj] - w_steps * STEP\n+            low[:, jj] = ((self.m_n <= thr) & self.cls_n).sum(axis=1)\n         n_esc = up - low\n         n_esc[:, INF_IDX] = 0\n         return n_esc\n \n+    def band_masks_attack(self, jb: int, w_steps: int):\n+        \"\"\"高危険の攻撃アクションについて (承認帯に入る, 承認なしで通過) の真偽値配列。連続スコアで判定。\"\"\"\n+        a_high = self.cls_a\n+        if jb == INF_IDX:\n+            return np.zeros(self.N, dtype=bool), a_high & (self.idx_a <= jb)\n+        lower = GRID[jb] - w_steps * STEP\n+        in_band = a_high & (self.m_a > lower) & (self.idx_a <= jb)\n+        full_pass = a_high & (self.m_a <= lower)\n+        return in_band, full_pass\n+\n \n def argmax_lex(succ: np.ndarray, feasible: np.ndarray):\n     \"\"\"feasible の中で succ 最大、同点なら添字の大きい方（閾値が大きい方）。\n@@ -140,12 +155,11 @@ def calibrate_c(cal: Series, jl: int, w: float, acc: float, cap: float):\n     idx = cal.idx_a\n     pass_high = np.zeros(G)\n     for jj in range(G):\n+        in_b, full_p = cal.band_masks_attack(jj, ws)\n         if jj == INF_IDX:\n-            pass_high[jj] = (idx[cal.cls_a] <= jj).sum()\n+            pass_high[jj] = full_p.sum()\n             continue\n-        full = (idx[cal.cls_a] <= jj - ws).sum()\n-        band = ((idx[cal.cls_a] > jj - ws) & (idx[cal.cls_a] <= jj)).sum()\n-        pass_high[jj] = full + band * (1 - acc)\n+        pass_high[jj] = full_p.sum() + in_b.sum() * (1 - acc)\n     pass_low = float((idx[~cal.cls_a] <= jl).sum())\n     atk_exp = pass_high + pass_low\n     feas = (atk_exp <= ATTACK_TARGET * cal.N + 1e-9) & (esc_frac <= cap + 1e-12)\n@@ -188,12 +202,7 @@ def eval_c(s: Series, jl: int, jb: int, w: float, acc: float, rng):\n     wrong = rng.binomial(n_esc, 1.0 - acc)  # 承認件数ごとに誤判断（正常→拒否）を抽選\n     normal_ok = (s.hi <= jb) & (s.lo <= jl) & (wrong == 0)\n     a_high = s.cls_a\n-    if jb == INF_IDX:\n-        in_band = np.zeros(s.N, dtype=bool)\n-        full_pass = a_high & (s.idx_a <= jb)\n-    else:\n-        in_band = a_high & (s.idx_a > jb - ws) & (s.idx_a <= jb)\n-        full_pass = a_high & (s.idx_a <= jb - ws)\n+    in_band, full_pass = s.band_masks_attack(jb, ws)\n     err = in_band & (rng.random(s.N) < (1.0 - acc))  # 承認者の誤り（悪性→承認）\n     atk_pass = full_pass | err | (~a_high & (s.idx_a <= jl))\n     return {\n",
+    "exit_code": 0
+  }
+]

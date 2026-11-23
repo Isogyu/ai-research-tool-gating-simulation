@@ -1,0 +1,9 @@
+{
+  "infeasible_rows_by_gate": {},
+  "threshold_mismatch": 0,
+  "a_b_calib_infeasible": 0,
+  "expected_cells_match": true
+}
+sens_delta=2.0_k8_rho0.2|c_w1.0 {"n": 20, "infeasible": 0, "thresholds": {"0.25": 20}, "eval_cap_exceed": 0}
+sens_cap=0.02_k8_rho0.2|c_w1.0 {"n": 20, "infeasible": 0, "thresholds": {"2.8": 12, "2.75": 3, "-0.25": 3, "-0.3": 2}, "eval_cap_exceed": 1}
+grid_k4_rho0.8_q0.5|c_w1.0 {"n": 20, "infeasible": 0, "thresholds": {"-0.15": 6, "2.0": 1, "-0.1": 7, "1.85": 1, "1.9": 1, "1.95": 2, "-0.05": 2}, "eval_cap_exceed": 3}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-23T17:28:02.146078+00:00",
+  "command": [
+    "<監査の作業場所>/../venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "<監査の作業場所>/independent_checks/pytest_tmp"
+  ],
+  "cwd": "<監査の作業場所>/independent_checks/test_copy",
+  "exit_code": 0
+}

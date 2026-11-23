@@ -1,0 +1,10 @@
+claim_id,claim_text,source_locator,scope,primary_or_secondary,status,recalculation_level,evidence_ids,limitations,next_check
+C001,H1の登録判定は支持（低相関全kは±3点内、高相関最大kの下限は10点以上）,prereg/cycle1.json#/hypotheses/0; results/cycle1/analysis/analysis.json#results[H1],生成モデル内の20シード,primary,Verified,2,E001;E002;E003;E005,H1のタスク別スコアは未保存。層間相関と手順間相関を区別。,実環境一般化は別実験
+C002,主H2の階層−一律34.9065点と評価攻撃成功率1.869%（両方式）,prereg/cycle1.json#/hypotheses/1; raw.jsonl keys cell=grid_k8_rho0.2_q1.0,q_high=1.0の合成主条件,primary,Verified,3,E002;E003;E004;E005;E006,攻撃が常に高危険クラスという有利な仮定。現実の効力ではない。,なし（保存された主条件の範囲）
+C003,独立2群の仮想例でFisher p>=.05、検出力<.8、H3登録判定は支持,prereg/cycle1.json#/hypotheses/2; raw.jsonl type=h3_sim,各群12件の独立二項モデルの教育的計算,primary,Verified,2,E002;E003;E005;E007,原典は対応比較。原典の有意性・検出力の証明としては使えない。,原典への推論にはタスクの対応データが必要
+C004,探索的な差・感度とトレードオフ表は保存されたカウントから再集計可能,"results/cycle1/analysis/{analysis.json,tradeoff.csv,sensitivity.csv}",全grid32セルと感度11セル、承認ゲート含む,secondary,Verified,2,E003;E005,ゲートcの原スコア/承認乱数は保存されず、個別生成経路は未検証。CSVの数値列を照合した。,cの機構は新しい保存データなしでは未確定
+C005,実装は較正/評価の別乱数系列を使い、主条件で完全一致のスコア重複を認めない,experiments/sim.py:rng_for; experiments/run.py:run_cell; raw_tasks.npz,静的コードと保存主条件,secondary,Supported,3,E004;E005;E006,全アクションスコアがないため独立性を完全証明しない。条件間の乱数共有は対応比較として意図されたもの。,全splitの真正性は独立実行記録が必要
+C006,最終発信用原稿・図の数値/表現/視覚品質を確認できる,report/report.md; report/report.html; report/figures/fig1.svg..fig6.svg,受領作業ツリー,primary,Not Tested,N/A,E001;E008,11発信ファイルが削除状態。Git履歴の過去版は受領最終物の代わりにしない。,I001: 最終成果物を含めて再提出
+C007,原典の識別子と主要要旨数値、および対応比較という解釈,DOI:10.22266/ijies2026.1231.11; docs/limitations.md:23,出版社PDFの該当箇所と照合,secondary,Supported,N/A,E007,原典の実験結果そのものは再現せず。全文精読・体系的関連研究調査ではない。,公開版を固定し参照範囲を記録
+C008,事前登録が初回結果閲覧以前に固定されたこと,prereg/cycle1.json; git history e369c29→75724dc→961966e,受領Git履歴,secondary,Inconclusive,N/A,E001;E002,登録内容は履歴内で不変、登録コミットが実装/結果コミットに先行。ただし自己申告時刻だけで外部の事前固定は証明しない。,第三者登録/CI等の時刻証拠
+C009,実エージェントでも同じ安全性・有用性改善が得られる,prereg/cycle1.json#/threats_to_validity; README.md:23-29,外的妥当性（研究は主張を制限）,secondary,Not Tested,N/A,E002;E006,実エージェントの実験は保存されていない。追加生成・有料APIは実行していない。,別途承認済みの実環境検証が必要

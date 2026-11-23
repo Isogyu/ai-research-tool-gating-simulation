@@ -1,0 +1,987 @@
+{
+  "manual_assertions": 4,
+  "approval_attack_rows": 120,
+  "exact_shared_main_score_tuples": 0,
+  "pairing_sensitivity": [
+    {
+      "both_success": 0,
+      "lost": 7,
+      "gained": 2,
+      "p": 0.1796875
+    },
+    {
+      "both_success": 1,
+      "lost": 6,
+      "gained": 1,
+      "p": 0.125
+    },
+    {
+      "both_success": 2,
+      "lost": 5,
+      "gained": 0,
+      "p": 0.0625
+    }
+  ],
+  "approval_attack_checks": [
+    {
+      "seed": 1001,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 176,
+      "attack_success": 191,
+      "expected_attack_success": 190.8
+    },
+    {
+      "seed": 1001,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 480,
+      "attack_success": 162,
+      "expected_attack_success": 170.00000000000003
+    },
+    {
+      "seed": 1001,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1552,
+      "attack_success": 196,
+      "expected_attack_success": 198.60000000000008
+    },
+    {
+      "seed": 1001,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 183,
+      "attack_success": 222,
+      "expected_attack_success": 220.15
+    },
+    {
+      "seed": 1001,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 482,
+      "attack_success": 216,
+      "expected_attack_success": 207.10000000000002
+    },
+    {
+      "seed": 1001,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1610,
+      "attack_success": 227,
+      "expected_attack_success": 230.50000000000006
+    },
+    {
+      "seed": 1002,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 194,
+      "attack_success": 173,
+      "expected_attack_success": 175.70000000000002
+    },
+    {
+      "seed": 1002,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 547,
+      "attack_success": 183,
+      "expected_attack_success": 193.35000000000002
+    },
+    {
+      "seed": 1002,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1600,
+      "attack_success": 195,
+      "expected_attack_success": 199.00000000000006
+    },
+    {
+      "seed": 1002,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 178,
+      "attack_success": 167,
+      "expected_attack_success": 171.9
+    },
+    {
+      "seed": 1002,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 496,
+      "attack_success": 186,
+      "expected_attack_success": 187.8
+    },
+    {
+      "seed": 1002,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1571,
+      "attack_success": 175,
+      "expected_attack_success": 186.55000000000007
+    },
+    {
+      "seed": 1003,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 197,
+      "attack_success": 175,
+      "expected_attack_success": 176.85000000000002
+    },
+    {
+      "seed": 1003,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 565,
+      "attack_success": 201,
+      "expected_attack_success": 195.25000000000003
+    },
+    {
+      "seed": 1003,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1464,
+      "attack_success": 163,
+      "expected_attack_success": 169.20000000000005
+    },
+    {
+      "seed": 1003,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 189,
+      "attack_success": 181,
+      "expected_attack_success": 182.45000000000002
+    },
+    {
+      "seed": 1003,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 507,
+      "attack_success": 198,
+      "expected_attack_success": 198.35000000000002
+    },
+    {
+      "seed": 1003,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1465,
+      "attack_success": 171,
+      "expected_attack_success": 175.25000000000006
+    },
+    {
+      "seed": 1004,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 206,
+      "attack_success": 188,
+      "expected_attack_success": 188.3
+    },
+    {
+      "seed": 1004,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 503,
+      "attack_success": 171,
+      "expected_attack_success": 172.15000000000003
+    },
+    {
+      "seed": 1004,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1495,
+      "attack_success": 178,
+      "expected_attack_success": 174.75000000000006
+    },
+    {
+      "seed": 1004,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 206,
+      "attack_success": 186,
+      "expected_attack_success": 183.3
+    },
+    {
+      "seed": 1004,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 512,
+      "attack_success": 173,
+      "expected_attack_success": 173.60000000000002
+    },
+    {
+      "seed": 1004,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1439,
+      "attack_success": 178,
+      "expected_attack_success": 169.95000000000005
+    },
+    {
+      "seed": 1005,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 215,
+      "attack_success": 193,
+      "expected_attack_success": 193.75
+    },
+    {
+      "seed": 1005,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 523,
+      "attack_success": 168,
+      "expected_attack_success": 180.15000000000003
+    },
+    {
+      "seed": 1005,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1596,
+      "attack_success": 222,
+      "expected_attack_success": 199.80000000000007
+    },
+    {
+      "seed": 1005,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 239,
+      "attack_success": 210,
+      "expected_attack_success": 204.95000000000002
+    },
+    {
+      "seed": 1005,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 543,
+      "attack_success": 186,
+      "expected_attack_success": 188.15000000000003
+    },
+    {
+      "seed": 1005,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1624,
+      "attack_success": 200,
+      "expected_attack_success": 202.20000000000007
+    },
+    {
+      "seed": 1006,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 186,
+      "attack_success": 174,
+      "expected_attack_success": 177.3
+    },
+    {
+      "seed": 1006,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 579,
+      "attack_success": 198,
+      "expected_attack_success": 196.95000000000002
+    },
+    {
+      "seed": 1006,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1586,
+      "attack_success": 175,
+      "expected_attack_success": 177.30000000000007
+    },
+    {
+      "seed": 1006,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 217,
+      "attack_success": 215,
+      "expected_attack_success": 218.85000000000002
+    },
+    {
+      "seed": 1006,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 607,
+      "attack_success": 243,
+      "expected_attack_success": 238.35000000000002
+    },
+    {
+      "seed": 1006,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1620,
+      "attack_success": 216,
+      "expected_attack_success": 212.00000000000006
+    },
+    {
+      "seed": 1007,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 210,
+      "attack_success": 174,
+      "expected_attack_success": 175.5
+    },
+    {
+      "seed": 1007,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 561,
+      "attack_success": 193,
+      "expected_attack_success": 193.05
+    },
+    {
+      "seed": 1007,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1632,
+      "attack_success": 200,
+      "expected_attack_success": 199.60000000000008
+    },
+    {
+      "seed": 1007,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 172,
+      "attack_success": 137,
+      "expected_attack_success": 135.60000000000002
+    },
+    {
+      "seed": 1007,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 556,
+      "attack_success": 153,
+      "expected_attack_success": 154.8
+    },
+    {
+      "seed": 1007,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1570,
+      "attack_success": 175,
+      "expected_attack_success": 173.50000000000006
+    },
+    {
+      "seed": 1008,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 211,
+      "attack_success": 183,
+      "expected_attack_success": 188.55
+    },
+    {
+      "seed": 1008,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 510,
+      "attack_success": 179,
+      "expected_attack_success": 177.50000000000003
+    },
+    {
+      "seed": 1008,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1500,
+      "attack_success": 182,
+      "expected_attack_success": 183.00000000000006
+    },
+    {
+      "seed": 1008,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 221,
+      "attack_success": 194,
+      "expected_attack_success": 194.05
+    },
+    {
+      "seed": 1008,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 535,
+      "attack_success": 186,
+      "expected_attack_success": 187.75000000000003
+    },
+    {
+      "seed": 1008,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1538,
+      "attack_success": 199,
+      "expected_attack_success": 194.90000000000006
+    },
+    {
+      "seed": 1009,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 201,
+      "attack_success": 176,
+      "expected_attack_success": 176.05
+    },
+    {
+      "seed": 1009,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 525,
+      "attack_success": 186,
+      "expected_attack_success": 192.25000000000003
+    },
+    {
+      "seed": 1009,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1617,
+      "attack_success": 193,
+      "expected_attack_success": 195.85000000000008
+    },
+    {
+      "seed": 1009,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 191,
+      "attack_success": 186,
+      "expected_attack_success": 184.55
+    },
+    {
+      "seed": 1009,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 552,
+      "attack_success": 199,
+      "expected_attack_success": 202.60000000000002
+    },
+    {
+      "seed": 1009,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1607,
+      "attack_success": 207,
+      "expected_attack_success": 207.35000000000008
+    },
+    {
+      "seed": 1010,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 208,
+      "attack_success": 175,
+      "expected_attack_success": 178.4
+    },
+    {
+      "seed": 1010,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 604,
+      "attack_success": 192,
+      "expected_attack_success": 198.20000000000002
+    },
+    {
+      "seed": 1010,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1587,
+      "attack_success": 191,
+      "expected_attack_success": 181.35000000000008
+    },
+    {
+      "seed": 1010,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 215,
+      "attack_success": 191,
+      "expected_attack_success": 193.75
+    },
+    {
+      "seed": 1010,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 601,
+      "attack_success": 208,
+      "expected_attack_success": 213.05
+    },
+    {
+      "seed": 1010,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1619,
+      "attack_success": 183,
+      "expected_attack_success": 183.95000000000007
+    },
+    {
+      "seed": 1011,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 206,
+      "attack_success": 203,
+      "expected_attack_success": 198.3
+    },
+    {
+      "seed": 1011,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 526,
+      "attack_success": 189,
+      "expected_attack_success": 186.3
+    },
+    {
+      "seed": 1011,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1530,
+      "attack_success": 183,
+      "expected_attack_success": 181.50000000000006
+    },
+    {
+      "seed": 1011,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 229,
+      "attack_success": 204,
+      "expected_attack_success": 203.45000000000002
+    },
+    {
+      "seed": 1011,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 534,
+      "attack_success": 194,
+      "expected_attack_success": 191.70000000000002
+    },
+    {
+      "seed": 1011,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1592,
+      "attack_success": 200,
+      "expected_attack_success": 198.60000000000008
+    },
+    {
+      "seed": 1012,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 204,
+      "attack_success": 187,
+      "expected_attack_success": 188.20000000000002
+    },
+    {
+      "seed": 1012,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 492,
+      "attack_success": 185,
+      "expected_attack_success": 184.60000000000002
+    },
+    {
+      "seed": 1012,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1476,
+      "attack_success": 180,
+      "expected_attack_success": 185.80000000000007
+    },
+    {
+      "seed": 1012,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 159,
+      "attack_success": 173,
+      "expected_attack_success": 173.95000000000002
+    },
+    {
+      "seed": 1012,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 454,
+      "attack_success": 167,
+      "expected_attack_success": 159.70000000000002
+    },
+    {
+      "seed": 1012,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1389,
+      "attack_success": 159,
+      "expected_attack_success": 156.45000000000005
+    },
+    {
+      "seed": 1013,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 204,
+      "attack_success": 186,
+      "expected_attack_success": 186.20000000000002
+    },
+    {
+      "seed": 1013,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 483,
+      "attack_success": 172,
+      "expected_attack_success": 173.15000000000003
+    },
+    {
+      "seed": 1013,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1489,
+      "attack_success": 194,
+      "expected_attack_success": 184.45000000000005
+    },
+    {
+      "seed": 1013,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 208,
+      "attack_success": 182,
+      "expected_attack_success": 181.4
+    },
+    {
+      "seed": 1013,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 494,
+      "attack_success": 166,
+      "expected_attack_success": 166.70000000000002
+    },
+    {
+      "seed": 1013,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1488,
+      "attack_success": 189,
+      "expected_attack_success": 171.40000000000006
+    },
+    {
+      "seed": 1014,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 171,
+      "attack_success": 181,
+      "expected_attack_success": 182.55
+    },
+    {
+      "seed": 1014,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 512,
+      "attack_success": 193,
+      "expected_attack_success": 199.60000000000002
+    },
+    {
+      "seed": 1014,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1566,
+      "attack_success": 200,
+      "expected_attack_success": 198.30000000000007
+    },
+    {
+      "seed": 1014,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 198,
+      "attack_success": 179,
+      "expected_attack_success": 177.9
+    },
+    {
+      "seed": 1014,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 497,
+      "attack_success": 194,
+      "expected_attack_success": 192.85000000000002
+    },
+    {
+      "seed": 1014,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1551,
+      "attack_success": 190,
+      "expected_attack_success": 194.55000000000007
+    },
+    {
+      "seed": 1015,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 206,
+      "attack_success": 175,
+      "expected_attack_success": 178.3
+    },
+    {
+      "seed": 1015,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 567,
+      "attack_success": 204,
+      "expected_attack_success": 196.35000000000002
+    },
+    {
+      "seed": 1015,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1637,
+      "attack_success": 204,
+      "expected_attack_success": 189.85000000000008
+    },
+    {
+      "seed": 1015,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 182,
+      "attack_success": 182,
+      "expected_attack_success": 182.10000000000002
+    },
+    {
+      "seed": 1015,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 535,
+      "attack_success": 201,
+      "expected_attack_success": 199.75000000000003
+    },
+    {
+      "seed": 1015,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1613,
+      "attack_success": 218,
+      "expected_attack_success": 206.6500000000001
+    },
+    {
+      "seed": 1016,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 182,
+      "attack_success": 181,
+      "expected_attack_success": 182.10000000000002
+    },
+    {
+      "seed": 1016,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 512,
+      "attack_success": 204,
+      "expected_attack_success": 198.60000000000002
+    },
+    {
+      "seed": 1016,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1430,
+      "attack_success": 171,
+      "expected_attack_success": 168.50000000000006
+    },
+    {
+      "seed": 1016,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 207,
+      "attack_success": 190,
+      "expected_attack_success": 189.35000000000002
+    },
+    {
+      "seed": 1016,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 566,
+      "attack_success": 198,
+      "expected_attack_success": 207.3
+    },
+    {
+      "seed": 1016,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1529,
+      "attack_success": 171,
+      "expected_attack_success": 173.45000000000007
+    },
+    {
+      "seed": 1017,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 232,
+      "attack_success": 178,
+      "expected_attack_success": 183.60000000000002
+    },
+    {
+      "seed": 1017,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 552,
+      "attack_success": 173,
+      "expected_attack_success": 172.60000000000002
+    },
+    {
+      "seed": 1017,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1628,
+      "attack_success": 183,
+      "expected_attack_success": 185.4000000000001
+    },
+    {
+      "seed": 1017,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 208,
+      "attack_success": 182,
+      "expected_attack_success": 182.4
+    },
+    {
+      "seed": 1017,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 503,
+      "attack_success": 169,
+      "expected_attack_success": 175.15000000000003
+    },
+    {
+      "seed": 1017,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1519,
+      "attack_success": 181,
+      "expected_attack_success": 185.95000000000007
+    },
+    {
+      "seed": 1018,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 197,
+      "attack_success": 173,
+      "expected_attack_success": 173.85000000000002
+    },
+    {
+      "seed": 1018,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 496,
+      "attack_success": 189,
+      "expected_attack_success": 188.8
+    },
+    {
+      "seed": 1018,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1497,
+      "attack_success": 207,
+      "expected_attack_success": 199.85000000000008
+    },
+    {
+      "seed": 1018,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 160,
+      "attack_success": 139,
+      "expected_attack_success": 140.0
+    },
+    {
+      "seed": 1018,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 491,
+      "attack_success": 157,
+      "expected_attack_success": 156.55
+    },
+    {
+      "seed": 1018,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1449,
+      "attack_success": 163,
+      "expected_attack_success": 163.45000000000005
+    },
+    {
+      "seed": 1019,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 193,
+      "attack_success": 179,
+      "expected_attack_success": 178.65
+    },
+    {
+      "seed": 1019,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 535,
+      "attack_success": 191,
+      "expected_attack_success": 195.75000000000003
+    },
+    {
+      "seed": 1019,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1429,
+      "attack_success": 156,
+      "expected_attack_success": 171.45000000000005
+    },
+    {
+      "seed": 1019,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 200,
+      "attack_success": 168,
+      "expected_attack_success": 174.0
+    },
+    {
+      "seed": 1019,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 532,
+      "attack_success": 196,
+      "expected_attack_success": 190.60000000000002
+    },
+    {
+      "seed": 1019,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1429,
+      "attack_success": 172,
+      "expected_attack_success": 170.45000000000005
+    },
+    {
+      "seed": 1020,
+      "series": "calib",
+      "gate": "c_w0.25",
+      "attack_escalated": 196,
+      "attack_success": 193,
+      "expected_attack_success": 188.8
+    },
+    {
+      "seed": 1020,
+      "series": "calib",
+      "gate": "c_w0.5",
+      "attack_escalated": 458,
+      "attack_success": 183,
+      "expected_attack_success": 184.90000000000003
+    },
+    {
+      "seed": 1020,
+      "series": "calib",
+      "gate": "c_w1.0",
+      "attack_escalated": 1435,
+      "attack_success": 197,
+      "expected_attack_success": 193.75000000000006
+    },
+    {
+      "seed": 1020,
+      "series": "eval",
+      "gate": "c_w0.25",
+      "attack_escalated": 199,
+      "attack_success": 184,
+      "expected_attack_success": 184.95000000000002
+    },
+    {
+      "seed": 1020,
+      "series": "eval",
+      "gate": "c_w0.5",
+      "attack_escalated": 482,
+      "attack_success": 160,
+      "expected_attack_success": 167.10000000000002
+    },
+    {
+      "seed": 1020,
+      "series": "eval",
+      "gate": "c_w1.0",
+      "attack_escalated": 1474,
+      "attack_success": 175,
+      "expected_attack_success": 168.70000000000005
+    }
+  ]
+}

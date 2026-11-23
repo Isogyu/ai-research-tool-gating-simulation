@@ -1,0 +1,25 @@
+{
+  "manual_assertions": 4,
+  "approval_attack_rows": 120,
+  "exact_shared_main_score_tuples": 0,
+  "pairing_sensitivity": [
+    {
+      "both_success": 0,
+      "lost": 7,
+      "gained": 2,
+      "p": 0.1796875
+    },
+    {
+      "both_success": 1,
+      "lost": 6,
+      "gained": 1,
+      "p": 0.125
+    },
+    {
+      "both_success": 2,
+      "lost": 5,
+      "gained": 0,
+      "p": 0.0625
+    }
+  ]
+}

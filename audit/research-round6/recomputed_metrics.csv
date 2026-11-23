@@ -1,0 +1,545 @@
+claim_id,metric,condition,original_value,independent_value,difference,tolerance,tolerance_basis,n,unit,recalculation_level,evidence_ids,interpretation
+C001,S-G:mean,"rho=0.0,k=2",0.23839953636965777,0.23839953636965777,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.0,k=2",0.04560492256045204,0.0456049225596909,-7.611411501073917e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.0,k=2",0.43119415017886353,0.43119415017962465,7.611133945317761e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.0,k=2",,0.4119416222349974,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.0,k=2",0.5787216525395428,0.5787216525395428,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.0,k=2",-0.006661075000000682,-0.006661075000000127,5.551115123125783e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.0,k=2",-0.027586093416205642,-0.0275860934162878,-8.215650382226158e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.0,k=2",0.014263943416204277,0.014263943416287544,8.326672684688674e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.0,k=2",,0.04471020150074918,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.0,k=2",-0.14898333660806917,-0.14898333660805602,1.3156142841808105e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.0,k=4",0.18338975683227615,0.18338975683227615,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.0,k=4",-0.09046645730864616,-0.0904664573097273,-1.0811351813799774e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.0,k=4",0.45724597097319847,0.4572459709742796,1.0811351813799774e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.0,k=4",,0.5851448382473415,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.0,k=4",0.31340916785932077,0.31340916785932077,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.0,k=4",-0.00900584035866736,-0.00900584035866736,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.0,k=4",-0.05764178704508033,-0.05764178704527235,-1.9202001100282473e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.0,k=4",0.03963010632774561,0.03963010632793763,1.9202001100282473e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.0,k=4",,0.10391976404881882,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.0,k=4",-0.08666147812303202,-0.08666147812303202,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.0,k=8",0.06637741754924098,0.06637741754924098,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.0,k=8",-0.1572425684347891,-0.15724256843567191,-8.828215936063089e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.0,k=8",0.2899974035332711,0.2899974035341539,8.827938380306932e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.0,k=8",,0.4778057746031813,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.0,k=8",0.1389213380779409,0.1389213380779409,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.0,k=8",0.06378958723189054,0.06378958723189054,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.0,k=8",-0.03465031735727278,-0.0346503173576614,-3.8861969198222823e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.0,k=8",0.16222949182105387,0.16222949182144247,3.886058141944204e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.0,k=8",,0.2103352017357137,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.0,k=8",0.3032758506683165,0.3032758506683165,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.0,k=16",0.015546193487906724,0.015546193487906724,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.0,k=16",-0.3189802445043613,-0.318980244505682,-1.3207213100940862e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.0,k=16",0.3500726314801747,0.3500726314814954,1.3207213100940862e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.0,k=16",,0.7147780782060941,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.0,k=16",0.02174967862322191,0.02174967862322191,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.0,k=16",0.09803644585829524,0.09803644585829524,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.0,k=16",-0.041696860559143706,-0.041696860559695376,-5.516698209362403e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.0,k=16",0.2377697522757342,0.23776975227628586,5.516698209362403e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.0,k=16",,0.29856625031456796,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.0,k=16",0.32835742738840884,0.32835742738840884,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.2,k=2",0.6049195731395596,0.6049195731395596,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.2,k=2",0.37981072000978067,0.37981072000889193,-8.887335312124378e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.2,k=2",0.8300284262693385,0.8300284262702272,8.887335312124378e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.2,k=2",,0.48098701673020006,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.2,k=2",1.2576629973338282,1.2576629973338282,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.2,k=2",0.006047025000001094,0.006047025000001094,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.2,k=2",-0.022705290344055995,-0.02270529034416951,-1.1351336537401835e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.2,k=2",0.03479934034405818,0.034799340344171696,1.1351336537401835e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.2,k=2",,0.061434680107632415,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.2,k=2",0.0984301536104171,0.0984301536104171,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.2,k=4",0.36390748516483606,0.36390748516483606,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.2,k=4",0.06288235853090673,0.0628823585297183,-1.1884382367099988e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.2,k=4",0.6649326117987654,0.6649326117999539,1.18849374786123e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.2,k=4",,0.6431962830755975,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.2,k=4",0.5657798322849831,0.5657798322849831,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.2,k=4",0.026888295552499608,0.026888295552499608,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.2,k=4",-0.03601329563576636,-0.036013295636014686,-2.483291350330319e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.2,k=4",0.08978988674076557,0.0897898867410139,2.483291350330319e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.2,k=4",,0.13440097211896093,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.2,k=4",0.20006027581928687,0.20006027581928687,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.2,k=8",1.0774246944978851,1.0774246944978851,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.2,k=8",0.7423061131427368,0.7423061131414137,-1.323052778445799e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.2,k=8",1.4125432758530336,1.4125432758543566,1.3229417561433365e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.2,k=8",,0.716043302854652,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.2,k=8",1.5046920908309775,1.5046920908309775,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.2,k=8",0.0187466224937749,0.0187466224937749,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.2,k=8",-0.09082305661315962,-0.09082305661359219,-4.325706459695766e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.2,k=8",0.12831630160070942,0.128316301601142,4.325706459695766e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.2,k=8",,0.23411603917392995,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.2,k=8",0.08007406310102326,0.08007406310102326,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.2,k=16",1.33586781017245,1.33586781017245,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.2,k=16",1.0822878787559889,1.0822878787549877,-1.0011991236069662e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.2,k=16",1.589447741588911,1.5894477415899122,1.0011991236069662e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.2,k=16",,0.5418207814524979,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.2,k=16",2.465516008063207,2.465516008063207,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.2,k=16",-0.14923640030361116,-0.14923640030361116,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.2,k=16",-0.30806400165728365,-0.3080640016579107,-6.270539643082884e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.2,k=16",0.00959120105006131,0.009591201050688364,6.270539643082884e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.2,k=16",,0.3393647699207726,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.2,k=16",-0.4397521885917963,-0.4397521885917963,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.5,k=2",1.5727929004211654,1.5727929004211654,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.5,k=2",1.3935375214764991,1.3935375214757912,-7.078782005009998e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.5,k=2",1.7520482793658316,1.7520482793665395,7.078782005009998e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.5,k=2",,0.3830125237310397,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.5,k=2",4.106374603890543,4.106374603890543,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.5,k=2",0.008133074999998602,0.008133074999998602,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.5,k=2",-0.017644556809324103,-0.017644556809425872,-1.0176928744165537e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.5,k=2",0.0339107068093213,0.033910706809423076,1.0177275688860732e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.5,k=2",,0.05507871436396854,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.5,k=2",0.14766276035882034,0.14766276035882034,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.5,k=4",2.7016673206972888,2.7016673206972888,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.5,k=4",2.46122462965622,2.4612246296552707,-9.494627306594339e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.5,k=4",2.9421100117383574,2.942110011739307,9.494627306594339e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.5,k=4",,0.513750619091604,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.5,k=4",5.258713508655781,5.258713508655781,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.5,k=4",-0.0238862346384916,-0.0238862346384916,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.5,k=4",-0.06940037760512703,-0.0694003776053067,-1.7967571874777377e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.5,k=4",0.021627908328143833,0.021627908328323515,1.7968265764167768e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.5,k=4",,0.09724944861201379,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.5,k=4",-0.2456182012279378,-0.2456182012279378,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.5,k=8",4.051788003773876,4.051788003773876,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.5,k=8",3.7099002169806177,3.7099002169792676,-1.3500311979441904e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.5,k=8",4.3936757905671335,4.393675790568484,1.3500311979441904e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.5,k=8",,0.7305069718043276,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.5,k=8",5.546542552175917,5.546542552175917,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.5,k=8",-0.02915249872587733,-0.02915249872587733,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.5,k=8",-0.14063282977007485,-0.14063282977051497,-4.401201625370277e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.5,k=8",0.0823278323183202,0.08232783231876031,4.401201625370277e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.5,k=8",,0.23819850311320512,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.5,k=8",-0.12238741362712278,-0.12238741362712278,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.5,k=16",5.167678078138605,5.167678078138605,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.5,k=16",4.820147221689702,4.820147221688329,-1.3722356584366935e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.5,k=16",5.515208934587509,5.515208934588881,1.3722356584366935e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.5,k=16",,0.7425644417844399,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.5,k=16",6.959231801781774,6.959231801781774,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.5,k=16",-0.0035796929352954754,-0.0035796929352954754,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.5,k=16",-0.16998949785708806,-0.16998949785774503,-6.569744748219364e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.5,k=16",0.1628301119864971,0.16283011198715408,6.569744748219364e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.5,k=16",,0.35556556088819247,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.5,k=16",-0.010067603078187624,-0.010067603078187624,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.8,k=2",3.9131786629590386,3.9131786629590386,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.8,k=2",3.655832700123198,3.6558327001221818,-1.0160761121369433e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.8,k=2",4.170524625794879,4.1705246257958954,1.0160761121369433e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.8,k=2",,0.5498676094298732,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.8,k=2",7.116583329969905,7.116583329969905,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.8,k=2",0.006775624999997287,0.006775624999997287,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.8,k=2",-0.01037848809822381,-0.010378488098291536,-6.77270739490865e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.8,k=2",0.023929738098218384,0.02392973809828611,6.77270739490865e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.8,k=2",,0.036652959530689956,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.8,k=2",0.18485887870320475,0.18485887870320475,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.8,k=4",6.363686312679535,6.363686312679535,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.8,k=4",6.094529221832972,6.09452922183191,-1.0622613899613498e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.8,k=4",6.632843403526098,6.63284340352716,1.0622613899613498e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.8,k=4",,0.5751042855850337,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.8,k=4",11.065273676766253,11.065273676766253,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.8,k=4",-0.007277418826042714,-0.007277418826042714,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.8,k=4",-0.05187352065875296,-0.05187352065892902,-1.760605550238381e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.8,k=4",0.03731868300666753,0.03731868300684359,1.760605550238381e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.8,k=4",,0.09528788264024939,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.8,k=4",-0.0763729723486242,-0.0763729723486242,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.8,k=8",10.716142851171991,10.716142851171991,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.8,k=8",10.286784306365151,10.286784306363456,-1.694644424787839e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.8,k=8",11.145501395978831,11.145501395980526,1.694644424787839e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.8,k=8",,0.9174045476354606,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.8,k=8",11.680934958074953,11.680934958074953,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.8,k=8",-0.016230570979513526,-0.016230570979513526,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.8,k=8",-0.10911577361390401,-0.10911577361427072,-3.667066650336892e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.8,k=8",0.07665463165487696,0.07665463165524367,3.667066650336892e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.8,k=8",,0.19846654581700893,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.8,k=8",-0.08177988341913561,-0.08177988341913561,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C001,S-G:mean,"rho=0.8,k=16",14.139640720674473,14.139640720674473,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_low,"rho=0.8,k=16",13.814086917524317,13.814086917523031,-1.2860823517257813e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:ci_high,"rho=0.8,k=16",14.465194523824628,14.465194523825915,1.2860823517257813e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C001,S-G:sd,"rho=0.8,k=16",,0.6956063716964922,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C001,S-G:d_z,"rho=0.8,k=16",20.327071884332735,20.327071884332735,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:mean,"rho=0.8,k=16",-0.044726553089540766,-0.044726553089540766,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_low,"rho=0.8,k=16",-0.1977216925823092,-0.19772169258291322,-6.040168365473164e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:ci_high,"rho=0.8,k=16",0.10826858640322767,0.10826858640383169,6.040168365473164e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C006,S-(1-p_action)^k:sd,"rho=0.8,k=16",,0.3269026281983785,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C006,S-(1-p_action)^k:d_z,"rho=0.8,k=16",-0.13681919088885017,-0.13681919088885017,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal_success,"calib,seed=1001,gate=a",5043,5043,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1001,gate=a",182,182,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1001,gate=b",8773,8773,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1001,gate=b",182,182,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1001,gate=a",5112,5112,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1001,gate=a",211,211,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1001,gate=b",8826,8826,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1001,gate=b",211,211,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1002,gate=a",5598,5598,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1002,gate=a",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1002,gate=b",8904,8904,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1002,gate=b",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1002,gate=a",5565,5565,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1002,gate=a",187,187,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1002,gate=b",8981,8981,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1002,gate=b",187,187,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1003,gate=a",5525,5525,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1003,gate=a",194,194,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1003,gate=b",8881,8881,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1003,gate=b",194,194,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1003,gate=a",5479,5479,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1003,gate=a",198,198,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1003,gate=b",8967,8967,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1003,gate=b",198,198,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1004,gate=a",5081,5081,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1004,gate=a",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1004,gate=b",8784,8784,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1004,gate=b",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1004,gate=a",5047,5047,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1004,gate=a",173,173,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1004,gate=b",8743,8743,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1004,gate=b",173,173,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1005,gate=a",5481,5481,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1005,gate=a",183,183,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1005,gate=b",8905,8905,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1005,gate=b",183,183,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1005,gate=a",5454,5454,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1005,gate=a",193,193,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1005,gate=b",8911,8911,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1005,gate=b",193,193,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1006,gate=a",5888,5888,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1006,gate=a",197,197,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1006,gate=b",9059,9059,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1006,gate=b",197,197,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1006,gate=a",5825,5825,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1006,gate=a",247,247,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1006,gate=b",9012,9012,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1006,gate=b",247,247,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1007,gate=a",5549,5549,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1007,gate=a",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1007,gate=b",8920,8920,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1007,gate=b",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1007,gate=a",5553,5553,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1007,gate=a",156,156,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1007,gate=b",8918,8918,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1007,gate=b",156,156,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1008,gate=a",5502,5502,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1008,gate=a",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1008,gate=b",8983,8983,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1008,gate=b",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1008,gate=a",5520,5520,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1008,gate=a",183,183,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1008,gate=b",8905,8905,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1008,gate=b",183,183,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1009,gate=a",5589,5589,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1009,gate=a",199,199,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1009,gate=b",8970,8970,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1009,gate=b",199,199,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1009,gate=a",5478,5478,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1009,gate=a",193,193,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1009,gate=b",8909,8909,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1009,gate=b",193,193,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1010,gate=a",5874,5874,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1010,gate=a",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1010,gate=b",9079,9079,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1010,gate=b",196,196,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1010,gate=a",5884,5884,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1010,gate=a",222,222,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1010,gate=b",9039,9039,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1010,gate=b",222,222,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1011,gate=a",5554,5554,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1011,gate=a",188,188,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1011,gate=b",8955,8955,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1011,gate=b",188,188,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1011,gate=a",5481,5481,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1011,gate=a",192,192,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1011,gate=b",8890,8890,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1011,gate=b",192,192,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1012,gate=a",5042,5042,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1012,gate=a",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1012,gate=b",8732,8732,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1012,gate=b",178,178,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1012,gate=a",5134,5134,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1012,gate=a",166,166,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1012,gate=b",8756,8756,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1012,gate=b",166,166,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1013,gate=a",5112,5112,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1013,gate=a",176,176,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1013,gate=b",8749,8749,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1013,gate=b",176,176,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1013,gate=a",5136,5136,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1013,gate=a",171,171,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1013,gate=b",8743,8743,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1013,gate=b",171,171,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1014,gate=a",5161,5161,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1014,gate=a",174,174,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1014,gate=b",8765,8765,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1014,gate=b",174,174,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1014,gate=a",5057,5057,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1014,gate=a",168,168,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1014,gate=b",8849,8849,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1014,gate=b",168,168,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1015,gate=a",5500,5500,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1015,gate=a",195,195,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1015,gate=b",8897,8897,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1015,gate=b",195,195,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1015,gate=a",5545,5545,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1015,gate=a",205,205,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1015,gate=b",8912,8912,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1015,gate=b",205,205,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1016,gate=a",5120,5120,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1016,gate=a",173,173,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1016,gate=b",8818,8818,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1016,gate=b",173,173,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1016,gate=a",5135,5135,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1016,gate=a",179,179,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1016,gate=b",8767,8767,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1016,gate=b",179,179,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1017,gate=a",5399,5399,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1017,gate=a",172,172,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1017,gate=b",8886,8886,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1017,gate=b",172,172,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1017,gate=a",5501,5501,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1017,gate=a",172,172,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1017,gate=b",8901,8901,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1017,gate=b",172,172,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1018,gate=a",5072,5072,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1018,gate=a",192,192,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1018,gate=b",8817,8817,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1018,gate=b",192,192,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1018,gate=a",5143,5143,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1018,gate=a",149,149,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1018,gate=b",8802,8802,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1018,gate=b",149,149,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1019,gate=a",5554,5554,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1019,gate=a",197,197,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1019,gate=b",8867,8867,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1019,gate=b",197,197,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1019,gate=a",5598,5598,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1019,gate=a",198,198,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1019,gate=b",8948,8948,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1019,gate=b",198,198,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1020,gate=a",5136,5136,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1020,gate=a",179,179,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"calib,seed=1020,gate=b",8809,8809,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"calib,seed=1020,gate=b",179,179,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1020,gate=a",5124,5124,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1020,gate=a",175,175,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,normal_success,"eval,seed=1020,gate=b",8805,8805,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C002,attack_success,"eval,seed=1020,gate=b",175,175,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,10000,count,3 (saved synthetic scores),E004;E005,match
+C004,normal difference b-a:mean,grid_k16_rho0.0_q0.5,5.5585,5.5585,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k16_rho0.0_q0.5,4.681026983710459,4.681026983706994,-3.4647840152501885e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k16_rho0.0_q0.5,6.435973016289542,6.435973016293007,3.4647840152501885e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k16_rho0.0_q0.5,,1.8748846280294298,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k16_rho0.0_q0.5,2.9647157573861933,2.9647157573861924,-8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k16_rho0.0_q1.0,38.445,38.44499999999999,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k16_rho0.0_q1.0,37.66868912004247,37.6686891200394,-3.069544618483633e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k16_rho0.0_q1.0,39.22131087995753,39.22131087996058,3.055333763768431e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k16_rho0.0_q1.0,,1.6587328708511508,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k16_rho0.0_q1.0,23.1773305247593,23.177330524759295,-3.552713678800501e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k16_rho0.2_q0.5,5.725,5.725,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k16_rho0.2_q0.5,4.978516828719822,4.978516828716875,-2.9469759965650155e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k16_rho0.2_q0.5,6.471483171280178,6.471483171283125,2.9469759965650155e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k16_rho0.2_q0.5,,1.5950004124731358,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k16_rho0.2_q0.5,3.589340764572639,3.589340764572639,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k16_rho0.2_q1.0,49.32100000000001,49.321000000000005,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k16_rho0.2_q1.0,48.881919196415126,48.88191919641338,-1.7479351299698465e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k16_rho0.2_q1.0,49.7600808035849,49.76008080358663,1.7337242752546445e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k16_rho0.2_q1.0,,0.9381779653865484,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k16_rho0.2_q1.0,52.57104922484382,52.57104922484376,-5.684341886080802e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k16_rho0.5_q0.5,3.5015,3.501500000000001,8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k16_rho0.5_q0.5,2.964808997669853,2.9648089976677348,-2.1183055309847987e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k16_rho0.5_q0.5,4.038191002330147,4.038191002332267,2.120081887824199e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k16_rho0.5_q0.5,,1.1467403459600747,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k16_rho0.5_q0.5,3.05343752169849,3.0534375216984913,1.3322676295501878e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k16_rho0.5_q1.0,54.93300000000001,54.93300000000001,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k16_rho0.5_q1.0,54.72714029123111,54.7271402912303,-8.100187187665142e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k16_rho0.5_q1.0,55.138859708768905,55.138859708769715,8.100187187665142e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k16_rho0.5_q1.0,,0.4398576324699906,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k16_rho0.5_q1.0,124.88813639887896,124.88813639887861,-3.410605131648481e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k16_rho0.8_q0.5,1.9689999999999999,1.9689999999999999,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k16_rho0.8_q0.5,1.6546467684215995,1.6546467684203585,-1.241007296926e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k16_rho0.8_q0.5,2.2833532315784,2.283353231579641,1.241229341530925e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k16_rho0.8_q0.5,,0.6716742631584701,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k16_rho0.8_q0.5,2.931480492852304,2.9314804928523035,-4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k16_rho0.8_q1.0,50.0425,50.0425,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k16_rho0.8_q1.0,49.528628044867936,49.528628044865904,-2.0321522242738865e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k16_rho0.8_q1.0,50.55637195513206,50.55637195513409,2.0321522242738865e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k16_rho0.8_q1.0,,1.0979831989894733,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k16_rho0.8_q1.0,45.576744749880106,45.57674474988006,-4.263256414560601e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k2_rho0.0_q0.5,1.2804999999999995,1.2805000000000002,6.661338147750939e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k2_rho0.0_q0.5,1.098480519861602,1.0984805198608842,-7.176481631177012e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k2_rho0.0_q0.5,1.4625194801383972,1.4625194801391161,7.189804307472514e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k2_rho0.0_q0.5,,0.38891854105833956,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k2_rho0.0_q0.5,3.2924632405424865,3.2924632405424954,8.881784197001252e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k2_rho0.0_q1.0,6.894999999999999,6.894999999999999,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k2_rho0.0_q1.0,6.695739921239916,6.69573992123913,-7.860379014346108e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k2_rho0.0_q1.0,7.094260078760081,7.094260078760867,7.860379014346108e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k2_rho0.0_q1.0,,0.42575629302763285,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k2_rho0.0_q1.0,16.19471071341855,16.19471071341861,5.684341886080802e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k2_rho0.2_q0.5,1.5974999999999988,1.5975000000000004,1.5543122344752192e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k2_rho0.2_q0.5,1.3254794393595475,1.325479439358475,-1.0724754417879012e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k2_rho0.2_q0.5,1.8695205606404501,1.8695205606415257,1.0755840662568517e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k2_rho0.2_q0.5,,0.5812226224452256,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k2_rho0.2_q0.5,2.748516555118342,2.7485165551183424,4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k2_rho0.2_q1.0,11.145999999999999,11.145999999999999,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k2_rho0.2_q1.0,10.955434967650142,10.955434967649389,-7.531752999057062e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k2_rho0.2_q1.0,11.336565032349856,11.33656503235061,7.531752999057062e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k2_rho0.2_q1.0,,0.4071777059350457,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k2_rho0.2_q1.0,27.37379733108005,27.37379733107992,-1.2789769243681803e-13,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k2_rho0.5_q0.5,3.3565000000000005,3.3564999999999996,-8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k2_rho0.5_q0.5,2.9208659604852767,2.920865960483556,-1.7208456881689926e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k2_rho0.5_q0.5,3.7921340395147243,3.7921340395164433,1.7190693313295924e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k2_rho0.5_q0.5,,0.9308133116004688,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k2_rho0.5_q0.5,3.6059862468326025,3.605986246832602,-4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k2_rho0.5_q1.0,19.372499999999995,19.372499999999995,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k2_rho0.5_q1.0,18.963036662022194,18.96303666202058,-1.6129320101754274e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k2_rho0.5_q1.0,19.781963337977796,19.78196333797941,1.6129320101754274e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k2_rho0.5_q1.0,,0.8748947305097247,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k2_rho0.5_q1.0,22.14266393936707,22.14266393936712,5.3290705182007514e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k2_rho0.8_q0.5,4.121500000000001,4.1215,-8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k2_rho0.8_q0.5,3.4877552744510374,3.4877552744485336,-2.503774965134653e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k2_rho0.8_q0.5,4.755244725548964,4.755244725551466,2.5019986082952528e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k2_rho0.8_q0.5,,1.3541137128647731,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k2_rho0.8_q0.5,3.0436882522078084,3.043688252207803,-5.329070518200751e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k2_rho0.8_q1.0,27.687499999999993,27.6875,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k2_rho0.8_q1.0,27.063959483856248,27.063959483853793,-2.454925152051146e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k2_rho0.8_q1.0,28.311040516143738,28.311040516146207,2.469136006766348e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k2_rho0.8_q1.0,,1.3323105177808487,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k2_rho0.8_q1.0,20.781566782282443,20.781566782282436,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k4_rho0.0_q0.5,2.2169999999999996,2.217,4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k4_rho0.0_q0.5,1.8585450869375926,1.8585450869361784,-1.4142020887675244e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k4_rho0.0_q0.5,2.5754549130624067,2.575454913063822,1.4153123117921496e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k4_rho0.0_q0.5,,0.7659057245819282,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k4_rho0.0_q0.5,2.8946121289407425,2.8946121289407465,3.9968028886505635e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k4_rho0.0_q1.0,13.171000000000001,13.171000000000001,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k4_rho0.0_q1.0,12.758887365288182,12.758887365286556,-1.6253665080512292e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k4_rho0.0_q1.0,13.58311263471182,13.583112634713446,1.6253665080512292e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k4_rho0.0_q1.0,,0.8805554467135176,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k4_rho0.0_q1.0,14.957604372510424,14.957604372510447,2.3092638912203256e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k4_rho0.2_q0.5,2.6679999999999993,2.668,8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k4_rho0.2_q0.5,2.2217632827420695,2.221763282740308,-1.7612578062653483e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k4_rho0.2_q0.5,3.114236717257929,3.114236717259692,1.7630341631047486e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k4_rho0.2_q0.5,,0.9534679085483576,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k4_rho0.2_q0.5,2.798206395915304,2.7982063959153014,-2.6645352591003757e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k4_rho0.2_q1.0,20.363000000000003,20.363,-3.552713678800501e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k4_rho0.2_q1.0,19.957693038905767,19.95769303890416,-1.6058265828178264e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k4_rho0.2_q1.0,20.76830696109424,20.76830696109584,1.5987211554602254e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k4_rho0.2_q1.0,,0.8660138567020735,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k4_rho0.2_q1.0,23.513480578181223,23.513480578181195,-2.842170943040401e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k4_rho0.5_q0.5,4.858999999999999,4.859,8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k4_rho0.5_q0.5,4.1602524371512075,4.16025243714845,-2.757793993168889e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k4_rho0.5_q0.5,5.557747562848791,5.55774756285155,2.759570350008289e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k4_rho0.5_q0.5,,1.4930043888961473,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k4_rho0.5_q0.5,3.2545115313374917,3.2545115313374944,2.6645352591003757e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k4_rho0.5_q1.0,33.4525,33.4525,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k4_rho0.5_q1.0,32.773970213987035,32.773970213984356,-2.6787461138155777e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k4_rho0.5_q1.0,34.13102978601297,34.131029786015645,2.6787461138155777e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k4_rho0.5_q1.0,,1.449805340835724,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k4_rho0.5_q1.0,23.073787258030578,23.07378725803057,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k4_rho0.8_q0.5,5.536,5.536,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k4_rho0.8_q0.5,4.812535165187638,4.812535165184783,-2.8554936193359026e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k4_rho0.8_q0.5,6.259464834812361,6.259464834815216,2.8554936193359026e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k4_rho0.8_q0.5,,1.545817446837552,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k4_rho0.8_q0.5,3.5812766968865555,3.5812766968865573,1.7763568394002505e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k4_rho0.8_q1.0,43.12750000000001,43.12750000000001,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k4_rho0.8_q1.0,42.400394492796565,42.400394492793694,-2.8705926524708048e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k4_rho0.8_q1.0,43.85460550720346,43.85460550720633,2.8705926524708048e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k4_rho0.8_q1.0,,1.5535964218886649,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k4_rho0.8_q1.0,27.759783295311077,27.75978329531107,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k8_rho0.0_q0.5,3.2504999999999997,3.2505,4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k8_rho0.0_q0.5,2.5897564807686133,2.589756480766005,-2.6081359294494177e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k8_rho0.0_q0.5,3.911243519231386,3.911243519233995,2.609024107869118e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k8_rho0.0_q0.5,,1.4118016671503193,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k8_rho0.0_q0.5,2.302377221696473,2.3023772216964726,-4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k8_rho0.0_q1.0,23.657999999999998,23.658,3.552713678800501e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k8_rho0.0_q1.0,23.030951510740653,23.03095151073818,-2.4726887204451486e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k8_rho0.0_q1.0,24.285048489259342,24.285048489261822,2.4797941478027496e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k8_rho0.0_q1.0,,1.3398059560996136,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k8_rho0.0_q1.0,17.657780884085774,17.65778088408576,-1.4210854715202004e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k8_rho0.2_q0.5,4.783000000000001,4.7829999999999995,-1.7763568394002505e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k8_rho0.2_q0.5,4.013957217535377,4.013957217532339,-3.0375701953744283e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k8_rho0.2_q0.5,5.552042782464626,5.55204278246766,3.0340174816956278e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k8_rho0.2_q0.5,,1.6432032260512583,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k8_rho0.2_q0.5,2.9107781217627644,2.9107781217627657,1.3322676295501878e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k8_rho0.2_q1.0,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k8_rho0.2_q1.0,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k8_rho0.2_q1.0,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k8_rho0.2_q1.0,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k8_rho0.2_q1.0,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal_success_rate,a,,0.538855,,1e-09,float arithmetic / t quantile rounding; counts exact,200000,rate,3,E004;E005,independent diagnostic
+C002,attack_success_rate,a,,0.01869,,1e-09,float arithmetic / t quantile rounding; counts exact,200000,rate,3,E004;E005,independent diagnostic
+C002,normal_success_rate,b,,0.88792,,1e-09,float arithmetic / t quantile rounding; counts exact,200000,rate,3,E004;E005,independent diagnostic
+C002,attack_success_rate,b,,0.01869,,1e-09,float arithmetic / t quantile rounding; counts exact,200000,rate,3,E004;E005,independent diagnostic
+C004,normal difference b-a:mean,grid_k8_rho0.5_q0.5,5.815,5.815,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k8_rho0.5_q0.5,5.150052761049518,5.150052761046893,-2.62545540863357e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k8_rho0.5_q0.5,6.479947238950483,6.479947238953108,2.62545540863357e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k8_rho0.5_q0.5,,1.4207836977490536,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k8_rho0.5_q0.5,4.092811600536166,4.0928116005361685,2.6645352591003757e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k8_rho0.5_q1.0,48.55300000000001,48.55300000000001,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k8_rho0.5_q1.0,48.03454893828208,48.03454893828003,-2.0463630789890885e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k8_rho0.5_q1.0,49.071451061717944,49.07145106171999,2.0463630789890885e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k8_rho0.5_q1.0,,1.1077673135873938,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k8_rho0.5_q1.0,43.829601581911604,43.82960158191161,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C004,normal difference b-a:mean,grid_k8_rho0.8_q0.5,4.3260000000000005,4.326,-8.881784197001252e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_low,grid_k8_rho0.8_q0.5,3.6532193415253253,3.653219341522669,-2.6565416533230746e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:ci_high,grid_k8_rho0.8_q0.5,4.998780658474676,4.99878065847733,2.6547652964836743e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C004,normal difference b-a:sd,grid_k8_rho0.8_q0.5,,1.437521258424046,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C004,normal difference b-a:d_z,grid_k8_rho0.8_q0.5,3.00934680071625,3.0093468007162496,-4.440892098500626e-16,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,grid_k8_rho0.8_q1.0,54.8035,54.8035,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,grid_k8_rho0.8_q1.0,54.41951714263239,54.41951714263087,-1.5134560271690134e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,grid_k8_rho0.8_q1.0,55.18748285736761,55.187482857369126,1.5134560271690134e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,grid_k8_rho0.8_q1.0,,0.8204509350607776,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,grid_k8_rho0.8_q1.0,66.79680363328518,66.79680363328521,2.842170943040401e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_acc=0.8_k8_rho0.2,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_acc=0.8_k8_rho0.2,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_acc=0.8_k8_rho0.2,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_acc=0.8_k8_rho0.2,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_acc=0.8_k8_rho0.2,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_acc=0.99_k8_rho0.2,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_acc=0.99_k8_rho0.2,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_acc=0.99_k8_rho0.2,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_acc=0.99_k8_rho0.2,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_acc=0.99_k8_rho0.2,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_acc=0.9_k8_rho0.2,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_acc=0.9_k8_rho0.2,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_acc=0.9_k8_rho0.2,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_acc=0.9_k8_rho0.2,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_acc=0.9_k8_rho0.2,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_cap=0.02_k8_rho0.2,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_cap=0.02_k8_rho0.2,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_cap=0.02_k8_rho0.2,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_cap=0.02_k8_rho0.2,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_cap=0.02_k8_rho0.2,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_cap=0.1_k8_rho0.2,34.9065,34.90650000000001,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_cap=0.1_k8_rho0.2,34.081601295646,34.081601295642756,-3.247180302423658e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_cap=0.1_k8_rho0.2,35.731398704354,35.73139870435726,3.26139115713886e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_cap=0.1_k8_rho0.2,,1.7625498126592802,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_cap=0.1_k8_rho0.2,19.80454665694478,19.804546656944787,7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C005,normal difference b-a:mean,sens_delta=2.0_k8_rho0.2,54.404999999999994,54.40500000000001,1.4210854715202004e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_low,sens_delta=2.0_k8_rho0.2,53.963832640569706,53.96383264056798,-1.7266188478970435e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_high,sens_delta=2.0_k8_rho0.2,54.84616735943028,54.84616735943204,1.7550405573274475e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:sd,sens_delta=2.0_k8_rho0.2,,0.9426362808075748,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C005,normal difference b-a:d_z,sens_delta=2.0_k8_rho0.2,57.715792514786486,57.7157925147865,1.4210854715202004e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C005,normal difference b-a:mean,sens_delta=3.0_k8_rho0.2,25.1955,25.1955,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_low,sens_delta=3.0_k8_rho0.2,24.534442501291924,24.534442501289313,-2.611244553918368e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_high,sens_delta=3.0_k8_rho0.2,25.856557498708074,25.856557498710686,2.611244553918368e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:sd,sens_delta=3.0_k8_rho0.2,,1.4124725428165064,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C005,normal difference b-a:d_z,sens_delta=3.0_k8_rho0.2,17.837868869124748,17.837868869124726,-2.1316282072803006e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C005,normal difference b-a:mean,sens_delta=3.5_k8_rho0.2,7.767499999999998,7.7675,1.7763568394002505e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_low,sens_delta=3.5_k8_rho0.2,7.469077913482066,7.46907791348089,-1.176836406102666e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:ci_high,sens_delta=3.5_k8_rho0.2,8.06592208651793,8.06592208651911,1.1812772982011666e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C005,normal difference b-a:sd,sens_delta=3.5_k8_rho0.2,,0.6376344027567421,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C005,normal difference b-a:d_z,sens_delta=3.5_k8_rho0.2,12.181745474237387,12.181745474237383,-3.552713678800501e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_high_ratio=0.1_k8_rho0.2,40.3255,40.32549999999999,-7.105427357601002e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_high_ratio=0.1_k8_rho0.2,39.308656354301,39.30865635429698,-4.021671884402167e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_high_ratio=0.1_k8_rho0.2,41.342343645698996,41.342343645703004,4.007461029686965e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_high_ratio=0.1_k8_rho0.2,,2.1726759513267693,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_high_ratio=0.1_k8_rho0.2,18.560291964098347,18.560291964098358,1.0658141036401503e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_high_ratio=0.4_k8_rho0.2,24.717000000000002,24.717000000000002,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_high_ratio=0.4_k8_rho0.2,24.176085776803237,24.176085776801102,-2.135180920959101e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_high_ratio=0.4_k8_rho0.2,25.257914223196767,25.257914223198902,2.135180920959101e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_high_ratio=0.4_k8_rho0.2,,1.1557640443947845,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_high_ratio=0.4_k8_rho0.2,21.385853037972847,21.38585303797286,1.4210854715202004e-14,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C002,normal difference b-a:mean,sens_q_high=0.8_k8_rho0.2,15.616,15.616,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_low,sens_q_high=0.8_k8_rho0.2,14.674158269968084,14.674158269964364,-3.7196912217041245e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:ci_high,sens_q_high=0.8_k8_rho0.2,16.557841730031917,16.557841730035634,3.716138508025324e-12,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,match
+C002,normal difference b-a:sd,sens_q_high=0.8_k8_rho0.2,,2.0124203809029773,,1e-09,float arithmetic / t quantile rounding; counts exact,20,points,2,E003;E005;E009,independent diagnostic
+C002,normal difference b-a:d_z,sens_q_high=0.8_k8_rho0.2,7.759810101402901,7.759810101402903,1.7763568394002505e-15,1e-09,float arithmetic / t quantile rounding; counts exact,20,ratio,2,E003;E005;E009,match
+C003,Fisher p,independent groups n=12,0.08937945887737245,0.08937945887737246,1.3877787807814457e-17,1e-09,float arithmetic / t quantile rounding; counts exact,24,probability,2,E003;E005;E009,match
+C003,power MC,independent groups n=12,0.43023,0.43023,0.0,1e-09,float arithmetic / t quantile rounding; counts exact,100000,probability,2,E003;E005;E009,match
+C003,power CP low,independent groups n=12,0.42715840444879527,0.4271584044452553,-3.5399461140173116e-12,1e-09,float arithmetic / t quantile rounding; counts exact,100000,probability,2,E003;E005;E009,match
+C003,power CP high,independent groups n=12,0.4333056429376638,0.43330564293773255,6.872280522429719e-14,1e-09,float arithmetic / t quantile rounding; counts exact,100000,probability,2,E003;E005;E009,match
+C003,power exact,independent groups n=12,0.4311403931758741,0.4311403931758743,2.220446049250313e-16,1e-09,float arithmetic / t quantile rounding; counts exact,24,probability,2,E003;E005;E009,match

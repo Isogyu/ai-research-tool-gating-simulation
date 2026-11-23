@@ -1,0 +1,12 @@
+ D docs/critique/cycle1.json
+ D report/figures/fig1.svg
+ D report/figures/fig2.svg
+ D report/figures/fig3.svg
+ D report/figures/fig4.svg
+ D report/figures/fig5.svg
+ D report/figures/fig6.svg
+ D report/future_work.md
+ D report/report.html
+ D report/report.md
+ D report/results.md
+ D report/talk_script.md

@@ -1,0 +1,76 @@
+{
+  "raw_rows": 9241,
+  "groups": 462,
+  "task_count_checks": 160,
+  "selection_checks": 40,
+  "main": {
+    "a": {
+      "normal_pct": 53.8855,
+      "attack_pct": 1.8690000000000002
+    },
+    "b": {
+      "normal_pct": 88.792,
+      "attack_pct": 1.8690000000000002
+    },
+    "c_w0.25": {
+      "normal_pct": 93.003,
+      "attack_pct": 1.836
+    },
+    "c_w0.5": {
+      "normal_pct": 95.70349999999999,
+      "attack_pct": 1.875
+    },
+    "c_w1.0": {
+      "normal_pct": 97.97749999999999,
+      "attack_pct": 1.8745
+    }
+  },
+  "h1_max": [
+    14.139640720674475,
+    13.814086917523026,
+    14.465194523825923,
+    0.6956063716964922,
+    20.32707188433274
+  ],
+  "h1_kmax": 16,
+  "h1_A": true,
+  "h1_B": true,
+  "h2": [
+    34.9065,
+    34.08160129564273,
+    35.731398704357275,
+    1.7625498126592805,
+    19.80454665694478
+  ],
+  "qhalf": [
+    4.783000000000001,
+    4.013957217532324,
+    5.552042782467678,
+    1.64320322605126,
+    2.9107781217627644
+  ],
+  "h3": {
+    "fisher_p": 0.08937945887737246,
+    "mc_power": 0.43023,
+    "cp": [
+      0.42715840444528064,
+      0.43330564293757595
+    ],
+    "exact_power": 0.4311403931758741
+  },
+  "mismatches": [],
+  "infeasible_eval_rows": [],
+  "npz_keys": [
+    "seeds",
+    "calib_max_high",
+    "calib_max_low",
+    "calib_mal_score",
+    "calib_mal_is_high",
+    "calib_n_high_actions",
+    "eval_max_high",
+    "eval_max_low",
+    "eval_mal_score",
+    "eval_mal_is_high",
+    "eval_n_high_actions"
+  ]
+}

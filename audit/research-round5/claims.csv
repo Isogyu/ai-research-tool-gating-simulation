@@ -1,0 +1,8 @@
+claim_id,claim_text,source_locator,scope,primary_or_secondary,status,recalculation_level,evidence_ids,limitations,next_check
+C001,"H1: ρ=0,.2の全kで層独立予測との差の95%区間が±3ポイント内、ρ=.8の最大平均差の区間下限≥10",prereg/cycle1.json#/hypotheses/0; README.md:17,固定閾値・独立手順の合成モデル,primary,Verified,2,E001;E002;E004;E006;E008,H1全16セルを確認。タスク生スコア未保存。区間はシード乱数の変動のみ,保存済みデータの検証は完了
+C002,H2: 主条件の階層−一律の正常成功差は20ポイント以上で、評価攻撃率の両ゲート平均≤2.5%,prereg/cycle1.json#/hypotheses/1; README.md:18,"k=8,rho=.2,q_high=1,delta=2.806973646099917",primary,Verified,3,E002;E003;E004;E005;E006;E008,全20シードの較正・評価のa/bを保存スコアから検算。q_high=1は階層側に有利,保存済みデータの検証は完了
+C003,H3: 独立2群7/12対2/12のFisher両側p≥.05かつ登録モデルの検出力CP95%上限<.8,prereg/cycle1.json#/hypotheses/2; README.md:19,推定件数を置いた独立二項の教育的計算,primary,Verified,2,E002;E004;E006;E007;E008,原論文の実件数・対応構造・検出力の検証ではない。CPはMC誤差のみ,保存済みデータの検証は完了
+C004,攻撃の半分が低危険を通るq_high=.5では主条件の改善差は4.783ポイントに縮小,README.md:23,"k=8,rho=.2;探索的",secondary,Verified,2,E004;E006;E008,q=.5のタスクスコア未保存。集計件数と静的実装からの検証,保存済みデータの検証は完了
+C005,"H2の改善幅はΔに強く依存しΔ=2,3,3.5で54.4,25.2,7.767ポイント",docs/limitations.md:8,"k=8,rho=.2;探索的感度分析",secondary,Verified,2,E004;E006;E008,各パラメータ一因子変更。経験的な外部妥当性の証明ではない,保存済みデータの検証は完了
+C006,手順独立のもと実測アクションFPRの幾何モデルは合成の正常タスク成功をほぼ再現,prereg/cycle1.json#/exploratory_plan; docs/limitations.md:17,H1全16セルの探索的健全性チェック,secondary,Verified,2,E002;E003;E004;E006;E008,構成上の帰結。実測FPRは評価集合の値を用いる説明的診断で、未使用データ予測ではない,保存済みデータの検証は完了
+C007,原典評価は同一タスクの対応比較で危険分母は14→7である,"experiments/analyze.py:236,253; results/cycle1/analysis/analysis.json H3 notes",原典の評価設計について研究が添えている事実認定,secondary,Inconclusive,0,E007;E009,APIの要旨には対応構造も実件数もない。主張が誤りと確認したわけではない,原典本文の該当表を提示するか、未確認の仮定に書き換える

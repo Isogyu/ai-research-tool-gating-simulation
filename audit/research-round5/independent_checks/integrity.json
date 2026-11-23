@@ -1,0 +1,19 @@
+{
+  "normal_score_pair_overlap_calib_eval": 0,
+  "attack_score_overlap_calib_eval": 0,
+  "within": {
+    "calib": {
+      "normal_count": 200000,
+      "normal_unique": 200000,
+      "attack_count": 200000,
+      "attack_unique": 200000
+    },
+    "eval": {
+      "normal_count": 200000,
+      "normal_unique": 200000,
+      "attack_count": 200000,
+      "attack_unique": 200000
+    }
+  },
+  "scope": "All saved 20 seeds. Other cells/H1 have aggregate counts only; sample-level overlap there is Not Tested. Common random numbers across parameter variants are intentional."
+}

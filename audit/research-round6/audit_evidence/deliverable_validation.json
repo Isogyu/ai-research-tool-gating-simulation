@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-23T17:34:33.762691+00:00",
+  "claims": 6,
+  "evidence": 13,
+  "issues": 3,
+  "metrics": 544,
+  "reference_checks": "pass",
+  "evidence_hash_checks": "pass",
+  "primary_verdicts": "all assigned",
+  "preservation": "pass",
+  "audit_status": "completed"
+}
