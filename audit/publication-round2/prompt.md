@@ -4,13 +4,13 @@ Skill「repo-publication-audit」を実行する。まず次の4つのファイ�
 - `~/autonomous-ai-research/skills/repo-publication-audit/references/rubric.md`
 - `~/autonomous-ai-research/skills/repo-publication-audit/references/report.md`
 
-呼び出し引数は `audit <監査対象>`（モードは audit、対象は `<監査対象>`）。
+呼び出し引数は `audit ~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/publication-round2/target`（モードは audit、対象は `~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/publication-round2/target`）。
 SKILL.md の監査手順・境界、rubric.md の採点基準と深刻度と公開判定、security.md の安全上の決まり、
 report.md の報告形式に、そのまま従う。この依頼文は Skill の基準を変えるものではなく、実行の条件と結果の受け渡し方を
 定めるだけである。食い違う場合は Skill の記述を優先する。
 
 ## この実行の条件
-- 対象 `<監査対象>` は、公開候補のリポジトリを複製したもの（Git の履歴つき）。読み取り専用で、あなたは何も書き込めない。
+- 対象 `~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/publication-round2/target` は、公開候補のリポジトリを複製したもの（Git の履歴つき）。読み取り専用で、あなたは何も書き込めない。
 - audit モードの決まりどおり、テスト・ビルド・依存関係の導入は実行しない。
   下の「補助の資料」に、オーケストレーターが隔離環境で実行したテストの結果がある。これは「既存のログ」であり、
   あなたが今回実行した結果ではない。報告でも区別する。tests_executed_by_auditor は false にする。
@@ -63,7 +63,7 @@ report.md の報告形式に、そのまま従う。この依頼文は Skill の
 ## 結果の受け渡し
 最後に、指定の JSON で結果を返す。各欄は次のとおり。
 - skill_files_read: 実際に読んだ Skill のファイル（上の4つ）。
-- head_commit: 対象の HEAD のコミット（`git -C <監査対象> rev-parse HEAD`）。
+- head_commit: 対象の HEAD のコミット（`git -C ~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/publication-round2/target rev-parse HEAD`）。
 - report_markdown: report.md の形式による日本語の最終報告の全文（1〜4節、6〜10節。5節は improve だけなので省く）。
   節の見出しは report.md の名前のまま使う。
 - scores: 採点基準の 21 の内訳すべて。score は確認済みの得点、pending は検査不能・未確認による保留点

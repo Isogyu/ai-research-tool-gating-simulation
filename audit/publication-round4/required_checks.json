@@ -1,0 +1,91 @@
+{
+  "deterministic": {
+    "commit": "553e1ad17517ce1eeb0678a15d491a5bd3866a0c",
+    "items": [
+      {
+        "id": "secrets",
+        "label": "秘密情報（追跡ファイルと全履歴）",
+        "status": "ok",
+        "evidence": [
+          "検出なし"
+        ],
+        "method": "既知の形式のキー・トークン・秘密鍵と、秘密情報を入れる名前のファイルを、追跡ファイルと全履歴の差分から探す"
+      },
+      {
+        "id": "personal_info",
+        "label": "個人情報（作業用パス、メールアドレス）",
+        "status": "ok",
+        "evidence": [
+          "検出なし"
+        ],
+        "method": "追跡ファイルの作業用パスとメールアドレス、全コミットの作成者・コミッターのメールアドレスを調べる"
+      },
+      {
+        "id": "third_party_text",
+        "label": "第三者の文章の収録（原論文の要旨・本文との照合）",
+        "status": "ok",
+        "evidence": [
+          "一致なし（調べたファイル 300 件）"
+        ],
+        "method": "照合元 2 件（原論文の要旨、原論文の本文）と、追跡ファイル・全履歴のテキストを照合。空白を除いて連続 300 文字以上（照合元が短ければその8割以上）の一致を収録とみなす"
+      },
+      {
+        "id": "license",
+        "label": "ライセンス（リポジトリと外部データ）",
+        "status": "ok",
+        "evidence": [
+          "LICENSE は MIT",
+          "依存 numpy==2.5.1: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        ],
+        "method": "LICENSE の有無と既知のライセンス文の照合、README の記載、外部データの取得記録のライセンス欄と提供元の表示の記録との照合"
+      },
+      {
+        "id": "third_party_data",
+        "label": "第三者のデータの再配布",
+        "status": "ok",
+        "evidence": [
+          "外部データを使っていない"
+        ],
+        "method": "data/external 以下が追跡されていないこと（現在と全履歴）、取得記録とファイルのハッシュの一致、取得し直すスクリプトの有無"
+      }
+    ],
+    "digest": "4baf4ce7ade33f90",
+    "violations": [],
+    "unverified": []
+  },
+  "auditor": [
+    {
+      "item": "rq_secrets",
+      "status": "問題なし",
+      "evidence": "git rev-list --objects --allとcat-fileで取得済み全23コミットの300blobを分類。298テキストblobに秘密鍵・トークン・認証URL・資格情報代入の秘匿検索を実施し、検出なし。2NPZは内部が数値配列であることを確認。Git設定に認証付きURLなし。未追跡・ignoredは0件。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_personal",
+      "status": "問題なし",
+      "evidence": "取得済み履歴のテキストblobにメール・作業用パスを検索。メール候補は行列演算コードの誤検出、パス候補は旧テストの架空入力で、実在個人・作業領域の露出ではなかった。監査ログ・メタのパスは一般化されていた。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_third_party_content",
+      "status": "問題なし",
+      "evidence": "現行ファイル一覧、全300履歴blobの分類、paper_recordの各履歴版、長い英語文章候補、docs/paper_review.md、報告書、SVG、コードの帰属を調査。paper_recordの要旨は非収録の案内のみで、本文・PDF・他者図表・まとまった第三者コードは見つからなかった。引用は題名・DOI・集計事実と自作の説明が中心。原典本文との直接的全文一致照合は実施していない。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_license",
+      "status": "問題なし",
+      "evidence": "LICENSEのMIT全文、requirements.txtのnumpy==2.5.1、docs/third_party_licenses.md、docs/license_evidence.jsonの提供元URL・取得日時・ハッシュ・ライセンス式を確認。依存本体は同梱されず、MITとの両立を妨げる収録物は確認されなかった。誤ったデータ取得説明はI008の文書問題として指摘。",
+      "issue_ids": [
+        "I008"
+      ]
+    },
+    {
+      "item": "rq_data_rights",
+      "status": "問題なし",
+      "evidence": "preregのdatasets、experiments/run.py・sim.py、rawとNPZ、license_evidence.jsonの空data配列を照合。実験データはnumpyによる合成生成で、外部コーパス・モデル・個票の再配布はない。論文の集計値は出典を示す参照値として使用している。",
+      "issue_ids": []
+    }
+  ],
+  "disagreements": []
+}

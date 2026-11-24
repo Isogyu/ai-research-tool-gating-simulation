@@ -96,7 +96,7 @@
     "publication_hold": false
   },
   "summary": "Skill の公開判定 B、確認済み 90/100、保留 3 点。主要主張は実装・保存結果・既存独立監査で裏付けられ、Critical/Majorや重大な安全・権利の保留事項は確認しなかった。残る対応は文書の更新、出典・生成過程の補足、回帰テストの補強というMinorである。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/publication-round2/audit",
   "execution_mode": "real",
   "cost_usd": 0.0,
   "detail": {
