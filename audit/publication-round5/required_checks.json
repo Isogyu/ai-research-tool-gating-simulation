@@ -1,0 +1,91 @@
+{
+  "deterministic": {
+    "commit": "de4b75b8d6dd280c3c5dfbcd556b33cb72b05813",
+    "items": [
+      {
+        "id": "secrets",
+        "label": "秘密情報（追跡ファイルと全履歴）",
+        "status": "ok",
+        "evidence": [
+          "検出なし"
+        ],
+        "method": "既知の形式のキー・トークン・秘密鍵と、秘密情報を入れる名前のファイルを、追跡ファイルと全履歴の差分から探す"
+      },
+      {
+        "id": "personal_info",
+        "label": "個人情報（作業用パス、メールアドレス）",
+        "status": "ok",
+        "evidence": [
+          "検出なし"
+        ],
+        "method": "追跡ファイルの作業用パスとメールアドレス、全コミットの作成者・コミッターのメールアドレスを調べる"
+      },
+      {
+        "id": "third_party_text",
+        "label": "第三者の文章の収録（原論文の要旨・本文との照合）",
+        "status": "ok",
+        "evidence": [
+          "一致なし（調べたファイル 315 件）"
+        ],
+        "method": "照合元 2 件（原論文の要旨、原論文の本文）と、追跡ファイル・全履歴のテキストを照合。空白を除いて連続 300 文字以上（照合元が短ければその8割以上）の一致を収録とみなす"
+      },
+      {
+        "id": "license",
+        "label": "ライセンス（リポジトリと外部データ）",
+        "status": "ok",
+        "evidence": [
+          "LICENSE は MIT",
+          "依存 numpy==2.5.1: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        ],
+        "method": "LICENSE の有無と既知のライセンス文の照合、README の記載、外部データの取得記録のライセンス欄と提供元の表示の記録との照合"
+      },
+      {
+        "id": "third_party_data",
+        "label": "第三者のデータの再配布",
+        "status": "ok",
+        "evidence": [
+          "外部データを使っていない"
+        ],
+        "method": "data/external 以下が追跡されていないこと（現在と全履歴）、取得記録とファイルのハッシュの一致、取得し直すスクリプトの有無"
+      }
+    ],
+    "digest": "037fccaf1e8a2715",
+    "violations": [],
+    "unverified": []
+  },
+  "auditor": [
+    {
+      "item": "rq_secrets",
+      "status": "問題なし",
+      "evidence": "git rev-list --all／--objects --allとgit cat-file --batchで取得済み24コミット・315固有blobを調査。現ファイルも別途検索し、秘密鍵、主要プロバイダトークン、認証付きURL、秘密らしい代入を検査した。一致する認証情報なし。NPZ2 blobは数値型のみの11メンバーを確認した。検出不能な形式の不存在を保証するものではない。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_personal",
+      "status": "問題なし",
+      "evidence": "現ファイルと取得済み履歴のホームパス・メール様文字列を検索し、値を出力せず文脈を確認した。パス一致はテスト用の例と過去監査の検索式、メール様一致は配列の行列積表現だった。commitの識別情報はnoreply形式。実在の作業用パス・連絡先・顧客データは検出されなかった。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_third_party_content",
+      "status": "問題なし",
+      "evidence": "取得済み履歴の全blob種別と内容、docs/paper_review.md、references.md、source_evidence/paper_record.json、図生成・実験・監査コードを確認した。原論文の長い要旨はプレースホルダで、長い英語行はコード／差分だった。論文本文・第三者図表・依存パッケージ本体は同梱されず、図は保存分析から生成される。外部原文との新規照合は行っていない。",
+      "issue_ids": []
+    },
+    {
+      "item": "rq_license",
+      "status": "問題なし",
+      "evidence": "LICENSEはMIT。requirements.txt、docs/third_party_licenses.md、docs/license_evidence.jsonを照合し、NumPy 2.5.1の提供元URL・取得日時・SHA256・ライセンス式の記録を確認した。依存本体は再配布されておらず、対象内容とのライセンス不整合は確認されなかった。存在しない取得スクリプトへの定型文は権利違反とは別のMinor I004として記録した。",
+      "issue_ids": [
+        "I004"
+      ]
+    },
+    {
+      "item": "rq_data_rights",
+      "status": "問題なし",
+      "evidence": "prereg/cycle1.json、experiments/run.py・sim.py、mainメタ、JSONL、NPZの構造と履歴を確認した。データは固定seedの自前合成数値で、外部コーパス・実ログ・モデルを再配布していない。原論文から使うものは出典付き集計値で、license_evidence.jsonの外部データ一覧も空である。",
+      "issue_ids": []
+    }
+  ],
+  "disagreements": []
+}
