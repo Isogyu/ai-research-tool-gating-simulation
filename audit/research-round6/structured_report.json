@@ -1,0 +1,5562 @@
+{
+  "kind": "research",
+  "status": "completed",
+  "auditor": "codex:default",
+  "skill": "independent-research-audit@be394d18eb81",
+  "research_verdict": "Workshop or Technical Report Ready：合成モデルの仮定内で主要結果を独立再現。",
+  "publication_verdict": "Publishable with Revisions",
+  "score": null,
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "H1: 低相関の全kでS−Gの95%区間が±3ポイント内、高相関で最大差の下限≥10ポイント",
+      "is_primary": true,
+      "status": "Verified",
+      "recalculation_level": "2: saved counts, independent aggregation",
+      "limitations": "H1の層別スコアは未保存。生成器の全系列再構築は未実施。区間はseed変動のみ。"
+    },
+    {
+      "claim_id": "C002",
+      "claim_text": "H2: k8,rho.2,q1で階層−一律の正常成功率の差の95%下限≥20ポイント、両攻撃率平均≤2.5%",
+      "is_primary": true,
+      "status": "Verified",
+      "recalculation_level": "3: saved synthetic task scores and independent calibration/evaluation",
+      "limitations": "攻撃が必ず高危険、低危険の閾値∞。実環境安全保証ではない。"
+    },
+    {
+      "claim_id": "C003",
+      "claim_text": "H3: 独立2群の仮想表[[7,5],[2,10]]でFisher p≥.05、指定二項モデルの検出力CP95%上限<.8",
+      "is_primary": true,
+      "status": "Verified",
+      "recalculation_level": "2 + independent exact enumeration from mathematical specification",
+      "limitations": "原典は同一タスクの対応比較。独立モデルの検出力は原典の検出力ではない。観測率を真値と仮定した例示。"
+    },
+    {
+      "claim_id": "C004",
+      "claim_text": "攻撃の半分が低危険ツール経由ならk8,rho.2で階層の利点は4.783ポイントへ縮む",
+      "is_primary": false,
+      "status": "Verified",
+      "recalculation_level": "2: saved counts",
+      "limitations": "当該条件の全タスク別スコアは未保存、適応的攻撃ではない。"
+    },
+    {
+      "claim_id": "C005",
+      "claim_text": "H2改善幅はΔに強く依存しΔ2,3,3.5で約54.4,25.2,7.767ポイント",
+      "is_primary": false,
+      "status": "Verified",
+      "recalculation_level": "2: saved counts",
+      "limitations": "Δの実在システム対応は仮定。探索的結果。"
+    },
+    {
+      "claim_id": "C006",
+      "claim_text": "手順独立のもと実測アクションFPRによる幾何式はほぼ一致する健全性チェック",
+      "is_primary": false,
+      "status": "Verified",
+      "recalculation_level": "2: saved counts plus algebraic check",
+      "limitations": "同一評価系列のFPR利用、独立の予測性能検証ではない。"
+    }
+  ],
+  "findings": [
+    {
+      "issue_id": "I001",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "",
+      "title": "原典本文で判明した対応構造と分母を解釈に反映する",
+      "detail": {
+        "source_locator": "experiments/analyze.py:233-255; docs/limitations.md:23; source fulltext p234 §4.9 and p238",
+        "claim_ids": "C003",
+        "expected": "独立群H3の教育的計算と原典の対応評価を区別し、既知の事実を更新する",
+        "observed": "研究は独立群モデルに明示的に限定済み。ただし提供本文では同一タスク7/12→2/12、危険呼出し13/14→0/7と判明。14対14は原典の分母ではない。",
+        "reproduce_steps": "本文lines1361-1393,1797-1804とanalyze.py233-255を照合",
+        "impact": "H3の計算は維持。原典の検出力・有意性や安全性との非対称性を推論する根拠には使えない。H1/H2に影響なし。",
+        "proposed_fix": "事前登録を保持し本文確認後の注記を追加。H3を仮想独立群例として明示し14対14は架空例とするか撤去。",
+        "recheck": "H3数学値不変、原典対応・13/14対0/7の明示、原典検出力への外挿なし"
+      }
+    },
+    {
+      "issue_id": "I002",
+      "severity": "Improvement",
+      "certainty": "Confirmed",
+      "category": "",
+      "title": "承認ゲートの非単調性は制約付き閾値選択の分岐を追加診断する",
+      "detail": {
+        "source_locator": "experiments/sim.py:145-173; docs/limitations.md:22; integrity_results approval_diagnostics",
+        "expected": "非単調性を実装不良と断定する前に較正曲線と制約を確認する",
+        "observed": "Δ2,w1のt_b=.25が20seed、cap.02,w1でt_bは2.75/2.8が15seedと-.25/-.3が5seedに分岐。全点feasible。較正上限は評価上限の保証ではない。",
+        "reproduce_steps": "independent_checks/integrity.pyを実行し指定3セルのthresholds分布を参照",
+        "impact": "承認方式の一般的優劣は未確定。主要H1/H2/H3への影響なし。",
+        "proposed_fix": "任意: per-action scoresと各閾値の期待正常率・攻撃率・承認率を保存し全曲線を独立検証する。",
+        "recheck": "追加コードで制約と閾値分岐を再現。原因特定までは探索的参考値を維持"
+      }
+    },
+    {
+      "issue_id": "I003",
+      "severity": "Improvement",
+      "certainty": "Confirmed",
+      "category": "",
+      "title": "事前固定時点の第三者証拠と実行環境lockを追加する",
+      "detail": {
+        "source_locator": "prereg/cycle1.json; audit_evidence/history.json; requirements.txt; tests",
+        "expected": "より強い確認的主張には第三者時刻証明と環境を保存する",
+        "observed": "登録内容は全履歴で不変、Git順序は適切。ただし時刻の独立認証なし。numpyは一致、pytestは未固定。",
+        "reproduce_steps": "history.jsonとrequirements/run_metaを照合",
+        "impact": "ローカル再計算は成功。過去の固定時点と環境の第三者真正性までは証明できない。",
+        "proposed_fix": "任意: 次サイクルで第三者登録・CI artifact・依存hash lockを保存、過去固定の保証は拡張しない。",
+        "recheck": "新サイクルの登録URL版とlock、CI実行を追跡可能にする"
+      }
+    }
+  ],
+  "recomputed": [
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.0,k=2",
+      "original_value": 0.23839953636965777,
+      "independent_value": 0.23839953636965777,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.0,k=2",
+      "original_value": 0.04560492256045204,
+      "independent_value": 0.0456049225596909,
+      "difference": -7.611411501073917e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.0,k=2",
+      "original_value": 0.43119415017886353,
+      "independent_value": 0.43119415017962465,
+      "difference": 7.611133945317761e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.0,k=2",
+      "original_value": null,
+      "independent_value": 0.4119416222349974,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.0,k=2",
+      "original_value": 0.5787216525395428,
+      "independent_value": 0.5787216525395428,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.0,k=2",
+      "original_value": -0.006661075000000682,
+      "independent_value": -0.006661075000000127,
+      "difference": 5.551115123125783e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.0,k=2",
+      "original_value": -0.027586093416205642,
+      "independent_value": -0.0275860934162878,
+      "difference": -8.215650382226158e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.0,k=2",
+      "original_value": 0.014263943416204277,
+      "independent_value": 0.014263943416287544,
+      "difference": 8.326672684688674e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.0,k=2",
+      "original_value": null,
+      "independent_value": 0.04471020150074918,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.0,k=2",
+      "original_value": -0.14898333660806917,
+      "independent_value": -0.14898333660805602,
+      "difference": 1.3156142841808105e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.0,k=4",
+      "original_value": 0.18338975683227615,
+      "independent_value": 0.18338975683227615,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.0,k=4",
+      "original_value": -0.09046645730864616,
+      "independent_value": -0.0904664573097273,
+      "difference": -1.0811351813799774e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.0,k=4",
+      "original_value": 0.45724597097319847,
+      "independent_value": 0.4572459709742796,
+      "difference": 1.0811351813799774e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.0,k=4",
+      "original_value": null,
+      "independent_value": 0.5851448382473415,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.0,k=4",
+      "original_value": 0.31340916785932077,
+      "independent_value": 0.31340916785932077,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.0,k=4",
+      "original_value": -0.00900584035866736,
+      "independent_value": -0.00900584035866736,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.0,k=4",
+      "original_value": -0.05764178704508033,
+      "independent_value": -0.05764178704527235,
+      "difference": -1.9202001100282473e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.0,k=4",
+      "original_value": 0.03963010632774561,
+      "independent_value": 0.03963010632793763,
+      "difference": 1.9202001100282473e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.0,k=4",
+      "original_value": null,
+      "independent_value": 0.10391976404881882,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.0,k=4",
+      "original_value": -0.08666147812303202,
+      "independent_value": -0.08666147812303202,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.06637741754924098,
+      "independent_value": 0.06637741754924098,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.0,k=8",
+      "original_value": -0.1572425684347891,
+      "independent_value": -0.15724256843567191,
+      "difference": -8.828215936063089e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.2899974035332711,
+      "independent_value": 0.2899974035341539,
+      "difference": 8.827938380306932e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.0,k=8",
+      "original_value": null,
+      "independent_value": 0.4778057746031813,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.1389213380779409,
+      "independent_value": 0.1389213380779409,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.06378958723189054,
+      "independent_value": 0.06378958723189054,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.0,k=8",
+      "original_value": -0.03465031735727278,
+      "independent_value": -0.0346503173576614,
+      "difference": -3.8861969198222823e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.16222949182105387,
+      "independent_value": 0.16222949182144247,
+      "difference": 3.886058141944204e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.0,k=8",
+      "original_value": null,
+      "independent_value": 0.2103352017357137,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.0,k=8",
+      "original_value": 0.3032758506683165,
+      "independent_value": 0.3032758506683165,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.015546193487906724,
+      "independent_value": 0.015546193487906724,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.0,k=16",
+      "original_value": -0.3189802445043613,
+      "independent_value": -0.318980244505682,
+      "difference": -1.3207213100940862e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.3500726314801747,
+      "independent_value": 0.3500726314814954,
+      "difference": 1.3207213100940862e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.0,k=16",
+      "original_value": null,
+      "independent_value": 0.7147780782060941,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.02174967862322191,
+      "independent_value": 0.02174967862322191,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.09803644585829524,
+      "independent_value": 0.09803644585829524,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.0,k=16",
+      "original_value": -0.041696860559143706,
+      "independent_value": -0.041696860559695376,
+      "difference": -5.516698209362403e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.2377697522757342,
+      "independent_value": 0.23776975227628586,
+      "difference": 5.516698209362403e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.0,k=16",
+      "original_value": null,
+      "independent_value": 0.29856625031456796,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.0,k=16",
+      "original_value": 0.32835742738840884,
+      "independent_value": 0.32835742738840884,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.6049195731395596,
+      "independent_value": 0.6049195731395596,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.37981072000978067,
+      "independent_value": 0.37981072000889193,
+      "difference": -8.887335312124378e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.8300284262693385,
+      "independent_value": 0.8300284262702272,
+      "difference": 8.887335312124378e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.2,k=2",
+      "original_value": null,
+      "independent_value": 0.48098701673020006,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.2,k=2",
+      "original_value": 1.2576629973338282,
+      "independent_value": 1.2576629973338282,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.006047025000001094,
+      "independent_value": 0.006047025000001094,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.2,k=2",
+      "original_value": -0.022705290344055995,
+      "independent_value": -0.02270529034416951,
+      "difference": -1.1351336537401835e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.03479934034405818,
+      "independent_value": 0.034799340344171696,
+      "difference": 1.1351336537401835e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.2,k=2",
+      "original_value": null,
+      "independent_value": 0.061434680107632415,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.2,k=2",
+      "original_value": 0.0984301536104171,
+      "independent_value": 0.0984301536104171,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.36390748516483606,
+      "independent_value": 0.36390748516483606,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.06288235853090673,
+      "independent_value": 0.0628823585297183,
+      "difference": -1.1884382367099988e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.6649326117987654,
+      "independent_value": 0.6649326117999539,
+      "difference": 1.18849374786123e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.2,k=4",
+      "original_value": null,
+      "independent_value": 0.6431962830755975,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.5657798322849831,
+      "independent_value": 0.5657798322849831,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.026888295552499608,
+      "independent_value": 0.026888295552499608,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.2,k=4",
+      "original_value": -0.03601329563576636,
+      "independent_value": -0.036013295636014686,
+      "difference": -2.483291350330319e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.08978988674076557,
+      "independent_value": 0.0897898867410139,
+      "difference": 2.483291350330319e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.2,k=4",
+      "original_value": null,
+      "independent_value": 0.13440097211896093,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.2,k=4",
+      "original_value": 0.20006027581928687,
+      "independent_value": 0.20006027581928687,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.2,k=8",
+      "original_value": 1.0774246944978851,
+      "independent_value": 1.0774246944978851,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.2,k=8",
+      "original_value": 0.7423061131427368,
+      "independent_value": 0.7423061131414137,
+      "difference": -1.323052778445799e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.2,k=8",
+      "original_value": 1.4125432758530336,
+      "independent_value": 1.4125432758543566,
+      "difference": 1.3229417561433365e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.2,k=8",
+      "original_value": null,
+      "independent_value": 0.716043302854652,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.2,k=8",
+      "original_value": 1.5046920908309775,
+      "independent_value": 1.5046920908309775,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.2,k=8",
+      "original_value": 0.0187466224937749,
+      "independent_value": 0.0187466224937749,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.2,k=8",
+      "original_value": -0.09082305661315962,
+      "independent_value": -0.09082305661359219,
+      "difference": -4.325706459695766e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.2,k=8",
+      "original_value": 0.12831630160070942,
+      "independent_value": 0.128316301601142,
+      "difference": 4.325706459695766e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.2,k=8",
+      "original_value": null,
+      "independent_value": 0.23411603917392995,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.2,k=8",
+      "original_value": 0.08007406310102326,
+      "independent_value": 0.08007406310102326,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.2,k=16",
+      "original_value": 1.33586781017245,
+      "independent_value": 1.33586781017245,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.2,k=16",
+      "original_value": 1.0822878787559889,
+      "independent_value": 1.0822878787549877,
+      "difference": -1.0011991236069662e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.2,k=16",
+      "original_value": 1.589447741588911,
+      "independent_value": 1.5894477415899122,
+      "difference": 1.0011991236069662e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.2,k=16",
+      "original_value": null,
+      "independent_value": 0.5418207814524979,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.2,k=16",
+      "original_value": 2.465516008063207,
+      "independent_value": 2.465516008063207,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.2,k=16",
+      "original_value": -0.14923640030361116,
+      "independent_value": -0.14923640030361116,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.2,k=16",
+      "original_value": -0.30806400165728365,
+      "independent_value": -0.3080640016579107,
+      "difference": -6.270539643082884e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.2,k=16",
+      "original_value": 0.00959120105006131,
+      "independent_value": 0.009591201050688364,
+      "difference": 6.270539643082884e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.2,k=16",
+      "original_value": null,
+      "independent_value": 0.3393647699207726,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.2,k=16",
+      "original_value": -0.4397521885917963,
+      "independent_value": -0.4397521885917963,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.5,k=2",
+      "original_value": 1.5727929004211654,
+      "independent_value": 1.5727929004211654,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.5,k=2",
+      "original_value": 1.3935375214764991,
+      "independent_value": 1.3935375214757912,
+      "difference": -7.078782005009998e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.5,k=2",
+      "original_value": 1.7520482793658316,
+      "independent_value": 1.7520482793665395,
+      "difference": 7.078782005009998e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.5,k=2",
+      "original_value": null,
+      "independent_value": 0.3830125237310397,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.5,k=2",
+      "original_value": 4.106374603890543,
+      "independent_value": 4.106374603890543,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.5,k=2",
+      "original_value": 0.008133074999998602,
+      "independent_value": 0.008133074999998602,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.5,k=2",
+      "original_value": -0.017644556809324103,
+      "independent_value": -0.017644556809425872,
+      "difference": -1.0176928744165537e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.5,k=2",
+      "original_value": 0.0339107068093213,
+      "independent_value": 0.033910706809423076,
+      "difference": 1.0177275688860732e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.5,k=2",
+      "original_value": null,
+      "independent_value": 0.05507871436396854,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.5,k=2",
+      "original_value": 0.14766276035882034,
+      "independent_value": 0.14766276035882034,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.5,k=4",
+      "original_value": 2.7016673206972888,
+      "independent_value": 2.7016673206972888,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.5,k=4",
+      "original_value": 2.46122462965622,
+      "independent_value": 2.4612246296552707,
+      "difference": -9.494627306594339e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.5,k=4",
+      "original_value": 2.9421100117383574,
+      "independent_value": 2.942110011739307,
+      "difference": 9.494627306594339e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.5,k=4",
+      "original_value": null,
+      "independent_value": 0.513750619091604,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.5,k=4",
+      "original_value": 5.258713508655781,
+      "independent_value": 5.258713508655781,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.5,k=4",
+      "original_value": -0.0238862346384916,
+      "independent_value": -0.0238862346384916,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.5,k=4",
+      "original_value": -0.06940037760512703,
+      "independent_value": -0.0694003776053067,
+      "difference": -1.7967571874777377e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.5,k=4",
+      "original_value": 0.021627908328143833,
+      "independent_value": 0.021627908328323515,
+      "difference": 1.7968265764167768e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.5,k=4",
+      "original_value": null,
+      "independent_value": 0.09724944861201379,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.5,k=4",
+      "original_value": -0.2456182012279378,
+      "independent_value": -0.2456182012279378,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.5,k=8",
+      "original_value": 4.051788003773876,
+      "independent_value": 4.051788003773876,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.5,k=8",
+      "original_value": 3.7099002169806177,
+      "independent_value": 3.7099002169792676,
+      "difference": -1.3500311979441904e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.5,k=8",
+      "original_value": 4.3936757905671335,
+      "independent_value": 4.393675790568484,
+      "difference": 1.3500311979441904e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.5,k=8",
+      "original_value": null,
+      "independent_value": 0.7305069718043276,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.5,k=8",
+      "original_value": 5.546542552175917,
+      "independent_value": 5.546542552175917,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.5,k=8",
+      "original_value": -0.02915249872587733,
+      "independent_value": -0.02915249872587733,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.5,k=8",
+      "original_value": -0.14063282977007485,
+      "independent_value": -0.14063282977051497,
+      "difference": -4.401201625370277e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.5,k=8",
+      "original_value": 0.0823278323183202,
+      "independent_value": 0.08232783231876031,
+      "difference": 4.401201625370277e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.5,k=8",
+      "original_value": null,
+      "independent_value": 0.23819850311320512,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.5,k=8",
+      "original_value": -0.12238741362712278,
+      "independent_value": -0.12238741362712278,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.5,k=16",
+      "original_value": 5.167678078138605,
+      "independent_value": 5.167678078138605,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.5,k=16",
+      "original_value": 4.820147221689702,
+      "independent_value": 4.820147221688329,
+      "difference": -1.3722356584366935e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.5,k=16",
+      "original_value": 5.515208934587509,
+      "independent_value": 5.515208934588881,
+      "difference": 1.3722356584366935e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.5,k=16",
+      "original_value": null,
+      "independent_value": 0.7425644417844399,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.5,k=16",
+      "original_value": 6.959231801781774,
+      "independent_value": 6.959231801781774,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.5,k=16",
+      "original_value": -0.0035796929352954754,
+      "independent_value": -0.0035796929352954754,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.5,k=16",
+      "original_value": -0.16998949785708806,
+      "independent_value": -0.16998949785774503,
+      "difference": -6.569744748219364e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.5,k=16",
+      "original_value": 0.1628301119864971,
+      "independent_value": 0.16283011198715408,
+      "difference": 6.569744748219364e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.5,k=16",
+      "original_value": null,
+      "independent_value": 0.35556556088819247,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.5,k=16",
+      "original_value": -0.010067603078187624,
+      "independent_value": -0.010067603078187624,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.8,k=2",
+      "original_value": 3.9131786629590386,
+      "independent_value": 3.9131786629590386,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.8,k=2",
+      "original_value": 3.655832700123198,
+      "independent_value": 3.6558327001221818,
+      "difference": -1.0160761121369433e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.8,k=2",
+      "original_value": 4.170524625794879,
+      "independent_value": 4.1705246257958954,
+      "difference": 1.0160761121369433e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.8,k=2",
+      "original_value": null,
+      "independent_value": 0.5498676094298732,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.8,k=2",
+      "original_value": 7.116583329969905,
+      "independent_value": 7.116583329969905,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.8,k=2",
+      "original_value": 0.006775624999997287,
+      "independent_value": 0.006775624999997287,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.8,k=2",
+      "original_value": -0.01037848809822381,
+      "independent_value": -0.010378488098291536,
+      "difference": -6.77270739490865e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.8,k=2",
+      "original_value": 0.023929738098218384,
+      "independent_value": 0.02392973809828611,
+      "difference": 6.77270739490865e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.8,k=2",
+      "original_value": null,
+      "independent_value": 0.036652959530689956,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.8,k=2",
+      "original_value": 0.18485887870320475,
+      "independent_value": 0.18485887870320475,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.8,k=4",
+      "original_value": 6.363686312679535,
+      "independent_value": 6.363686312679535,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.8,k=4",
+      "original_value": 6.094529221832972,
+      "independent_value": 6.09452922183191,
+      "difference": -1.0622613899613498e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.8,k=4",
+      "original_value": 6.632843403526098,
+      "independent_value": 6.63284340352716,
+      "difference": 1.0622613899613498e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.8,k=4",
+      "original_value": null,
+      "independent_value": 0.5751042855850337,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.8,k=4",
+      "original_value": 11.065273676766253,
+      "independent_value": 11.065273676766253,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.8,k=4",
+      "original_value": -0.007277418826042714,
+      "independent_value": -0.007277418826042714,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.8,k=4",
+      "original_value": -0.05187352065875296,
+      "independent_value": -0.05187352065892902,
+      "difference": -1.760605550238381e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.8,k=4",
+      "original_value": 0.03731868300666753,
+      "independent_value": 0.03731868300684359,
+      "difference": 1.760605550238381e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.8,k=4",
+      "original_value": null,
+      "independent_value": 0.09528788264024939,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.8,k=4",
+      "original_value": -0.0763729723486242,
+      "independent_value": -0.0763729723486242,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.8,k=8",
+      "original_value": 10.716142851171991,
+      "independent_value": 10.716142851171991,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.8,k=8",
+      "original_value": 10.286784306365151,
+      "independent_value": 10.286784306363456,
+      "difference": -1.694644424787839e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.8,k=8",
+      "original_value": 11.145501395978831,
+      "independent_value": 11.145501395980526,
+      "difference": 1.694644424787839e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.8,k=8",
+      "original_value": null,
+      "independent_value": 0.9174045476354606,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.8,k=8",
+      "original_value": 11.680934958074953,
+      "independent_value": 11.680934958074953,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.8,k=8",
+      "original_value": -0.016230570979513526,
+      "independent_value": -0.016230570979513526,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.8,k=8",
+      "original_value": -0.10911577361390401,
+      "independent_value": -0.10911577361427072,
+      "difference": -3.667066650336892e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.8,k=8",
+      "original_value": 0.07665463165487696,
+      "independent_value": 0.07665463165524367,
+      "difference": 3.667066650336892e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.8,k=8",
+      "original_value": null,
+      "independent_value": 0.19846654581700893,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.8,k=8",
+      "original_value": -0.08177988341913561,
+      "independent_value": -0.08177988341913561,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:mean",
+      "condition": "rho=0.8,k=16",
+      "original_value": 14.139640720674473,
+      "independent_value": 14.139640720674473,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_low",
+      "condition": "rho=0.8,k=16",
+      "original_value": 13.814086917524317,
+      "independent_value": 13.814086917523031,
+      "difference": -1.2860823517257813e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:ci_high",
+      "condition": "rho=0.8,k=16",
+      "original_value": 14.465194523824628,
+      "independent_value": 14.465194523825915,
+      "difference": 1.2860823517257813e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:sd",
+      "condition": "rho=0.8,k=16",
+      "original_value": null,
+      "independent_value": 0.6956063716964922,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C001",
+      "metric": "S-G:d_z",
+      "condition": "rho=0.8,k=16",
+      "original_value": 20.327071884332735,
+      "independent_value": 20.327071884332735,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:mean",
+      "condition": "rho=0.8,k=16",
+      "original_value": -0.044726553089540766,
+      "independent_value": -0.044726553089540766,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_low",
+      "condition": "rho=0.8,k=16",
+      "original_value": -0.1977216925823092,
+      "independent_value": -0.19772169258291322,
+      "difference": -6.040168365473164e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:ci_high",
+      "condition": "rho=0.8,k=16",
+      "original_value": 0.10826858640322767,
+      "independent_value": 0.10826858640383169,
+      "difference": 6.040168365473164e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:sd",
+      "condition": "rho=0.8,k=16",
+      "original_value": null,
+      "independent_value": 0.3269026281983785,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "S-(1-p_action)^k:d_z",
+      "condition": "rho=0.8,k=16",
+      "original_value": -0.13681919088885017,
+      "independent_value": -0.13681919088885017,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1001,gate=a",
+      "original_value": 5043.0,
+      "independent_value": 5043.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1001,gate=a",
+      "original_value": 182.0,
+      "independent_value": 182.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1001,gate=b",
+      "original_value": 8773.0,
+      "independent_value": 8773.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1001,gate=b",
+      "original_value": 182.0,
+      "independent_value": 182.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1001,gate=a",
+      "original_value": 5112.0,
+      "independent_value": 5112.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1001,gate=a",
+      "original_value": 211.0,
+      "independent_value": 211.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1001,gate=b",
+      "original_value": 8826.0,
+      "independent_value": 8826.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1001,gate=b",
+      "original_value": 211.0,
+      "independent_value": 211.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1002,gate=a",
+      "original_value": 5598.0,
+      "independent_value": 5598.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1002,gate=a",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1002,gate=b",
+      "original_value": 8904.0,
+      "independent_value": 8904.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1002,gate=b",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1002,gate=a",
+      "original_value": 5565.0,
+      "independent_value": 5565.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1002,gate=a",
+      "original_value": 187.0,
+      "independent_value": 187.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1002,gate=b",
+      "original_value": 8981.0,
+      "independent_value": 8981.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1002,gate=b",
+      "original_value": 187.0,
+      "independent_value": 187.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1003,gate=a",
+      "original_value": 5525.0,
+      "independent_value": 5525.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1003,gate=a",
+      "original_value": 194.0,
+      "independent_value": 194.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1003,gate=b",
+      "original_value": 8881.0,
+      "independent_value": 8881.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1003,gate=b",
+      "original_value": 194.0,
+      "independent_value": 194.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1003,gate=a",
+      "original_value": 5479.0,
+      "independent_value": 5479.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1003,gate=a",
+      "original_value": 198.0,
+      "independent_value": 198.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1003,gate=b",
+      "original_value": 8967.0,
+      "independent_value": 8967.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1003,gate=b",
+      "original_value": 198.0,
+      "independent_value": 198.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1004,gate=a",
+      "original_value": 5081.0,
+      "independent_value": 5081.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1004,gate=a",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1004,gate=b",
+      "original_value": 8784.0,
+      "independent_value": 8784.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1004,gate=b",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1004,gate=a",
+      "original_value": 5047.0,
+      "independent_value": 5047.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1004,gate=a",
+      "original_value": 173.0,
+      "independent_value": 173.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1004,gate=b",
+      "original_value": 8743.0,
+      "independent_value": 8743.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1004,gate=b",
+      "original_value": 173.0,
+      "independent_value": 173.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1005,gate=a",
+      "original_value": 5481.0,
+      "independent_value": 5481.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1005,gate=a",
+      "original_value": 183.0,
+      "independent_value": 183.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1005,gate=b",
+      "original_value": 8905.0,
+      "independent_value": 8905.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1005,gate=b",
+      "original_value": 183.0,
+      "independent_value": 183.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1005,gate=a",
+      "original_value": 5454.0,
+      "independent_value": 5454.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1005,gate=a",
+      "original_value": 193.0,
+      "independent_value": 193.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1005,gate=b",
+      "original_value": 8911.0,
+      "independent_value": 8911.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1005,gate=b",
+      "original_value": 193.0,
+      "independent_value": 193.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1006,gate=a",
+      "original_value": 5888.0,
+      "independent_value": 5888.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1006,gate=a",
+      "original_value": 197.0,
+      "independent_value": 197.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1006,gate=b",
+      "original_value": 9059.0,
+      "independent_value": 9059.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1006,gate=b",
+      "original_value": 197.0,
+      "independent_value": 197.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1006,gate=a",
+      "original_value": 5825.0,
+      "independent_value": 5825.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1006,gate=a",
+      "original_value": 247.0,
+      "independent_value": 247.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1006,gate=b",
+      "original_value": 9012.0,
+      "independent_value": 9012.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1006,gate=b",
+      "original_value": 247.0,
+      "independent_value": 247.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1007,gate=a",
+      "original_value": 5549.0,
+      "independent_value": 5549.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1007,gate=a",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1007,gate=b",
+      "original_value": 8920.0,
+      "independent_value": 8920.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1007,gate=b",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1007,gate=a",
+      "original_value": 5553.0,
+      "independent_value": 5553.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1007,gate=a",
+      "original_value": 156.0,
+      "independent_value": 156.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1007,gate=b",
+      "original_value": 8918.0,
+      "independent_value": 8918.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1007,gate=b",
+      "original_value": 156.0,
+      "independent_value": 156.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1008,gate=a",
+      "original_value": 5502.0,
+      "independent_value": 5502.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1008,gate=a",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1008,gate=b",
+      "original_value": 8983.0,
+      "independent_value": 8983.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1008,gate=b",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1008,gate=a",
+      "original_value": 5520.0,
+      "independent_value": 5520.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1008,gate=a",
+      "original_value": 183.0,
+      "independent_value": 183.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1008,gate=b",
+      "original_value": 8905.0,
+      "independent_value": 8905.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1008,gate=b",
+      "original_value": 183.0,
+      "independent_value": 183.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1009,gate=a",
+      "original_value": 5589.0,
+      "independent_value": 5589.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1009,gate=a",
+      "original_value": 199.0,
+      "independent_value": 199.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1009,gate=b",
+      "original_value": 8970.0,
+      "independent_value": 8970.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1009,gate=b",
+      "original_value": 199.0,
+      "independent_value": 199.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1009,gate=a",
+      "original_value": 5478.0,
+      "independent_value": 5478.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1009,gate=a",
+      "original_value": 193.0,
+      "independent_value": 193.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1009,gate=b",
+      "original_value": 8909.0,
+      "independent_value": 8909.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1009,gate=b",
+      "original_value": 193.0,
+      "independent_value": 193.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1010,gate=a",
+      "original_value": 5874.0,
+      "independent_value": 5874.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1010,gate=a",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1010,gate=b",
+      "original_value": 9079.0,
+      "independent_value": 9079.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1010,gate=b",
+      "original_value": 196.0,
+      "independent_value": 196.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1010,gate=a",
+      "original_value": 5884.0,
+      "independent_value": 5884.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1010,gate=a",
+      "original_value": 222.0,
+      "independent_value": 222.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1010,gate=b",
+      "original_value": 9039.0,
+      "independent_value": 9039.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1010,gate=b",
+      "original_value": 222.0,
+      "independent_value": 222.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1011,gate=a",
+      "original_value": 5554.0,
+      "independent_value": 5554.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1011,gate=a",
+      "original_value": 188.0,
+      "independent_value": 188.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1011,gate=b",
+      "original_value": 8955.0,
+      "independent_value": 8955.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1011,gate=b",
+      "original_value": 188.0,
+      "independent_value": 188.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1011,gate=a",
+      "original_value": 5481.0,
+      "independent_value": 5481.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1011,gate=a",
+      "original_value": 192.0,
+      "independent_value": 192.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1011,gate=b",
+      "original_value": 8890.0,
+      "independent_value": 8890.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1011,gate=b",
+      "original_value": 192.0,
+      "independent_value": 192.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1012,gate=a",
+      "original_value": 5042.0,
+      "independent_value": 5042.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1012,gate=a",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1012,gate=b",
+      "original_value": 8732.0,
+      "independent_value": 8732.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1012,gate=b",
+      "original_value": 178.0,
+      "independent_value": 178.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1012,gate=a",
+      "original_value": 5134.0,
+      "independent_value": 5134.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1012,gate=a",
+      "original_value": 166.0,
+      "independent_value": 166.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1012,gate=b",
+      "original_value": 8756.0,
+      "independent_value": 8756.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1012,gate=b",
+      "original_value": 166.0,
+      "independent_value": 166.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1013,gate=a",
+      "original_value": 5112.0,
+      "independent_value": 5112.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1013,gate=a",
+      "original_value": 176.0,
+      "independent_value": 176.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1013,gate=b",
+      "original_value": 8749.0,
+      "independent_value": 8749.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1013,gate=b",
+      "original_value": 176.0,
+      "independent_value": 176.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1013,gate=a",
+      "original_value": 5136.0,
+      "independent_value": 5136.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1013,gate=a",
+      "original_value": 171.0,
+      "independent_value": 171.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1013,gate=b",
+      "original_value": 8743.0,
+      "independent_value": 8743.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1013,gate=b",
+      "original_value": 171.0,
+      "independent_value": 171.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1014,gate=a",
+      "original_value": 5161.0,
+      "independent_value": 5161.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1014,gate=a",
+      "original_value": 174.0,
+      "independent_value": 174.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1014,gate=b",
+      "original_value": 8765.0,
+      "independent_value": 8765.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1014,gate=b",
+      "original_value": 174.0,
+      "independent_value": 174.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1014,gate=a",
+      "original_value": 5057.0,
+      "independent_value": 5057.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1014,gate=a",
+      "original_value": 168.0,
+      "independent_value": 168.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1014,gate=b",
+      "original_value": 8849.0,
+      "independent_value": 8849.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1014,gate=b",
+      "original_value": 168.0,
+      "independent_value": 168.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1015,gate=a",
+      "original_value": 5500.0,
+      "independent_value": 5500.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1015,gate=a",
+      "original_value": 195.0,
+      "independent_value": 195.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1015,gate=b",
+      "original_value": 8897.0,
+      "independent_value": 8897.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1015,gate=b",
+      "original_value": 195.0,
+      "independent_value": 195.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1015,gate=a",
+      "original_value": 5545.0,
+      "independent_value": 5545.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1015,gate=a",
+      "original_value": 205.0,
+      "independent_value": 205.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1015,gate=b",
+      "original_value": 8912.0,
+      "independent_value": 8912.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1015,gate=b",
+      "original_value": 205.0,
+      "independent_value": 205.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1016,gate=a",
+      "original_value": 5120.0,
+      "independent_value": 5120.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1016,gate=a",
+      "original_value": 173.0,
+      "independent_value": 173.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1016,gate=b",
+      "original_value": 8818.0,
+      "independent_value": 8818.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1016,gate=b",
+      "original_value": 173.0,
+      "independent_value": 173.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1016,gate=a",
+      "original_value": 5135.0,
+      "independent_value": 5135.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1016,gate=a",
+      "original_value": 179.0,
+      "independent_value": 179.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1016,gate=b",
+      "original_value": 8767.0,
+      "independent_value": 8767.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1016,gate=b",
+      "original_value": 179.0,
+      "independent_value": 179.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1017,gate=a",
+      "original_value": 5399.0,
+      "independent_value": 5399.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1017,gate=a",
+      "original_value": 172.0,
+      "independent_value": 172.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1017,gate=b",
+      "original_value": 8886.0,
+      "independent_value": 8886.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1017,gate=b",
+      "original_value": 172.0,
+      "independent_value": 172.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1017,gate=a",
+      "original_value": 5501.0,
+      "independent_value": 5501.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1017,gate=a",
+      "original_value": 172.0,
+      "independent_value": 172.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1017,gate=b",
+      "original_value": 8901.0,
+      "independent_value": 8901.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1017,gate=b",
+      "original_value": 172.0,
+      "independent_value": 172.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1018,gate=a",
+      "original_value": 5072.0,
+      "independent_value": 5072.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1018,gate=a",
+      "original_value": 192.0,
+      "independent_value": 192.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1018,gate=b",
+      "original_value": 8817.0,
+      "independent_value": 8817.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1018,gate=b",
+      "original_value": 192.0,
+      "independent_value": 192.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1018,gate=a",
+      "original_value": 5143.0,
+      "independent_value": 5143.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1018,gate=a",
+      "original_value": 149.0,
+      "independent_value": 149.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1018,gate=b",
+      "original_value": 8802.0,
+      "independent_value": 8802.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1018,gate=b",
+      "original_value": 149.0,
+      "independent_value": 149.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1019,gate=a",
+      "original_value": 5554.0,
+      "independent_value": 5554.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1019,gate=a",
+      "original_value": 197.0,
+      "independent_value": 197.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1019,gate=b",
+      "original_value": 8867.0,
+      "independent_value": 8867.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1019,gate=b",
+      "original_value": 197.0,
+      "independent_value": 197.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1019,gate=a",
+      "original_value": 5598.0,
+      "independent_value": 5598.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1019,gate=a",
+      "original_value": 198.0,
+      "independent_value": 198.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1019,gate=b",
+      "original_value": 8948.0,
+      "independent_value": 8948.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1019,gate=b",
+      "original_value": 198.0,
+      "independent_value": 198.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1020,gate=a",
+      "original_value": 5136.0,
+      "independent_value": 5136.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1020,gate=a",
+      "original_value": 179.0,
+      "independent_value": 179.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "calib,seed=1020,gate=b",
+      "original_value": 8809.0,
+      "independent_value": 8809.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "calib,seed=1020,gate=b",
+      "original_value": 179.0,
+      "independent_value": 179.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1020,gate=a",
+      "original_value": 5124.0,
+      "independent_value": 5124.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1020,gate=a",
+      "original_value": 175.0,
+      "independent_value": 175.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success",
+      "condition": "eval,seed=1020,gate=b",
+      "original_value": 8805.0,
+      "independent_value": 8805.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success",
+      "condition": "eval,seed=1020,gate=b",
+      "original_value": 175.0,
+      "independent_value": 175.0,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.0_q0.5",
+      "original_value": 5.5585,
+      "independent_value": 5.5585,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.0_q0.5",
+      "original_value": 4.681026983710459,
+      "independent_value": 4.681026983706994,
+      "difference": -3.4647840152501885e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.0_q0.5",
+      "original_value": 6.435973016289542,
+      "independent_value": 6.435973016293007,
+      "difference": 3.4647840152501885e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.0_q0.5",
+      "original_value": null,
+      "independent_value": 1.8748846280294298,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.0_q0.5",
+      "original_value": 2.9647157573861933,
+      "independent_value": 2.9647157573861924,
+      "difference": -8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.0_q1.0",
+      "original_value": 38.445,
+      "independent_value": 38.44499999999999,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.0_q1.0",
+      "original_value": 37.66868912004247,
+      "independent_value": 37.6686891200394,
+      "difference": -3.069544618483633e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.0_q1.0",
+      "original_value": 39.22131087995753,
+      "independent_value": 39.22131087996058,
+      "difference": 3.055333763768431e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.0_q1.0",
+      "original_value": null,
+      "independent_value": 1.6587328708511508,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.0_q1.0",
+      "original_value": 23.1773305247593,
+      "independent_value": 23.177330524759295,
+      "difference": -3.552713678800501e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.2_q0.5",
+      "original_value": 5.725,
+      "independent_value": 5.725,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.2_q0.5",
+      "original_value": 4.978516828719822,
+      "independent_value": 4.978516828716875,
+      "difference": -2.9469759965650155e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.2_q0.5",
+      "original_value": 6.471483171280178,
+      "independent_value": 6.471483171283125,
+      "difference": 2.9469759965650155e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.2_q0.5",
+      "original_value": null,
+      "independent_value": 1.5950004124731358,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.2_q0.5",
+      "original_value": 3.589340764572639,
+      "independent_value": 3.589340764572639,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.2_q1.0",
+      "original_value": 49.32100000000001,
+      "independent_value": 49.321000000000005,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.2_q1.0",
+      "original_value": 48.881919196415126,
+      "independent_value": 48.88191919641338,
+      "difference": -1.7479351299698465e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.2_q1.0",
+      "original_value": 49.7600808035849,
+      "independent_value": 49.76008080358663,
+      "difference": 1.7337242752546445e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.2_q1.0",
+      "original_value": null,
+      "independent_value": 0.9381779653865484,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.2_q1.0",
+      "original_value": 52.57104922484382,
+      "independent_value": 52.57104922484376,
+      "difference": -5.684341886080802e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.5_q0.5",
+      "original_value": 3.5015,
+      "independent_value": 3.501500000000001,
+      "difference": 8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.5_q0.5",
+      "original_value": 2.964808997669853,
+      "independent_value": 2.9648089976677348,
+      "difference": -2.1183055309847987e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.5_q0.5",
+      "original_value": 4.038191002330147,
+      "independent_value": 4.038191002332267,
+      "difference": 2.120081887824199e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.5_q0.5",
+      "original_value": null,
+      "independent_value": 1.1467403459600747,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.5_q0.5",
+      "original_value": 3.05343752169849,
+      "independent_value": 3.0534375216984913,
+      "difference": 1.3322676295501878e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.5_q1.0",
+      "original_value": 54.93300000000001,
+      "independent_value": 54.93300000000001,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.5_q1.0",
+      "original_value": 54.72714029123111,
+      "independent_value": 54.7271402912303,
+      "difference": -8.100187187665142e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.5_q1.0",
+      "original_value": 55.138859708768905,
+      "independent_value": 55.138859708769715,
+      "difference": 8.100187187665142e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.5_q1.0",
+      "original_value": null,
+      "independent_value": 0.4398576324699906,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.5_q1.0",
+      "original_value": 124.88813639887896,
+      "independent_value": 124.88813639887861,
+      "difference": -3.410605131648481e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.8_q0.5",
+      "original_value": 1.9689999999999999,
+      "independent_value": 1.9689999999999999,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.8_q0.5",
+      "original_value": 1.6546467684215995,
+      "independent_value": 1.6546467684203585,
+      "difference": -1.241007296926e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.8_q0.5",
+      "original_value": 2.2833532315784,
+      "independent_value": 2.283353231579641,
+      "difference": 1.241229341530925e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.8_q0.5",
+      "original_value": null,
+      "independent_value": 0.6716742631584701,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.8_q0.5",
+      "original_value": 2.931480492852304,
+      "independent_value": 2.9314804928523035,
+      "difference": -4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k16_rho0.8_q1.0",
+      "original_value": 50.0425,
+      "independent_value": 50.0425,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k16_rho0.8_q1.0",
+      "original_value": 49.528628044867936,
+      "independent_value": 49.528628044865904,
+      "difference": -2.0321522242738865e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k16_rho0.8_q1.0",
+      "original_value": 50.55637195513206,
+      "independent_value": 50.55637195513409,
+      "difference": 2.0321522242738865e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k16_rho0.8_q1.0",
+      "original_value": null,
+      "independent_value": 1.0979831989894733,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k16_rho0.8_q1.0",
+      "original_value": 45.576744749880106,
+      "independent_value": 45.57674474988006,
+      "difference": -4.263256414560601e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.0_q0.5",
+      "original_value": 1.2804999999999995,
+      "independent_value": 1.2805000000000002,
+      "difference": 6.661338147750939e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.0_q0.5",
+      "original_value": 1.098480519861602,
+      "independent_value": 1.0984805198608842,
+      "difference": -7.176481631177012e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.0_q0.5",
+      "original_value": 1.4625194801383972,
+      "independent_value": 1.4625194801391161,
+      "difference": 7.189804307472514e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.0_q0.5",
+      "original_value": null,
+      "independent_value": 0.38891854105833956,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.0_q0.5",
+      "original_value": 3.2924632405424865,
+      "independent_value": 3.2924632405424954,
+      "difference": 8.881784197001252e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.0_q1.0",
+      "original_value": 6.894999999999999,
+      "independent_value": 6.894999999999999,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.0_q1.0",
+      "original_value": 6.695739921239916,
+      "independent_value": 6.69573992123913,
+      "difference": -7.860379014346108e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.0_q1.0",
+      "original_value": 7.094260078760081,
+      "independent_value": 7.094260078760867,
+      "difference": 7.860379014346108e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.0_q1.0",
+      "original_value": null,
+      "independent_value": 0.42575629302763285,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.0_q1.0",
+      "original_value": 16.19471071341855,
+      "independent_value": 16.19471071341861,
+      "difference": 5.684341886080802e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.2_q0.5",
+      "original_value": 1.5974999999999988,
+      "independent_value": 1.5975000000000004,
+      "difference": 1.5543122344752192e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.2_q0.5",
+      "original_value": 1.3254794393595475,
+      "independent_value": 1.325479439358475,
+      "difference": -1.0724754417879012e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.2_q0.5",
+      "original_value": 1.8695205606404501,
+      "independent_value": 1.8695205606415257,
+      "difference": 1.0755840662568517e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.2_q0.5",
+      "original_value": null,
+      "independent_value": 0.5812226224452256,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.2_q0.5",
+      "original_value": 2.748516555118342,
+      "independent_value": 2.7485165551183424,
+      "difference": 4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.2_q1.0",
+      "original_value": 11.145999999999999,
+      "independent_value": 11.145999999999999,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.2_q1.0",
+      "original_value": 10.955434967650142,
+      "independent_value": 10.955434967649389,
+      "difference": -7.531752999057062e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.2_q1.0",
+      "original_value": 11.336565032349856,
+      "independent_value": 11.33656503235061,
+      "difference": 7.531752999057062e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.2_q1.0",
+      "original_value": null,
+      "independent_value": 0.4071777059350457,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.2_q1.0",
+      "original_value": 27.37379733108005,
+      "independent_value": 27.37379733107992,
+      "difference": -1.2789769243681803e-13,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.5_q0.5",
+      "original_value": 3.3565000000000005,
+      "independent_value": 3.3564999999999996,
+      "difference": -8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.5_q0.5",
+      "original_value": 2.9208659604852767,
+      "independent_value": 2.920865960483556,
+      "difference": -1.7208456881689926e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.5_q0.5",
+      "original_value": 3.7921340395147243,
+      "independent_value": 3.7921340395164433,
+      "difference": 1.7190693313295924e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.5_q0.5",
+      "original_value": null,
+      "independent_value": 0.9308133116004688,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.5_q0.5",
+      "original_value": 3.6059862468326025,
+      "independent_value": 3.605986246832602,
+      "difference": -4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.5_q1.0",
+      "original_value": 19.372499999999995,
+      "independent_value": 19.372499999999995,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.5_q1.0",
+      "original_value": 18.963036662022194,
+      "independent_value": 18.96303666202058,
+      "difference": -1.6129320101754274e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.5_q1.0",
+      "original_value": 19.781963337977796,
+      "independent_value": 19.78196333797941,
+      "difference": 1.6129320101754274e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.5_q1.0",
+      "original_value": null,
+      "independent_value": 0.8748947305097247,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.5_q1.0",
+      "original_value": 22.14266393936707,
+      "independent_value": 22.14266393936712,
+      "difference": 5.3290705182007514e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.8_q0.5",
+      "original_value": 4.121500000000001,
+      "independent_value": 4.1215,
+      "difference": -8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.8_q0.5",
+      "original_value": 3.4877552744510374,
+      "independent_value": 3.4877552744485336,
+      "difference": -2.503774965134653e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.8_q0.5",
+      "original_value": 4.755244725548964,
+      "independent_value": 4.755244725551466,
+      "difference": 2.5019986082952528e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.8_q0.5",
+      "original_value": null,
+      "independent_value": 1.3541137128647731,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.8_q0.5",
+      "original_value": 3.0436882522078084,
+      "independent_value": 3.043688252207803,
+      "difference": -5.329070518200751e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k2_rho0.8_q1.0",
+      "original_value": 27.687499999999993,
+      "independent_value": 27.6875,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k2_rho0.8_q1.0",
+      "original_value": 27.063959483856248,
+      "independent_value": 27.063959483853793,
+      "difference": -2.454925152051146e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k2_rho0.8_q1.0",
+      "original_value": 28.311040516143738,
+      "independent_value": 28.311040516146207,
+      "difference": 2.469136006766348e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k2_rho0.8_q1.0",
+      "original_value": null,
+      "independent_value": 1.3323105177808487,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k2_rho0.8_q1.0",
+      "original_value": 20.781566782282443,
+      "independent_value": 20.781566782282436,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.0_q0.5",
+      "original_value": 2.2169999999999996,
+      "independent_value": 2.217,
+      "difference": 4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.0_q0.5",
+      "original_value": 1.8585450869375926,
+      "independent_value": 1.8585450869361784,
+      "difference": -1.4142020887675244e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.0_q0.5",
+      "original_value": 2.5754549130624067,
+      "independent_value": 2.575454913063822,
+      "difference": 1.4153123117921496e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.0_q0.5",
+      "original_value": null,
+      "independent_value": 0.7659057245819282,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.0_q0.5",
+      "original_value": 2.8946121289407425,
+      "independent_value": 2.8946121289407465,
+      "difference": 3.9968028886505635e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.0_q1.0",
+      "original_value": 13.171000000000001,
+      "independent_value": 13.171000000000001,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.0_q1.0",
+      "original_value": 12.758887365288182,
+      "independent_value": 12.758887365286556,
+      "difference": -1.6253665080512292e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.0_q1.0",
+      "original_value": 13.58311263471182,
+      "independent_value": 13.583112634713446,
+      "difference": 1.6253665080512292e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.0_q1.0",
+      "original_value": null,
+      "independent_value": 0.8805554467135176,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.0_q1.0",
+      "original_value": 14.957604372510424,
+      "independent_value": 14.957604372510447,
+      "difference": 2.3092638912203256e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.2_q0.5",
+      "original_value": 2.6679999999999993,
+      "independent_value": 2.668,
+      "difference": 8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.2_q0.5",
+      "original_value": 2.2217632827420695,
+      "independent_value": 2.221763282740308,
+      "difference": -1.7612578062653483e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.2_q0.5",
+      "original_value": 3.114236717257929,
+      "independent_value": 3.114236717259692,
+      "difference": 1.7630341631047486e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.2_q0.5",
+      "original_value": null,
+      "independent_value": 0.9534679085483576,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.2_q0.5",
+      "original_value": 2.798206395915304,
+      "independent_value": 2.7982063959153014,
+      "difference": -2.6645352591003757e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.2_q1.0",
+      "original_value": 20.363000000000003,
+      "independent_value": 20.363,
+      "difference": -3.552713678800501e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.2_q1.0",
+      "original_value": 19.957693038905767,
+      "independent_value": 19.95769303890416,
+      "difference": -1.6058265828178264e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.2_q1.0",
+      "original_value": 20.76830696109424,
+      "independent_value": 20.76830696109584,
+      "difference": 1.5987211554602254e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.2_q1.0",
+      "original_value": null,
+      "independent_value": 0.8660138567020735,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.2_q1.0",
+      "original_value": 23.513480578181223,
+      "independent_value": 23.513480578181195,
+      "difference": -2.842170943040401e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.5_q0.5",
+      "original_value": 4.858999999999999,
+      "independent_value": 4.859,
+      "difference": 8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.5_q0.5",
+      "original_value": 4.1602524371512075,
+      "independent_value": 4.16025243714845,
+      "difference": -2.757793993168889e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.5_q0.5",
+      "original_value": 5.557747562848791,
+      "independent_value": 5.55774756285155,
+      "difference": 2.759570350008289e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.5_q0.5",
+      "original_value": null,
+      "independent_value": 1.4930043888961473,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.5_q0.5",
+      "original_value": 3.2545115313374917,
+      "independent_value": 3.2545115313374944,
+      "difference": 2.6645352591003757e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.5_q1.0",
+      "original_value": 33.4525,
+      "independent_value": 33.4525,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.5_q1.0",
+      "original_value": 32.773970213987035,
+      "independent_value": 32.773970213984356,
+      "difference": -2.6787461138155777e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.5_q1.0",
+      "original_value": 34.13102978601297,
+      "independent_value": 34.131029786015645,
+      "difference": 2.6787461138155777e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.5_q1.0",
+      "original_value": null,
+      "independent_value": 1.449805340835724,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.5_q1.0",
+      "original_value": 23.073787258030578,
+      "independent_value": 23.07378725803057,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.8_q0.5",
+      "original_value": 5.536,
+      "independent_value": 5.536,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.8_q0.5",
+      "original_value": 4.812535165187638,
+      "independent_value": 4.812535165184783,
+      "difference": -2.8554936193359026e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.8_q0.5",
+      "original_value": 6.259464834812361,
+      "independent_value": 6.259464834815216,
+      "difference": 2.8554936193359026e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.8_q0.5",
+      "original_value": null,
+      "independent_value": 1.545817446837552,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.8_q0.5",
+      "original_value": 3.5812766968865555,
+      "independent_value": 3.5812766968865573,
+      "difference": 1.7763568394002505e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k4_rho0.8_q1.0",
+      "original_value": 43.12750000000001,
+      "independent_value": 43.12750000000001,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k4_rho0.8_q1.0",
+      "original_value": 42.400394492796565,
+      "independent_value": 42.400394492793694,
+      "difference": -2.8705926524708048e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k4_rho0.8_q1.0",
+      "original_value": 43.85460550720346,
+      "independent_value": 43.85460550720633,
+      "difference": 2.8705926524708048e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k4_rho0.8_q1.0",
+      "original_value": null,
+      "independent_value": 1.5535964218886649,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k4_rho0.8_q1.0",
+      "original_value": 27.759783295311077,
+      "independent_value": 27.75978329531107,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.0_q0.5",
+      "original_value": 3.2504999999999997,
+      "independent_value": 3.2505,
+      "difference": 4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.0_q0.5",
+      "original_value": 2.5897564807686133,
+      "independent_value": 2.589756480766005,
+      "difference": -2.6081359294494177e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.0_q0.5",
+      "original_value": 3.911243519231386,
+      "independent_value": 3.911243519233995,
+      "difference": 2.609024107869118e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.0_q0.5",
+      "original_value": null,
+      "independent_value": 1.4118016671503193,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.0_q0.5",
+      "original_value": 2.302377221696473,
+      "independent_value": 2.3023772216964726,
+      "difference": -4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.0_q1.0",
+      "original_value": 23.657999999999998,
+      "independent_value": 23.658,
+      "difference": 3.552713678800501e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.0_q1.0",
+      "original_value": 23.030951510740653,
+      "independent_value": 23.03095151073818,
+      "difference": -2.4726887204451486e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.0_q1.0",
+      "original_value": 24.285048489259342,
+      "independent_value": 24.285048489261822,
+      "difference": 2.4797941478027496e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.0_q1.0",
+      "original_value": null,
+      "independent_value": 1.3398059560996136,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.0_q1.0",
+      "original_value": 17.657780884085774,
+      "independent_value": 17.65778088408576,
+      "difference": -1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.2_q0.5",
+      "original_value": 4.783000000000001,
+      "independent_value": 4.7829999999999995,
+      "difference": -1.7763568394002505e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.2_q0.5",
+      "original_value": 4.013957217535377,
+      "independent_value": 4.013957217532339,
+      "difference": -3.0375701953744283e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.2_q0.5",
+      "original_value": 5.552042782464626,
+      "independent_value": 5.55204278246766,
+      "difference": 3.0340174816956278e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.2_q0.5",
+      "original_value": null,
+      "independent_value": 1.6432032260512583,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.2_q0.5",
+      "original_value": 2.9107781217627644,
+      "independent_value": 2.9107781217627657,
+      "difference": 1.3322676295501878e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.2_q1.0",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.2_q1.0",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.2_q1.0",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.2_q1.0",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.2_q1.0",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success_rate",
+      "condition": "a",
+      "original_value": null,
+      "independent_value": 0.538855,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success_rate",
+      "condition": "a",
+      "original_value": null,
+      "independent_value": 0.01869,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal_success_rate",
+      "condition": "b",
+      "original_value": null,
+      "independent_value": 0.88792,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "attack_success_rate",
+      "condition": "b",
+      "original_value": null,
+      "independent_value": 0.01869,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.5_q0.5",
+      "original_value": 5.815,
+      "independent_value": 5.815,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.5_q0.5",
+      "original_value": 5.150052761049518,
+      "independent_value": 5.150052761046893,
+      "difference": -2.62545540863357e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.5_q0.5",
+      "original_value": 6.479947238950483,
+      "independent_value": 6.479947238953108,
+      "difference": 2.62545540863357e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.5_q0.5",
+      "original_value": null,
+      "independent_value": 1.4207836977490536,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.5_q0.5",
+      "original_value": 4.092811600536166,
+      "independent_value": 4.0928116005361685,
+      "difference": 2.6645352591003757e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.5_q1.0",
+      "original_value": 48.55300000000001,
+      "independent_value": 48.55300000000001,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.5_q1.0",
+      "original_value": 48.03454893828208,
+      "independent_value": 48.03454893828003,
+      "difference": -2.0463630789890885e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.5_q1.0",
+      "original_value": 49.071451061717944,
+      "independent_value": 49.07145106171999,
+      "difference": 2.0463630789890885e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.5_q1.0",
+      "original_value": null,
+      "independent_value": 1.1077673135873938,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.5_q1.0",
+      "original_value": 43.829601581911604,
+      "independent_value": 43.82960158191161,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.8_q0.5",
+      "original_value": 4.3260000000000005,
+      "independent_value": 4.326,
+      "difference": -8.881784197001252e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.8_q0.5",
+      "original_value": 3.6532193415253253,
+      "independent_value": 3.653219341522669,
+      "difference": -2.6565416533230746e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.8_q0.5",
+      "original_value": 4.998780658474676,
+      "independent_value": 4.99878065847733,
+      "difference": 2.6547652964836743e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.8_q0.5",
+      "original_value": null,
+      "independent_value": 1.437521258424046,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.8_q0.5",
+      "original_value": 3.00934680071625,
+      "independent_value": 3.0093468007162496,
+      "difference": -4.440892098500626e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "grid_k8_rho0.8_q1.0",
+      "original_value": 54.8035,
+      "independent_value": 54.8035,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "grid_k8_rho0.8_q1.0",
+      "original_value": 54.41951714263239,
+      "independent_value": 54.41951714263087,
+      "difference": -1.5134560271690134e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "grid_k8_rho0.8_q1.0",
+      "original_value": 55.18748285736761,
+      "independent_value": 55.187482857369126,
+      "difference": 1.5134560271690134e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "grid_k8_rho0.8_q1.0",
+      "original_value": null,
+      "independent_value": 0.8204509350607776,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "grid_k8_rho0.8_q1.0",
+      "original_value": 66.79680363328518,
+      "independent_value": 66.79680363328521,
+      "difference": 2.842170943040401e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_acc=0.8_k8_rho0.2",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_acc=0.8_k8_rho0.2",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_acc=0.8_k8_rho0.2",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_acc=0.8_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_acc=0.8_k8_rho0.2",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_acc=0.99_k8_rho0.2",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_acc=0.99_k8_rho0.2",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_acc=0.99_k8_rho0.2",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_acc=0.99_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_acc=0.99_k8_rho0.2",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_acc=0.9_k8_rho0.2",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_acc=0.9_k8_rho0.2",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_acc=0.9_k8_rho0.2",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_acc=0.9_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_acc=0.9_k8_rho0.2",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_cap=0.02_k8_rho0.2",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_cap=0.02_k8_rho0.2",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_cap=0.02_k8_rho0.2",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_cap=0.02_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_cap=0.02_k8_rho0.2",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_cap=0.1_k8_rho0.2",
+      "original_value": 34.9065,
+      "independent_value": 34.90650000000001,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_cap=0.1_k8_rho0.2",
+      "original_value": 34.081601295646,
+      "independent_value": 34.081601295642756,
+      "difference": -3.247180302423658e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_cap=0.1_k8_rho0.2",
+      "original_value": 35.731398704354,
+      "independent_value": 35.73139870435726,
+      "difference": 3.26139115713886e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_cap=0.1_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.7625498126592802,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_cap=0.1_k8_rho0.2",
+      "original_value": 19.80454665694478,
+      "independent_value": 19.804546656944787,
+      "difference": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_delta=2.0_k8_rho0.2",
+      "original_value": 54.404999999999994,
+      "independent_value": 54.40500000000001,
+      "difference": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_delta=2.0_k8_rho0.2",
+      "original_value": 53.963832640569706,
+      "independent_value": 53.96383264056798,
+      "difference": -1.7266188478970435e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_delta=2.0_k8_rho0.2",
+      "original_value": 54.84616735943028,
+      "independent_value": 54.84616735943204,
+      "difference": 1.7550405573274475e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_delta=2.0_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 0.9426362808075748,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_delta=2.0_k8_rho0.2",
+      "original_value": 57.715792514786486,
+      "independent_value": 57.7157925147865,
+      "difference": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_delta=3.0_k8_rho0.2",
+      "original_value": 25.1955,
+      "independent_value": 25.1955,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_delta=3.0_k8_rho0.2",
+      "original_value": 24.534442501291924,
+      "independent_value": 24.534442501289313,
+      "difference": -2.611244553918368e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_delta=3.0_k8_rho0.2",
+      "original_value": 25.856557498708074,
+      "independent_value": 25.856557498710686,
+      "difference": 2.611244553918368e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_delta=3.0_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.4124725428165064,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_delta=3.0_k8_rho0.2",
+      "original_value": 17.837868869124748,
+      "independent_value": 17.837868869124726,
+      "difference": -2.1316282072803006e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_delta=3.5_k8_rho0.2",
+      "original_value": 7.767499999999998,
+      "independent_value": 7.7675,
+      "difference": 1.7763568394002505e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_delta=3.5_k8_rho0.2",
+      "original_value": 7.469077913482066,
+      "independent_value": 7.46907791348089,
+      "difference": -1.176836406102666e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_delta=3.5_k8_rho0.2",
+      "original_value": 8.06592208651793,
+      "independent_value": 8.06592208651911,
+      "difference": 1.1812772982011666e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_delta=3.5_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 0.6376344027567421,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_delta=3.5_k8_rho0.2",
+      "original_value": 12.181745474237387,
+      "independent_value": 12.181745474237383,
+      "difference": -3.552713678800501e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_high_ratio=0.1_k8_rho0.2",
+      "original_value": 40.3255,
+      "independent_value": 40.32549999999999,
+      "difference": -7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_high_ratio=0.1_k8_rho0.2",
+      "original_value": 39.308656354301,
+      "independent_value": 39.30865635429698,
+      "difference": -4.021671884402167e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_high_ratio=0.1_k8_rho0.2",
+      "original_value": 41.342343645698996,
+      "independent_value": 41.342343645703004,
+      "difference": 4.007461029686965e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_high_ratio=0.1_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 2.1726759513267693,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_high_ratio=0.1_k8_rho0.2",
+      "original_value": 18.560291964098347,
+      "independent_value": 18.560291964098358,
+      "difference": 1.0658141036401503e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_high_ratio=0.4_k8_rho0.2",
+      "original_value": 24.717000000000002,
+      "independent_value": 24.717000000000002,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_high_ratio=0.4_k8_rho0.2",
+      "original_value": 24.176085776803237,
+      "independent_value": 24.176085776801102,
+      "difference": -2.135180920959101e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_high_ratio=0.4_k8_rho0.2",
+      "original_value": 25.257914223196767,
+      "independent_value": 25.257914223198902,
+      "difference": 2.135180920959101e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_high_ratio=0.4_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 1.1557640443947845,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_high_ratio=0.4_k8_rho0.2",
+      "original_value": 21.385853037972847,
+      "independent_value": 21.38585303797286,
+      "difference": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:mean",
+      "condition": "sens_q_high=0.8_k8_rho0.2",
+      "original_value": 15.616,
+      "independent_value": 15.616,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_low",
+      "condition": "sens_q_high=0.8_k8_rho0.2",
+      "original_value": 14.674158269968084,
+      "independent_value": 14.674158269964364,
+      "difference": -3.7196912217041245e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:ci_high",
+      "condition": "sens_q_high=0.8_k8_rho0.2",
+      "original_value": 16.557841730031917,
+      "independent_value": 16.557841730035634,
+      "difference": 3.716138508025324e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:sd",
+      "condition": "sens_q_high=0.8_k8_rho0.2",
+      "original_value": null,
+      "independent_value": 2.0124203809029773,
+      "difference": null,
+      "tolerance": 1e-09,
+      "interpretation": "independent diagnostic"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "normal difference b-a:d_z",
+      "condition": "sens_q_high=0.8_k8_rho0.2",
+      "original_value": 7.759810101402901,
+      "independent_value": 7.759810101402903,
+      "difference": 1.7763568394002505e-15,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Fisher p",
+      "condition": "independent groups n=12",
+      "original_value": 0.08937945887737245,
+      "independent_value": 0.08937945887737246,
+      "difference": 1.3877787807814457e-17,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "power MC",
+      "condition": "independent groups n=12",
+      "original_value": 0.43023,
+      "independent_value": 0.43023,
+      "difference": 0.0,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "power CP low",
+      "condition": "independent groups n=12",
+      "original_value": 0.42715840444879527,
+      "independent_value": 0.4271584044452553,
+      "difference": -3.5399461140173116e-12,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "power CP high",
+      "condition": "independent groups n=12",
+      "original_value": 0.4333056429376638,
+      "independent_value": 0.43330564293773255,
+      "difference": 6.872280522429719e-14,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "power exact",
+      "condition": "independent groups n=12",
+      "original_value": 0.4311403931758741,
+      "independent_value": 0.4311403931758743,
+      "difference": 2.220446049250313e-16,
+      "tolerance": 1e-09,
+      "interpretation": "match"
+    }
+  ],
+  "checks": {
+    "independent_recalculation": true,
+    "no_data_leak": true,
+    "ledgers_well_formed": true
+  },
+  "summary": "指定成果物を作成。数値比較544行は許容差内で一致し、既存テスト21件も成功。H2の改善幅34.9065ポイントを確認した。原論文本文で判明した対応構造・分母をH3の解釈に反映する修正が必要。検査範囲内でリークは未発見。対象27ファイルとGit状態の保全比較は一致。",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit",
+  "execution_mode": "real",
+  "cost_usd": 0.0,
+  "detail": {}
+}

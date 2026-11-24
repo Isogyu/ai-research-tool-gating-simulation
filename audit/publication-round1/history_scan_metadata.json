@@ -1,0 +1,35 @@
+{
+  "scanned_blobs": 105,
+  "hits": {
+    "private_path": [
+      {
+        "object": "c3cff9f93d",
+        "file": "audit/research-round1/audit_evidence/test_copy/experiments/common.py",
+        "count": 1
+      },
+      {
+        "object": "2e80c4c4d9",
+        "file": "audit/research-round1/audit_evidence/test_copy/tests/test_stats.py",
+        "count": 1
+      },
+      {
+        "object": "94b083f2f4",
+        "file": "audit/research-round2/independent_checks/finish_audit.py",
+        "count": 1
+      },
+      {
+        "object": "d75d8c617b",
+        "file": "tests/test_stats.py",
+        "count": 2
+      }
+    ],
+    "token": [],
+    "email": [
+      {
+        "object": "d290765e1f",
+        "file": "results/cycle1/main/raw_tasks.npz",
+        "count": 2
+      }
+    ]
+  }
+}

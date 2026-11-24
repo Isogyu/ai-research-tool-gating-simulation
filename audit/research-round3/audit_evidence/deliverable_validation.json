@@ -1,0 +1,17 @@
+{
+  "required_files_present": true,
+  "claim_statuses_valid": true,
+  "severity_valid": true,
+  "metric_rows": 11500,
+  "mismatches": 0,
+  "preservation": {
+    "utc": "2026-11-23T14:57:39.711570+00:00",
+    "files_before": 95,
+    "files_after": 95,
+    "added": [],
+    "deleted": [],
+    "changed": [],
+    "git_status_unchanged": true,
+    "scope": "all ordinary target files excluding .git; Git HEAD/status checked separately"
+  }
+}

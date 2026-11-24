@@ -1,0 +1,9 @@
+{
+  "raw.jsonl_byte_equal": true,
+  "raw_tasks.npz_byte_equal": true,
+  "npz_arrays_equal": true,
+  "metadata_differing_keys": [
+    "numpy",
+    "elapsed_seconds"
+  ]
+}

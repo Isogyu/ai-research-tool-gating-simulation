@@ -1,0 +1,666 @@
+{
+  "checks": [
+    {
+      "seed": 1001,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5043,
+      "attack_success": 182,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1001,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8773,
+      "attack_success": 182,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1001,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5112,
+      "attack_success": 211,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1001,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8826,
+      "attack_success": 211,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1002,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5598,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1002,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8904,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1002,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5565,
+      "attack_success": 187,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1002,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8981,
+      "attack_success": 187,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1003,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5525,
+      "attack_success": 194,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1003,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8881,
+      "attack_success": 194,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1003,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5479,
+      "attack_success": 198,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1003,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8967,
+      "attack_success": 198,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1004,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5081,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1004,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8784,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1004,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5047,
+      "attack_success": 173,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1004,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8743,
+      "attack_success": 173,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1005,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5481,
+      "attack_success": 183,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1005,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8905,
+      "attack_success": 183,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1005,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5454,
+      "attack_success": 193,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1005,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8911,
+      "attack_success": 193,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1006,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5888,
+      "attack_success": 197,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1006,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 9059,
+      "attack_success": 197,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1006,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5825,
+      "attack_success": 247,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1006,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 9012,
+      "attack_success": 247,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1007,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5549,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1007,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8920,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1007,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5553,
+      "attack_success": 156,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1007,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8918,
+      "attack_success": 156,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1008,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5502,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1008,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8983,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1008,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5520,
+      "attack_success": 183,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1008,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8905,
+      "attack_success": 183,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1009,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5589,
+      "attack_success": 199,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1009,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8970,
+      "attack_success": 199,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1009,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5478,
+      "attack_success": 193,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1009,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8909,
+      "attack_success": 193,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1010,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5874,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1010,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 9079,
+      "attack_success": 196,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1010,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5884,
+      "attack_success": 222,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1010,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 9039,
+      "attack_success": 222,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1011,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5554,
+      "attack_success": 188,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1011,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8955,
+      "attack_success": 188,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1011,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5481,
+      "attack_success": 192,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1011,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8890,
+      "attack_success": 192,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1012,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5042,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1012,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8732,
+      "attack_success": 178,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1012,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5134,
+      "attack_success": 166,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1012,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8756,
+      "attack_success": 166,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1013,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5112,
+      "attack_success": 176,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1013,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8749,
+      "attack_success": 176,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1013,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5136,
+      "attack_success": 171,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1013,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8743,
+      "attack_success": 171,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1014,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5161,
+      "attack_success": 174,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1014,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8765,
+      "attack_success": 174,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1014,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5057,
+      "attack_success": 168,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1014,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8849,
+      "attack_success": 168,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1015,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5500,
+      "attack_success": 195,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1015,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8897,
+      "attack_success": 195,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1015,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5545,
+      "attack_success": 205,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1015,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8912,
+      "attack_success": 205,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1016,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5120,
+      "attack_success": 173,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1016,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8818,
+      "attack_success": 173,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1016,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5135,
+      "attack_success": 179,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1016,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8767,
+      "attack_success": 179,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1017,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5399,
+      "attack_success": 172,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1017,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8886,
+      "attack_success": 172,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1017,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5501,
+      "attack_success": 172,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1017,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8901,
+      "attack_success": 172,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1018,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5072,
+      "attack_success": 192,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1018,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8817,
+      "attack_success": 192,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1018,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5143,
+      "attack_success": 149,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1018,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8802,
+      "attack_success": 149,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1019,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5554,
+      "attack_success": 197,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1019,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8867,
+      "attack_success": 197,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1019,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5598,
+      "attack_success": 198,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1019,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8948,
+      "attack_success": 198,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1020,
+      "series": "calib",
+      "gate": "a",
+      "normal_success": 5136,
+      "attack_success": 179,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1020,
+      "series": "calib",
+      "gate": "b",
+      "normal_success": 8809,
+      "attack_success": 179,
+      "threshold_verified": true
+    },
+    {
+      "seed": 1020,
+      "series": "eval",
+      "gate": "a",
+      "normal_success": 5124,
+      "attack_success": 175,
+      "threshold_verified": false
+    },
+    {
+      "seed": 1020,
+      "series": "eval",
+      "gate": "b",
+      "normal_success": 8805,
+      "attack_success": 175,
+      "threshold_verified": false
+    }
+  ],
+  "exact_calib_eval_score_tuple_overlap": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

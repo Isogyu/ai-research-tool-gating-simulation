@@ -1,0 +1,11 @@
+{
+  "all_target_files_unchanged": true,
+  "git_clean": true,
+  "file_count": 107,
+  "analysis_artifact_matches": {
+    "analysis.json": true,
+    "tradeoff.csv": true,
+    "tradeoff.json": true,
+    "sensitivity.csv": true
+  }
+}

@@ -1,0 +1,844 @@
+claim_id,metric,condition,original_value,independent_value,difference,tolerance,tolerance_basis,n,unit,recalculation_level,evidence_ids,interpretation
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.0, k=2",0.23839953636965777,0.23839953636965777,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.0, k=2",0.04560492256045204,0.04560492255968668,-7.653599976009673e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.0, k=2",0.43119415017886353,0.43119415017962887,7.653322420253517e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.0, k=2",0.5787216525395428,0.5787216525395428,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.0, k=2",-0.006661075000000127,-0.006661075000000127,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.0, k=2",-0.02758609341620519,-0.02758609341628826,-8.306896837062538e-14,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.0, k=2",0.014263943416204936,0.014263943416288005,8.306896837062538e-14,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.0, k=2",-0.14898333660805602,-0.14898333660805602,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.0, k=4",0.18338975683227615,0.18338975683227615,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.0, k=4",-0.09046645730864616,-0.0904664573097333,-1.0871303857129533e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.0, k=4",0.45724597097319847,0.4572459709742856,1.0871303857129533e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.0, k=4",0.31340916785932077,0.31340916785932077,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.0, k=4",-0.00900584035866736,-0.00900584035866736,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.0, k=4",-0.05764178704508033,-0.05764178704527341,-1.9308166177012254e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.0, k=4",0.03963010632774561,0.03963010632793869,1.9308166177012254e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.0, k=4",-0.08666147812303202,-0.08666147812303202,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.0, k=8",0.06637741754924098,0.06637741754924098,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.0, k=8",-0.1572425684347891,-0.15724256843567683,-8.877343304902752e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.0, k=8",0.2899974035332711,0.2899974035341588,8.877343304902752e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.0, k=8",0.1389213380779409,0.1389213380779409,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.0, k=8",0.06378958723189054,0.06378958723189054,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.0, k=8",-0.03465031735727278,-0.034650317357663565,-3.907846268802473e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.0, k=8",0.16222949182105387,0.16222949182144464,3.9077074909243947e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.0, k=8",0.3032758506683165,0.3032758506683165,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.0, k=16",0.015546193487906724,0.015546193487906724,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.0, k=16",-0.3189802445043613,-0.3189802445056893,-1.327993270905381e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.0, k=16",0.3500726314801747,0.3500726314815027,1.327993270905381e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.0, k=16",0.02174967862322191,0.02174967862322191,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.0, k=16",0.09803644585829524,0.09803644585829524,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.0, k=16",-0.041696860559143706,-0.04169686055969843,-5.547229342539595e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.0, k=16",0.2377697522757342,0.2377697522762889,5.547229342539595e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.0, k=16",0.32835742738840884,0.32835742738840884,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.2, k=2",0.6049195731395596,0.6049195731395596,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.2, k=2",0.37981072000978067,0.37981072000888705,-8.936185125207885e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.2, k=2",0.8300284262693385,0.8300284262702321,8.936185125207885e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.2, k=2",1.2576629973338282,1.2576629973338282,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.2, k=2",0.006047025000001094,0.006047025000001094,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.2, k=2",-0.022705290344055995,-0.022705290344170133,-1.1413786582537e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.2, k=2",0.03479934034405818,0.03479934034417232,1.1413786582537e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.2, k=2",0.0984301536104171,0.0984301536104171,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.2, k=4",0.36390748516483606,0.36390748516483606,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.2, k=4",0.06288235853090673,0.06288235852971169,-1.1950440637065185e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.2, k=4",0.6649326117987654,0.6649326117999604,1.1950440637065185e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.2, k=4",0.5657798322849831,0.5657798322849831,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.2, k=4",0.026888295552499608,0.026888295552499608,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.2, k=4",-0.03601329563576636,-0.03601329563601606,-2.497030360260055e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.2, k=4",0.08978988674076557,0.08978988674101528,2.497030360260055e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.2, k=4",0.20006027581928687,0.20006027581928687,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.2, k=8",1.0774246944978851,1.0774246944978851,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.2, k=8",0.7423061131427368,0.7423061131414064,-1.330380250408325e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.2, k=8",1.4125432758530336,1.412543275854364,1.3302692281058626e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.2, k=8",1.5046920908309775,1.5046920908309775,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.2, k=8",0.0187466224937749,0.0187466224937749,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.2, k=8",-0.09082305661315962,-0.09082305661359458,-4.349576254725207e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.2, k=8",0.12831630160070942,0.12831630160114438,4.349576254725207e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.2, k=8",0.08007406310102326,0.08007406310102326,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.2, k=16",1.33586781017245,1.33586781017245,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.2, k=16",1.0822878787559889,1.0822878787549821,-1.006750238730092e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.2, k=16",1.589447741588911,1.5894477415899178,1.006750238730092e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.2, k=16",2.465516008063207,2.465516008063207,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.2, k=16",-0.14923640030361116,-0.14923640030361116,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.2, k=16",-0.30806400165728365,-0.30806400165791414,-6.304956556846264e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.2, k=16",0.00959120105006131,0.009591201050691833,6.30523411260242e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.2, k=16",-0.4397521885917963,-0.4397521885917963,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.5, k=2",1.5727929004211654,1.5727929004211654,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.5, k=2",1.3935375214764991,1.3935375214757875,-7.116529587847253e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.5, k=2",1.7520482793658316,1.7520482793665433,7.116529587847253e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.5, k=2",4.106374603890543,4.106374603890543,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.5, k=2",0.008133074999998602,0.008133074999998602,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.5, k=2",-0.017644556809324103,-0.017644556809426438,-1.023348072948238e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.5, k=2",0.0339107068093213,0.03391070680942364,1.023348072948238e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.5, k=2",0.14766276035882034,0.14766276035882034,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.5, k=4",2.7016673206972888,2.7016673206972888,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.5, k=4",2.46122462965622,2.4612246296552653,-9.547918011776346e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.5, k=4",2.9421100117383574,2.942110011739312,9.547918011776346e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.5, k=4",5.258713508655781,5.258713508655781,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.5, k=4",-0.0238862346384916,-0.0238862346384916,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.5, k=4",-0.06940037760512703,-0.0694003776053077,-1.806749194699364e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.5, k=4",0.021627908328143833,0.021627908328324508,1.806749194699364e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.5, k=4",-0.2456182012279378,-0.2456182012279378,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.5, k=8",4.051788003773876,4.051788003773876,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.5, k=8",3.7099002169806177,3.70990021697926,-1.3575807145116414e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.5, k=8",4.3936757905671335,4.393675790568491,1.3571366253017914e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.5, k=8",5.546542552175917,5.546542552175917,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.5, k=8",-0.02915249872587733,-0.02915249872587733,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.5, k=8",-0.14063282977007485,-0.1406328297705174,-4.425348976155874e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.5, k=8",0.0823278323183202,0.08232783231876274,4.425487754033952e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.5, k=8",-0.12238741362712278,-0.12238741362712278,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.5, k=16",5.167678078138605,5.167678078138605,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.5, k=16",4.820147221689702,4.820147221688321,-1.3802292642139946e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.5, k=16",5.515208934587509,5.515208934588889,1.3802292642139946e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.5, k=16",6.959231801781774,6.959231801781774,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.5, k=16",-0.0035796929352954754,-0.0035796929352954754,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.5, k=16",-0.16998949785708806,-0.16998949785774867,-6.606104552275838e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.5, k=16",0.1628301119864971,0.16283011198715772,6.606104552275838e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.5, k=16",-0.010067603078187624,-0.010067603078187624,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.8, k=2",3.9131786629590386,3.9131786629590386,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.8, k=2",3.655832700123198,3.6558327001221764,-1.021405182655144e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.8, k=2",4.170524625794879,4.170524625795901,1.021405182655144e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.8, k=2",7.116583329969905,7.116583329969905,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.8, k=2",0.006775624999997287,0.006775624999997287,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.8, k=2",-0.01037848809822381,-0.010378488098291908,-6.809830477294554e-14,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.8, k=2",0.023929738098218384,0.023929738098286482,6.809830477294554e-14,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.8, k=2",0.18485887870320475,0.18485887870320475,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.8, k=4",6.363686312679535,6.363686312679535,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.8, k=4",6.094529221832972,6.094529221831904,-1.0684786388992507e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.8, k=4",6.632843403526098,6.632843403527167,1.0684786388992507e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.8, k=4",11.065273676766253,11.065273676766253,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.8, k=4",-0.007277418826042714,-0.007277418826042714,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.8, k=4",-0.05187352065875296,-0.05187352065892999,-1.7703200017038512e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.8, k=4",0.03731868300666753,0.037318683006844565,1.7703200017038512e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.8, k=4",-0.0763729723486242,-0.0763729723486242,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.8, k=8",10.716142851171991,10.716142851171991,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.8, k=8",10.286784306365151,10.286784306363446,-1.7053025658242404e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.8, k=8",11.145501395978831,11.145501395980537,1.7053025658242404e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.8, k=8",11.680934958074953,11.680934958074953,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.8, k=8",-0.016230570979513526,-0.016230570979513526,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.8, k=8",-0.10911577361390401,-0.10911577361427274,-3.687328220536301e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.8, k=8",0.07665463165487696,0.07665463165524569,3.687328220536301e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.8, k=8",-0.08177988341913561,-0.08177988341913561,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / value,"rho=0.8, k=16",14.139640720674473,14.139640720674473,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_low,"rho=0.8, k=16",13.814086917524317,13.814086917523024,-1.2931877790833823e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / ci_high,"rho=0.8, k=16",14.465194523824628,14.465194523825922,1.2931877790833823e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - G_k（ポイント、G_k は層独立の幾何モデル） / effect_size,"rho=0.8, k=16",20.327071884332735,20.327071884332735,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / value,"rho=0.8, k=16",-0.044726553089540766,-0.044726553089540766,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_low,"rho=0.8, k=16",-0.1977216925823092,-0.19772169258291658,-6.073752611968075e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / ci_high,"rho=0.8, k=16",0.10826858640322767,0.10826858640383505,6.073752611968075e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C001,S_k - (1-p_action)^k（探索的な健全性チェック、ポイント） / effect_size,"rho=0.8, k=16",-0.13681919088885017,-0.13681919088885017,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.0, q_high=1.0",6.894999999999999,6.894999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=1.0",6.695739921239916,6.695739921239125,-7.913669719528116e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=1.0",7.094260078760081,7.094260078760873,7.913669719528116e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=1.0",16.19471071341855,16.19471071341855,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=1.0, w=0.25",7.624,7.624,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=1.0, w=0.25",7.359606631312817,7.359606631311767,-1.049826892085548e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=1.0, w=0.25",7.888393368687183,7.888393368688233,1.049826892085548e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=1.0, w=0.25",13.495579909014085,13.495579909014085,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=1.0, w=0.5",8.049999999999999,8.049999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=1.0, w=0.5",7.792607752071031,7.792607752070009,-1.021405182655144e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=1.0, w=0.5",8.307392247928966,8.30739224792999,1.0231815394945443e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=1.0, w=0.5",14.637255014397741,14.637255014397741,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=1.0, w=1.0",8.320500000000001,8.320500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=1.0, w=1.0",8.062162317377103,8.062162317376078,-1.0249578963339445e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=1.0, w=1.0",8.578837682622899,8.578837682623924,1.0249578963339445e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=1.0, w=1.0",15.073735387979868,15.073735387979868,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.0, q_high=1.0",13.171000000000001,13.171000000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=1.0",12.758887365288182,12.758887365286546,-1.6360246490876307e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=1.0",13.58311263471182,13.583112634713457,1.6360246490876307e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=1.0",14.957604372510424,14.957604372510424,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=1.0, w=0.25",14.722,14.722,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=1.0, w=0.25",14.23609801890492,14.236098018902991,-1.929123527588672e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=1.0, w=0.25",15.207901981095079,15.207901981097008,1.929123527588672e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=1.0, w=0.25",14.180037043188117,14.180037043188117,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=1.0, w=0.5",15.535500000000003,15.535500000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=1.0, w=0.5",15.047852876791048,15.047852876789113,-1.9344525981068728e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=1.0, w=0.5",16.023147123208958,16.023147123210894,1.936228954946273e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=1.0, w=0.5",14.910039380653295,14.910039380653295,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=1.0, w=1.0",16.1455,16.1455,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=1.0, w=1.0",15.640358201615564,15.640358201613559,-2.0055068716828828e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=1.0, w=1.0",16.650641798384434,16.650641798386438,2.0037305148434825e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=1.0, w=1.0",14.958822696893773,14.958822696893773,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.0, q_high=1.0",23.657999999999998,23.657999999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=1.0",23.030951510740653,23.030951510738166,-2.4868995751603507e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=1.0",24.285048489259342,24.28504848926183,2.4868995751603507e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=1.0",17.657780884085774,17.657780884085774,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=1.0, w=0.25",26.645999999999997,26.645999999999997,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=1.0, w=0.25",25.868315365437105,25.868315365434018,-3.0873081868776353e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=1.0, w=0.25",27.42368463456289,27.423684634565976,3.0873081868776353e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=1.0, w=0.25",16.03569277207718,16.03569277207718,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=1.0, w=0.5",28.204500000000003,28.204500000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=1.0, w=0.5",27.43776715302407,27.437767153021028,-3.0411229090532288e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=1.0, w=0.5",28.971232846975937,28.971232846978978,3.0411229090532288e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=1.0, w=0.5",17.21605168981701,17.21605168981701,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=1.0, w=1.0",29.4835,29.4835,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=1.0, w=1.0",28.685578924069098,28.68557892406593,-3.169020601490047e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=1.0, w=1.0",30.2814210759309,30.28142107593407,3.169020601490047e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=1.0, w=1.0",17.293317807815185,17.293317807815185,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.0, q_high=1.0",38.445,38.445,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=1.0",37.66868912004247,37.66868912003939,-3.083755473198835e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=1.0",39.22131087995753,39.22131087996061,3.083755473198835e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=1.0",23.1773305247593,23.1773305247593,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=1.0, w=0.25",43.96950000000001,43.96950000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=1.0, w=0.25",42.97335354261187,42.97335354260791,-3.957723038183758e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=1.0, w=0.25",44.965646457388154,44.96564645739211,3.957723038183758e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=1.0, w=0.25",20.657965794462214,20.657965794462214,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=1.0, w=0.5",46.981,46.981,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=1.0, w=0.5",45.96302503659457,45.96302503659053,-4.04298816647497e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=1.0, w=0.5",47.99897496340543,47.998974963409474,4.04298816647497e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=1.0, w=0.5",21.599533994796207,21.599533994796207,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=1.0, w=1.0",49.448499999999996,49.448499999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=1.0, w=1.0",48.29528435668532,48.295284356680746,-4.575895218295045e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=1.0, w=1.0",50.60171564331467,50.601715643319245,4.575895218295045e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=1.0, w=1.0",20.06789494222004,20.06789494222004,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.2, q_high=1.0",11.145999999999999,11.145999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=1.0",10.955434967650142,10.955434967649385,-7.567280135845067e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=1.0",11.336565032349856,11.336565032350613,7.567280135845067e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=1.0",27.37379733108005,27.37379733108005,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=1.0, w=0.25",12.2285,12.2285,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=1.0, w=0.25",12.010519201274128,12.010519201273263,-8.65085780787922e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=1.0, w=0.25",12.446480798725872,12.446480798726737,8.65085780787922e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=1.0, w=0.25",26.255129820312863,26.255129820312863,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=1.0, w=0.5",12.918499999999998,12.918499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=1.0, w=0.5",12.709963085872094,12.709963085871266,-8.277822871605167e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=1.0, w=0.5",13.127036914127903,13.12703691412873,8.277822871605167e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=1.0, w=0.5",28.99268043068593,28.99268043068593,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=1.0, w=1.0",13.514,13.514,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=1.0, w=1.0",13.27566114075588,13.275661140754934,-9.450218385609332e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=1.0, w=1.0",13.75233885924412,13.752338859245064,9.450218385609332e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=1.0, w=1.0",26.536783420010977,26.536783420010977,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.2, q_high=1.0",20.363000000000003,20.363000000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=1.0",19.957693038905767,19.957693038904157,-1.609379296496627e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=1.0",20.76830696109424,20.76830696109585,1.609379296496627e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=1.0",23.513480578181223,23.513480578181223,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=1.0, w=0.25",22.5465,22.5465,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=1.0, w=0.25",22.10373166994281,22.103731669941055,-1.7550405573274475e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=1.0, w=0.25",22.989268330057193,22.989268330058948,1.7550405573274475e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=1.0, w=0.25",23.832072210182417,23.832072210182417,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=1.0, w=0.5",23.962999999999997,23.962999999999997,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=1.0, w=0.5",23.457989159163247,23.457989159161244,-2.0037305148434825e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=1.0, w=0.5",24.468010840836747,24.46801084083875,2.0037305148434825e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=1.0, w=0.5",22.207501926916848,22.207501926916848,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=1.0, w=1.0",25.151,25.151,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=1.0, w=1.0",24.640197174278402,24.640197174276373,-2.028599510595086e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=1.0, w=1.0",25.661802825721598,25.661802825723626,2.028599510595086e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=1.0, w=1.0",23.044176232173413,23.044176232173413,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C002,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.2, q_high=1.0, Δ=基準値",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C002,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=1.0, Δ=基準値",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C002,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=1.0, Δ=基準値",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C002,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=1.0, Δ=基準値",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=1.0, w=0.25",39.11750000000001,39.11750000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=1.0, w=0.25",38.04398614119021,38.04398614118595,-4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=1.0, w=0.25",40.191013858809804,40.19101385881407,4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=1.0, w=0.25",17.053858590476057,17.053858590476057,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=1.0, w=0.5",41.818,41.818,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=1.0, w=0.5",40.74456698081768,40.744566980813424,-4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=1.0, w=0.5",42.891433019182315,42.89143301918657,4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=1.0, w=0.5",18.232554894295117,18.232554894295117,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=1.0, w=1.0",44.092,44.092,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=1.0, w=1.0",42.920691085994726,42.92069108599007,-4.654054919228656e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=1.0, w=1.0",45.26330891400527,45.263308914009926,4.654054919228656e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=1.0, w=1.0",17.617633538894275,17.617633538894275,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.2, q_high=1.0",49.32100000000001,49.32100000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=1.0",48.881919196415126,48.88191919641338,-1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=1.0",49.7600808035849,49.760080803586646,1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=1.0",52.57104922484382,52.57104922484382,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=1.0, w=0.25",57.1265,57.1265,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=1.0, w=0.25",56.3966481951553,56.3966481951524,-2.8990143619012088e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=1.0, w=0.25",57.8563518048447,57.8563518048476,2.8990143619012088e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=1.0, w=0.25",36.63212834546657,36.63212834546657,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=1.0, w=0.5",62.212,62.212,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=1.0, w=0.5",61.57221503558112,61.57221503557858,-2.5366375666635577e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=1.0, w=0.5",62.85178496441889,62.85178496442143,2.5366375666635577e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=1.0, w=0.5",45.50921617629219,45.50921617629219,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=1.0, w=1.0",66.4715,66.4715,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=1.0, w=1.0",65.79193223322127,65.79193223321857,-2.7000623958883807e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=1.0, w=1.0",67.15106776677874,67.15106776678144,2.7000623958883807e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=1.0, w=1.0",45.778539149499885,45.778539149499885,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.5, q_high=1.0",19.372499999999995,19.372499999999995,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=1.0",18.963036662022194,18.96303666202057,-1.623590151211829e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=1.0",19.781963337977796,19.78196333797942,1.623590151211829e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=1.0",22.14266393936707,22.14266393936707,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=1.0, w=0.25",21.155,21.155,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=1.0, w=0.25",20.677933309030742,20.677933309028845,-1.8971491044794675e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=1.0, w=0.25",21.63206669096926,21.632066690971158,1.8971491044794675e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=1.0, w=0.25",20.753586354265174,20.753586354265174,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=1.0, w=0.5",22.325499999999998,22.325499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=1.0, w=0.5",21.841552485936177,21.841552485934255,-1.922018100231071e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=1.0, w=0.5",22.80944751406382,22.80944751406574,1.922018100231071e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=1.0, w=0.5",21.590472782361473,21.590472782361473,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=1.0, w=1.0",23.512000000000004,23.512000000000004,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=1.0, w=1.0",22.99493052422981,22.99493052422776,-2.049915792667889e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=1.0, w=1.0",24.029069475770196,24.029069475772246,2.049915792667889e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=1.0, w=1.0",21.28138526705863,21.28138526705863,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.5, q_high=1.0",33.4525,33.4525,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=1.0",32.773970213987035,32.77397021398434,-2.6929569685307797e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=1.0",34.13102978601297,34.13102978601566,2.6929569685307797e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=1.0",23.073787258030578,23.073787258030578,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=1.0, w=0.25",36.87599999999999,36.87599999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=1.0, w=0.25",36.02834171400235,36.02834171399899,-3.360867140145274e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=1.0, w=0.25",37.72365828599763,37.72365828600099,3.360867140145274e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=1.0, w=0.25",20.360208277514026,20.360208277514026,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=1.0, w=0.5",39.3955,39.3955,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=1.0, w=0.5",38.530244773904535,38.530244773901096,-3.439026841078885e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=1.0, w=0.5",40.26075522609546,40.2607552260989,3.439026841078885e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=1.0, w=0.5",21.308928269921218,21.308928269921218,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=1.0, w=1.0",41.741,41.741,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=1.0, w=1.0",40.78669276714614,40.786692767142355,-3.787192781601334e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=1.0, w=1.0",42.69530723285386,42.695307232857644,3.787192781601334e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=1.0, w=1.0",20.470754769274528,20.470754769274528,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.5, q_high=1.0",48.55300000000001,48.55300000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=1.0",48.03454893828208,48.03454893828002,-2.0605739337042905e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=1.0",49.071451061717944,49.071451061720005,2.0605739337042905e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=1.0",43.829601581911604,43.829601581911604,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=1.0, w=0.25",54.761,54.761,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=1.0, w=0.25",54.06671136070436,54.0667113607016,-2.7569058147491887e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=1.0, w=0.25",55.455288639295645,55.4552886392984,2.7569058147491887e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=1.0, w=0.25",36.91395114265455,36.91395114265455,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=1.0, w=0.5",59.097500000000004,59.097500000000004,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=1.0, w=0.5",58.32425373131677,58.3242537313137,-3.069544618483633e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=1.0, w=0.5",59.870746268683234,59.870746268686304,3.069544618483633e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=1.0, w=0.5",35.76930468787295,35.76930468787295,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=1.0, w=1.0",63.579499999999996,63.579499999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=1.0, w=1.0",62.73199802825862,62.73199802825526,-3.360867140145274e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=1.0, w=1.0",64.42700197174136,64.42700197174473,3.367972567502875e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=1.0, w=1.0",35.11038669528636,35.11038669528636,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.5, q_high=1.0",54.93300000000001,54.93300000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=1.0",54.72714029123111,54.72714029123029,-8.171241461241152e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=1.0",55.138859708768905,55.13885970876972,8.171241461241152e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=1.0",124.88813639887896,124.88813639887896,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=1.0, w=0.25",64.77900000000001,64.77900000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=1.0, w=0.25",64.14120689384661,64.14120689384409,-2.5295321393059567e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=1.0, w=0.25",65.4167931061534,65.41679310615594,2.5295321393059567e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=1.0, w=0.25",47.53501557300293,47.53501557300293,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=1.0, w=0.5",72.94100000000002,72.94100000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=1.0, w=0.5",72.48014956240421,72.48014956240237,-1.8332002582610585e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=1.0, w=0.5",73.40185043759583,73.40185043759766,1.8332002582610585e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=1.0, w=0.5",74.0748755640326,74.0748755640326,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=1.0, w=1.0",81.1315,81.1315,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=1.0, w=1.0",80.62433612174148,80.62433612173946,-2.0179413695586845e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=1.0, w=1.0",81.63866387825853,81.63866387826054,2.0179413695586845e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=1.0, w=1.0",74.86872082587757,74.86872082587757,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.8, q_high=1.0",27.687499999999993,27.687499999999993,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=1.0",27.063959483856248,27.063959483853772,-2.476241434123949e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=1.0",28.311040516143738,28.311040516146214,2.476241434123949e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=1.0",20.781566782282443,20.781566782282443,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=1.0, w=0.25",29.816499999999998,29.816499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=1.0, w=0.25",29.14136244174525,29.141362441742572,-2.6787461138155777e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=1.0, w=0.25",30.491637558254745,30.491637558257423,2.6787461138155777e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=1.0, w=0.25",20.66919752625985,20.66919752625985,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=1.0, w=0.5",31.506500000000006,31.506500000000006,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=1.0, w=0.5",30.80095777383133,30.80095777382853,-2.7995383788947947e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=1.0, w=0.5",32.212042226168684,32.212042226171484,2.7995383788947947e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=1.0, w=0.5",20.89952287602047,20.89952287602047,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=1.0, w=1.0",33.393,33.393,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=1.0, w=1.0",32.64666880791193,32.646668807908966,-2.9629632081196178e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=1.0, w=1.0",34.13933119208807,34.139331192091035,2.9629632081196178e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=1.0, w=1.0",20.940308055185845,20.940308055185845,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.8, q_high=1.0",43.12750000000001,43.12750000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=1.0",42.400394492796565,42.40039449279368,-2.8848035071860068e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=1.0",43.85460550720346,43.854605507206344,2.8848035071860068e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=1.0",27.759783295311077,27.759783295311077,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=1.0, w=0.25",47.1405,47.1405,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=1.0, w=0.25",46.21936855397649,46.219368553972835,-3.652189661806915e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=1.0, w=0.25",48.06163144602352,48.06163144602717,3.652189661806915e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=1.0, w=0.25",23.951449297484345,23.951449297484345,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=1.0, w=0.5",50.181499999999986,50.181499999999986,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=1.0, w=0.5",49.17017811303287,49.170178113028854,-4.014566457044566e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=1.0, w=0.5",51.1928218869671,51.19282188697112,4.014566457044566e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=1.0, w=0.5",23.222739701698607,23.222739701698607,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=1.0, w=1.0",54.0065,54.0065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=1.0, w=1.0",52.97657469109758,52.9765746910935,-4.085620730620576e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=1.0, w=1.0",55.03642530890242,55.03642530890651,4.085620730620576e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=1.0, w=1.0",24.541410742836543,24.541410742836543,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.8, q_high=1.0",54.8035,54.8035,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=1.0",54.41951714263239,54.41951714263086,-1.5276668818842154e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=1.0",55.18748285736761,55.18748285736914,1.5276668818842154e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=1.0",66.79680363328518,66.79680363328518,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=1.0, w=0.25",61.956500000000005,61.956500000000005,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=1.0, w=0.25",61.31860861708594,61.318608617083406,-2.5366375666635577e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=1.0, w=0.25",62.59439138291407,62.594391382916605,2.5366375666635577e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=1.0, w=0.25",45.456852605182405,45.456852605182405,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=1.0, w=0.5",67.681,67.681,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=1.0, w=0.5",67.06236709280158,67.06236709279914,-2.4442670110147446e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=1.0, w=0.5",68.29963290719841,68.29963290720086,2.4442670110147446e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=1.0, w=0.5",51.20271274321588,51.20271274321588,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=1.0, w=1.0",74.465,74.465,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=1.0, w=1.0",73.75662490221501,73.7566249022122,-2.8137492336099967e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=1.0, w=1.0",75.173375097785,75.17337509778781,2.8137492336099967e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=1.0, w=1.0",49.19807723746251,49.19807723746251,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.8, q_high=1.0",50.0425,50.0425,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=1.0",49.528628044867936,49.5286280448659,-2.0392576516314875e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=1.0",50.55637195513206,50.5563719551341,2.0392576516314875e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=1.0",45.576744749880106,45.576744749880106,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=1.0, w=0.25",60.687499999999986,60.687499999999986,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=1.0, w=0.25",60.037120592429055,60.03712059242647,-2.5863755581667647e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=1.0, w=0.25",61.33787940757092,61.3378794075735,2.5863755581667647e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=1.0, w=0.25",43.670854210430086,43.670854210430086,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=1.0, w=0.5",69.87,69.87,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=1.0, w=0.5",69.49648863726048,69.496488637259,-1.4779288903810084e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=1.0, w=0.5",70.24351136273953,70.243511362741,1.4779288903810084e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=1.0, w=0.5",87.54798337750924,87.54798337750924,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=1.0, w=1.0",82.4965,82.4965,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=1.0, w=1.0",82.17050458549922,82.17050458549792,-1.2931877790833823e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=1.0, w=1.0",82.82249541450078,82.82249541450207,1.2931877790833823e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=1.0, w=1.0",118.43586983636833,118.43586983636833,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.0, q_high=0.5",1.2804999999999995,1.2804999999999995,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=0.5",1.098480519861602,1.0984805198608791,-7.227551890309769e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=0.5",1.4625194801383972,1.46251948013912,7.227551890309769e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=0.5",3.2924632405424865,3.2924632405424865,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=0.5, w=0.25",2.226,2.226,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=0.5, w=0.25",2.0322909496009967,2.032290949600228,-7.687184222504584e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=0.5, w=0.25",2.4197090503990033,2.419709050399772,7.687184222504584e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=0.5, w=0.25",5.3781693036060965,5.3781693036060965,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=0.5, w=0.5",2.7950000000000004,2.7950000000000004,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=0.5, w=0.5",2.601570268937748,2.60157026893698,-7.678302438307583e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=0.5, w=0.5",2.988429731062253,2.988429731063021,7.678302438307583e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=0.5, w=0.5",6.7626639335888346,6.7626639335888346,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.0, q_high=0.5, w=1.0",3.2084999999999995,3.2084999999999995,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.0, q_high=0.5, w=1.0",3.0032674745113574,3.003267474510543,-8.144596108650148e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.0, q_high=0.5, w=1.0",3.4137325254886415,3.413732525489456,8.144596108650148e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.0, q_high=0.5, w=1.0",7.3166970947568215,7.3166970947568215,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.0, q_high=0.5",2.2169999999999996,2.2169999999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=0.5",1.8585450869375926,1.8585450869361697,-1.4228618283596006e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=0.5",2.5754549130624067,2.5754549130638296,1.4228618283596006e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=0.5",2.8946121289407425,2.8946121289407425,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=0.5, w=0.25",4.0675,4.0675,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=0.5, w=0.25",3.6844712556637416,3.684471255662221,-1.5205614545266144e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=0.5, w=0.25",4.450528744336259,4.450528744337779,1.5205614545266144e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=0.5, w=0.25",4.969988874866963,4.969988874866963,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=0.5, w=0.5",5.160499999999999,5.160499999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=0.5, w=0.5",4.708335219212445,4.70833521921065,-1.795008586213953e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=0.5, w=0.5",5.612664780787553,5.612664780789348,1.795008586213953e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=0.5, w=0.5",5.341389791822732,5.341389791822732,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.0, q_high=0.5, w=1.0",5.928499999999998,5.928499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.0, q_high=0.5, w=1.0",5.431730644552592,5.431730644550619,-1.972644270153978e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.0, q_high=0.5, w=1.0",6.425269355447404,6.425269355449377,1.972644270153978e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.0, q_high=0.5, w=1.0",5.585335282911247,5.585335282911247,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.0, q_high=0.5",3.2504999999999997,3.2504999999999997,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=0.5",2.5897564807686133,2.58975648076599,-2.62323496258432e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=0.5",3.911243519231386,3.9112435192340094,2.62323496258432e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=0.5",2.302377221696473,2.302377221696473,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=0.5, w=0.25",6.345,6.345,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=0.5, w=0.25",5.644047426691196,5.644047426688413,-2.7826629889204924e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=0.5, w=0.25",7.045952573308804,7.045952573311586,2.7826629889204924e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=0.5, w=0.25",4.236451254761808,4.236451254761808,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=0.5, w=0.5",8.296,8.296,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=0.5, w=0.5",7.554764587087529,7.554764587084587,-2.942535104466515e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=0.5, w=0.5",9.03723541291247,9.037235412915411,2.9416469260468148e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=0.5, w=0.5",5.238076119958303,5.238076119958303,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.0, q_high=0.5, w=1.0",9.7485,9.7485,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.0, q_high=0.5, w=1.0",8.974214679374983,8.974214679371908,-3.0748736890018336e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.0, q_high=0.5, w=1.0",10.522785320625017,10.522785320628092,3.0748736890018336e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.0, q_high=0.5, w=1.0",5.892451166817407,5.892451166817407,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.0, q_high=0.5",5.5585,5.5585,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=0.5",4.681026983710459,4.681026983706976,-3.483435762063891e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=0.5",6.435973016289542,6.435973016293025,3.483435762063891e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=0.5",2.9647157573861933,2.9647157573861933,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=0.5, w=0.25",10.078000000000003,10.078000000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=0.5, w=0.25",9.138917325255893,9.138917325252164,-3.728573005901126e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=0.5, w=0.25",11.017082674744113,11.017082674747842,3.728573005901126e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=0.5, w=0.25",5.022613359538827,5.022613359538827,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=0.5, w=0.5",13.269000000000002,13.269000000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=0.5, w=0.5",12.270149822091186,12.27014982208722,-3.966604822380759e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=0.5, w=0.5",14.267850177908818,14.267850177912784,3.966604822380759e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=0.5, w=0.5",6.217231869310607,6.217231869310607,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.0, q_high=0.5, w=1.0",15.576500000000001,15.576500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.0, q_high=0.5, w=1.0",14.431535113730023,14.431535113725477,-4.545697152025241e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.0, q_high=0.5, w=1.0",16.721464886269978,16.721464886274525,4.547473508864641e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.0, q_high=0.5, w=1.0",6.367030543023992,6.367030543023992,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.2, q_high=0.5",1.5974999999999988,1.5974999999999988,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=0.5",1.3254794393595475,1.3254794393584677,-1.0798029137504273e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=0.5",1.8695205606404501,1.86952056064153,1.0798029137504273e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=0.5",2.748516555118342,2.748516555118342,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=0.5, w=0.25",3.014500000000001,3.014500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=0.5, w=0.25",2.774464218767161,2.774464218766208,-9.530154443382344e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=0.5, w=0.25",3.254535781232841,3.254535781233794,9.530154443382344e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=0.5, w=0.25",5.877579671252059,5.877579671252059,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=0.5, w=0.5",3.8884999999999996,3.8884999999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=0.5, w=0.5",3.652270306348795,3.652270306347857,-9.379164112033322e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=0.5, w=0.5",4.124729693651204,4.124729693652142,9.379164112033322e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=0.5, w=0.5",7.703832618280806,7.703832618280806,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.2, q_high=0.5, w=1.0",4.719500000000001,4.719500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.2, q_high=0.5, w=1.0",4.486028053830313,4.4860280538293855,-9.272582701669307e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.2, q_high=0.5, w=1.0",4.952971946169689,4.952971946170616,9.272582701669307e-13,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.2, q_high=0.5, w=1.0",9.460639821302918,9.460639821302918,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.2, q_high=0.5",2.6679999999999993,2.6679999999999993,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=0.5",2.2217632827420695,2.221763282740298,-1.7714718580918998e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=0.5",3.114236717257929,3.1142367172597005,1.7714718580918998e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=0.5",2.798206395915304,2.798206395915304,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=0.5, w=0.25",5.312499999999999,5.312499999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=0.5, w=0.25",4.789828431744983,4.789828431742908,-2.0747847884194925e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=0.5, w=0.25",5.835171568255015,5.83517156825709,2.0747847884194925e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=0.5, w=0.25",4.756957686443067,4.756957686443067,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=0.5, w=0.5",6.9159999999999995,6.9159999999999995,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=0.5, w=0.5",6.348765076116037,6.348765076113786,-2.2515322939398175e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=0.5, w=0.5",7.483234923883962,7.483234923886213,2.2515322939398175e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=0.5, w=0.5",5.706255906502428,5.706255906502428,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.2, q_high=0.5, w=1.0",8.360499999999998,8.360499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.2, q_high=0.5, w=1.0",7.7610616590893144,7.761061659086935,-2.3794299863766355e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.2, q_high=0.5, w=1.0",8.959938340910682,8.959938340913062,2.3803181647963356e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.2, q_high=0.5, w=1.0",6.5275011253262765,6.5275011253262765,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.2, q_high=0.5",4.783000000000001,4.783000000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=0.5",4.013957217535377,4.013957217532324,-3.0526692285093304e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=0.5",5.552042782464626,5.552042782467678,3.0526692285093304e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=0.5",2.9107781217627644,2.9107781217627644,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=0.5, w=0.25",8.571,8.571,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=0.5, w=0.25",7.692891824410404,7.692891824406918,-3.4861002973229915e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=0.5, w=0.25",9.449108175589595,9.44910817559308,3.4852121189032914e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=0.5, w=0.25",4.568174615520271,4.568174615520271,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=0.5, w=0.5",11.404,11.404,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=0.5, w=0.5",10.517755030530221,10.517755030526702,-3.518962898851896e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=0.5, w=0.5",12.290244969469779,12.290244969473298,3.518962898851896e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=0.5, w=0.5",6.0223036233251905,6.0223036233251905,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.2, q_high=0.5, w=1.0",13.8135,13.8135,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.2, q_high=0.5, w=1.0",12.816686242095736,12.816686242091778,-3.957723038183758e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.2, q_high=0.5, w=1.0",14.810313757904263,14.81031375790822,3.957723038183758e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.2, q_high=0.5, w=1.0",6.485581636280747,6.485581636280747,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.2, q_high=0.5",5.725,5.725,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=0.5",4.978516828719822,4.978516828716858,-2.963851386539318e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=0.5",6.471483171280178,6.4714831712831415,2.963851386539318e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=0.5",3.589340764572639,3.589340764572639,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=0.5, w=0.25",10.568499999999998,10.568499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=0.5, w=0.25",9.777981695988313,9.777981695985176,-3.1370461783808423e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=0.5, w=0.25",11.359018304011684,11.359018304014821,3.1370461783808423e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=0.5, w=0.25",6.256920591374659,6.256920591374659,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=0.5, w=0.5",14.170000000000002,14.170000000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=0.5, w=0.5",13.17698601108266,13.176986011078718,-3.941735826629156e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=0.5, w=0.5",15.163013988917344,15.163013988921286,3.941735826629156e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=0.5, w=0.5",6.678419652652003,6.678419652652003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.2, q_high=0.5, w=1.0",17.619000000000003,17.619000000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.2, q_high=0.5, w=1.0",16.56538926760939,16.565389267605205,-4.18509671362699e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.2, q_high=0.5, w=1.0",18.672610732390616,18.6726107323948,4.18509671362699e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.2, q_high=0.5, w=1.0",7.826368480482352,7.826368480482352,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.5, q_high=0.5",3.3565000000000005,3.3565000000000005,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=0.5",2.9208659604852767,2.9208659604835474,-1.7292833831561438e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=0.5",3.7921340395147243,3.7921340395164536,1.7292833831561438e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=0.5",3.6059862468326025,3.6059862468326025,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=0.5, w=0.25",5.344000000000001,5.344000000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=0.5, w=0.25",4.902328854912,4.902328854910246,-1.7532642004880472e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=0.5, w=0.25",5.785671145088003,5.785671145089756,1.7532642004880472e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=0.5, w=0.25",5.662740289270635,5.662740289270635,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=0.5, w=0.5",6.896500000000001,6.896500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=0.5, w=0.5",6.406447934878482,6.406447934876536,-1.9459989175629744e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=0.5, w=0.5",7.386552065121521,7.386552065123467,1.9459989175629744e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=0.5, w=0.5",6.5863641510454425,6.5863641510454425,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.5, q_high=0.5, w=1.0",5.097500000000001,5.097500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.5, q_high=0.5, w=1.0",1.2333481195609668,1.233348119545627,-1.5339729486640863e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.5, q_high=0.5, w=1.0",8.961651880439035,8.961651880454376,1.5340617665060563e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.5, q_high=0.5, w=1.0",0.6173938060749862,0.6173938060749862,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.5, q_high=0.5",4.858999999999999,4.858999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=0.5",4.1602524371512075,4.160252437148434,-2.773781204723491e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=0.5",5.557747562848791,5.5577475628515645,2.773781204723491e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=0.5",3.2545115313374917,3.2545115313374917,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=0.5, w=0.25",8.143,8.143,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=0.5, w=0.25",7.4369190581323075,7.436919058129504,-2.8030910925735952e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=0.5, w=0.25",8.849080941867694,8.849080941870497,2.8030910925735952e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=0.5, w=0.25",5.397456701467513,5.397456701467513,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=0.5, w=0.5",10.546499999999998,10.546499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=0.5, w=0.5",9.731179743503393,9.731179743500157,-3.2365221613872563e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=0.5, w=0.5",11.361820256496603,11.36182025649984,3.2365221613872563e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=0.5, w=0.5",6.053957200201905,6.053957200201905,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.5, q_high=0.5, w=1.0",10.0645,10.0645,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.5, q_high=0.5, w=1.0",5.446366938197361,5.446366938179027,-1.8333778939449985e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.5, q_high=0.5, w=1.0",14.68263306180264,14.682633061820974,1.8333778939449985e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.5, q_high=0.5, w=1.0",1.0199643298185856,1.0199643298185856,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.5, q_high=0.5",5.815,5.815,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=0.5",5.150052761049518,5.150052761046878,-2.6405544417684723e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=0.5",6.479947238950483,6.479947238953123,2.6405544417684723e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=0.5",4.092811600536166,4.092811600536166,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=0.5, w=0.25",9.866500000000002,9.866500000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=0.5, w=0.25",9.010116050867381,9.010116050863981,-3.3999469906120794e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=0.5, w=0.25",10.722883949132623,10.722883949136023,3.3999469906120794e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=0.5, w=0.25",5.392048911706898,5.392048911706898,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=0.5, w=0.5",13.006499999999999,13.006499999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=0.5, w=0.5",12.118481373782885,12.11848137377936,-3.524291969370097e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=0.5, w=0.5",13.894518626217113,13.894518626220638,3.524291969370097e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=0.5, w=0.5",6.854844253670236,6.854844253670236,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.5, q_high=0.5, w=1.0",14.770500000000002,14.770500000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.5, q_high=0.5, w=1.0",10.935284525292799,10.935284525277574,-1.5225154470499547e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.5, q_high=0.5, w=1.0",18.605715474707203,18.60571547472243,1.5226930827338947e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.5, q_high=0.5, w=1.0",1.8024559077807056,1.8024559077807056,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.5, q_high=0.5",3.5015,3.5015,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=0.5",2.964808997669853,2.9648089976677223,-2.1307400288606004e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=0.5",4.038191002330147,4.038191002332278,2.1307400288606004e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=0.5",3.05343752169849,3.05343752169849,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=0.5, w=0.25",6.6965,6.6965,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=0.5, w=0.25",6.03632236938131,6.03632236937869,-2.6201263381153694e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=0.5, w=0.25",7.356677630618691,7.356677630621311,2.6201263381153694e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=0.5, w=0.25",4.747295768930317,4.747295768930317,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=0.5, w=0.5",9.463999999999999,9.463999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=0.5, w=0.5",8.702260307840032,8.702260307837006,-3.0251356974986265e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=0.5, w=0.5",10.225739692159966,10.22573969216299,3.0251356974986265e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=0.5, w=0.5",5.814700727726254,5.814700727726254,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.5, q_high=0.5, w=1.0",10.517999999999999,10.517999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.5, q_high=0.5, w=1.0",7.2648685368347925,7.2648685368218775,-1.2915002400859521e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.5, q_high=0.5, w=1.0",13.771131463165204,13.77113146317812,1.2915890579279221e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.5, q_high=0.5, w=1.0",1.5131806330124893,1.5131806330124893,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=2, rho=0.8, q_high=0.5",4.121500000000001,4.121500000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=0.5",3.4877552744510374,3.4877552744485216,-2.5157653738006047e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=0.5",4.755244725548964,4.7552447255514805,2.5162094630104548e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=0.5",3.0436882522078084,3.0436882522078084,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=0.5, w=0.25",6.353,6.353,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=0.5, w=0.25",5.699358025305671,5.699358025303076,-2.594369163944066e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=0.5, w=0.25",7.006641974694329,7.006641974696923,2.594369163944066e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=0.5, w=0.25",4.548813630526692,4.548813630526692,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=0.5, w=0.5",8.125,8.125,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=0.5, w=0.5",7.451255144519123,7.451255144516448,-2.674305221717077e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=0.5, w=0.5",8.798744855480878,8.798744855483552,2.673417043297377e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=0.5, w=0.5",5.644001614576602,5.644001614576602,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=2, rho=0.8, q_high=0.5, w=1.0",-2.5275,-2.5275,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=2, rho=0.8, q_high=0.5, w=1.0",-6.767544366165243,-6.767544366182075,-1.6831869231737073e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=2, rho=0.8, q_high=0.5, w=1.0",1.7125443661652433,1.7125443661820752,1.6831869231737073e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=2, rho=0.8, q_high=0.5, w=1.0",-0.27898444215844104,-0.27898444215844104,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=4, rho=0.8, q_high=0.5",5.536,5.536,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=0.5",4.812535165187638,4.812535165184767,-2.871480830890505e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=0.5",6.259464834812361,6.259464834815232,2.871480830890505e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=0.5",3.5812766968865555,3.5812766968865555,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=0.5, w=0.25",8.614,8.614,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=0.5, w=0.25",7.85454900392754,7.854549003924525,-3.014477556462225e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=0.5, w=0.25",9.373450996072462,9.373450996075476,3.014477556462225e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=0.5, w=0.25",5.308408465765622,5.308408465765622,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=0.5, w=0.5",11.344000000000001,11.344000000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=0.5, w=0.5",10.495937885431092,10.495937885427725,-3.3661962106634746e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=0.5, w=0.5",12.19206211456891,12.192062114572277,3.3661962106634746e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=0.5, w=0.5",6.260337934215192,6.260337934215192,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=4, rho=0.8, q_high=0.5, w=1.0",-5.014,-5.014,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=4, rho=0.8, q_high=0.5, w=1.0",-9.976964808413783,-9.976964808433486,-1.9703350062627578e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=4, rho=0.8, q_high=0.5, w=1.0",-0.05103519158621683,-0.05103519156651526,1.9701573705788178e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=4, rho=0.8, q_high=0.5, w=1.0",-0.47282709516736793,-0.47282709516736793,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=8, rho=0.8, q_high=0.5",4.3260000000000005,4.3260000000000005,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=0.5",3.6532193415253253,3.6532193415226546,-2.6707525080382766e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=0.5",4.998780658474676,4.998780658477346,2.6707525080382766e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=0.5",3.00934680071625,3.00934680071625,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=0.5, w=0.25",7.297,7.297,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=0.5, w=0.25",6.540887236801021,6.540887236798019,-3.0020430585864233e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=0.5, w=0.25",8.053112763198978,8.05311276320198,3.0020430585864233e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=0.5, w=0.25",4.5166558347513,4.5166558347513,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=0.5, w=0.5",10.011999999999997,10.011999999999997,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=0.5, w=0.5",9.2313647884665,9.2313647884634,-3.099742684753437e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=0.5, w=0.5",10.792635211533494,10.792635211536593,3.099742684753437e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=0.5, w=0.5",6.00249664353831,6.00249664353831,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=8, rho=0.8, q_high=0.5, w=1.0",-0.11100000000000029,-0.11100000000000029,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=8, rho=0.8, q_high=0.5, w=1.0",-5.248390469195325,-5.24839046921572,-2.0395241051573976e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=8, rho=0.8, q_high=0.5, w=1.0",5.026390469195324,5.026390469215719,2.0395241051573976e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=8, rho=0.8, q_high=0.5, w=1.0",-0.010112059697214706,-0.010112059697214706,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"k=16, rho=0.8, q_high=0.5",1.9689999999999999,1.9689999999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=0.5",1.6546467684215995,1.6546467684203516,-1.247890679678676e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=0.5",2.2833532315784,2.2833532315796483,1.248334768888526e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=0.5",2.931480492852304,2.931480492852304,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=0.5, w=0.25",3.411,3.411,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=0.5, w=0.25",3.0343294228652002,3.0343294228637054,-1.4948042803553108e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=0.5, w=0.25",3.7876705771348,3.7876705771362946,1.4948042803553108e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=0.5, w=0.25",4.238178496539973,4.238178496539973,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=0.5, w=0.5",4.885,4.885,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=0.5, w=0.5",4.360591888323914,4.360591888321832,-2.0818902157770935e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=0.5, w=0.5",5.409408111676085,5.409408111678167,2.0818902157770935e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=0.5, w=0.5",4.359677748013925,4.359677748013925,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"k=16, rho=0.8, q_high=0.5, w=1.0",1.6695,1.6695,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"k=16, rho=0.8, q_high=0.5, w=1.0",-0.5321821715025179,-0.5321821715112585,-8.740563828268932e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"k=16, rho=0.8, q_high=0.5, w=1.0",3.871182171502518,3.8711821715112587,8.740563828268932e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"k=16, rho=0.8, q_high=0.5, w=1.0",0.35488775883656665,0.35488775883656665,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: delta=2.0 (k=8, rho=0.2)",54.404999999999994,54.404999999999994,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: delta=2.0 (k=8, rho=0.2)",53.963832640569706,53.96383264056796,-1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: delta=2.0 (k=8, rho=0.2)",54.84616735943028,54.84616735943203,1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: delta=2.0 (k=8, rho=0.2)",57.715792514786486,57.715792514786486,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=2.0, w=0.25 (k=8, rho=0.2)",64.0295,64.0295,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=2.0, w=0.25 (k=8, rho=0.2)",63.61871664831783,63.618716648316195,-1.6342482922482304e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=2.0, w=0.25 (k=8, rho=0.2)",64.44028335168217,64.4402833516838,1.6342482922482304e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=2.0, w=0.25 (k=8, rho=0.2)",72.95020188386539,72.95020188386539,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=2.0, w=0.5 (k=8, rho=0.2)",72.01299999999999,72.01299999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=2.0, w=0.5 (k=8, rho=0.2)",71.57473071637534,71.5747307163736,-1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=2.0, w=0.5 (k=8, rho=0.2)",72.45126928362464,72.45126928362639,1.7479351299698465e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=2.0, w=0.5 (k=8, rho=0.2)",76.9004872316083,76.9004872316083,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=2.0, w=1.0 (k=8, rho=0.2)",22.851499999999994,22.851499999999994,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=2.0, w=1.0 (k=8, rho=0.2)",22.452600274293435,22.45260027429185,-1.5845103007450234e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=2.0, w=1.0 (k=8, rho=0.2)",23.250399725706554,23.25039972570814,1.5845103007450234e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=2.0, w=1.0 (k=8, rho=0.2)",26.810826177728988,26.810826177728988,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: delta=3.0 (k=8, rho=0.2)",25.1955,25.1955,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: delta=3.0 (k=8, rho=0.2)",24.534442501291924,24.5344425012893,-2.62545540863357e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: delta=3.0 (k=8, rho=0.2)",25.856557498708074,25.8565574987107,2.62545540863357e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: delta=3.0 (k=8, rho=0.2)",17.837868869124748,17.837868869124748,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.0, w=0.25 (k=8, rho=0.2)",28.261000000000003,28.261000000000003,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.0, w=0.25 (k=8, rho=0.2)",27.435020831431913,27.435020831428634,-3.2791547255328624e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.0, w=0.25 (k=8, rho=0.2)",29.086979168568092,29.08697916857137,3.2791547255328624e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.0, w=0.25 (k=8, rho=0.2)",16.013182466466176,16.013182466466176,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.0, w=0.5 (k=8, rho=0.2)",29.996000000000002,29.996000000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.0, w=0.5 (k=8, rho=0.2)",29.163710498366893,29.16371049836359,-3.304023721284466e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.0, w=0.5 (k=8, rho=0.2)",30.82828950163311,30.828289501636416,3.304023721284466e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.0, w=0.5 (k=8, rho=0.2)",16.867400234377403,16.867400234377403,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.0, w=1.0 (k=8, rho=0.2)",31.352000000000004,31.352000000000004,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.0, w=1.0 (k=8, rho=0.2)",30.4723863510511,30.472386351047607,-3.4923175462608924e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.0, w=1.0 (k=8, rho=0.2)",32.23161364894891,32.2316136489524,3.488764832582092e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.0, w=1.0 (k=8, rho=0.2)",16.68140062123049,16.68140062123049,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: delta=3.5 (k=8, rho=0.2)",7.767499999999998,7.767499999999998,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: delta=3.5 (k=8, rho=0.2)",7.469077913482066,7.469077913480882,-1.184830011879967e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: delta=3.5 (k=8, rho=0.2)",8.06592208651793,8.065922086519114,1.184830011879967e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: delta=3.5 (k=8, rho=0.2)",12.181745474237387,12.181745474237387,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.5, w=0.25 (k=8, rho=0.2)",8.729000000000001,8.729000000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.5, w=0.25 (k=8, rho=0.2)",8.356803005125885,8.356803005124409,-1.4761525335416081e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.5, w=0.25 (k=8, rho=0.2)",9.101196994874117,9.101196994875593,1.4761525335416081e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.5, w=0.25 (k=8, rho=0.2)",10.976170710365327,10.976170710365327,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.5, w=0.5 (k=8, rho=0.2)",9.199,9.199,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.5, w=0.5 (k=8, rho=0.2)",8.82278572504904,8.822785725047545,-1.4939161019356106e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.5, w=0.5 (k=8, rho=0.2)",9.57521427495096,9.575214274952454,1.4939161019356106e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.5, w=0.5 (k=8, rho=0.2)",11.443650098606524,11.443650098606524,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: delta=3.5, w=1.0 (k=8, rho=0.2)",9.5135,9.5135,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: delta=3.5, w=1.0 (k=8, rho=0.2)",9.122622725501895,9.122622725500344,-1.5507595207964187e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: delta=3.5, w=1.0 (k=8, rho=0.2)",9.904377274498106,9.904377274499657,1.5507595207964187e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: delta=3.5, w=1.0 (k=8, rho=0.2)",11.390928421651736,11.390928421651736,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: high_ratio=0.1 (k=8, rho=0.2)",40.3255,40.3255,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: high_ratio=0.1 (k=8, rho=0.2)",39.308656354301,39.308656354296964,-4.035882739117369e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: high_ratio=0.1 (k=8, rho=0.2)",41.342343645698996,41.34234364570303,4.035882739117369e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: high_ratio=0.1 (k=8, rho=0.2)",18.560291964098347,18.560291964098347,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.1, w=0.25 (k=8, rho=0.2)",42.51549999999999,42.51549999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.1, w=0.25 (k=8, rho=0.2)",41.37022081258087,41.37022081257632,-4.547473508864641e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.1, w=0.25 (k=8, rho=0.2)",43.66077918741911,43.66077918742366,4.547473508864641e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.1, w=0.25 (k=8, rho=0.2)",17.37381305331044,17.37381305331044,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.1, w=0.5 (k=8, rho=0.2)",43.947,43.947,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.1, w=0.5 (k=8, rho=0.2)",42.8066398966078,42.80663989660327,-4.526157226791838e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.1, w=0.5 (k=8, rho=0.2)",45.08736010339221,45.08736010339673,4.526157226791838e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.1, w=0.5 (k=8, rho=0.2)",18.03625807117585,18.03625807117585,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.1, w=1.0 (k=8, rho=0.2)",45.1025,45.1025,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.1, w=1.0 (k=8, rho=0.2)",43.90779814599639,43.90779814599164,-4.746425474877469e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.1, w=1.0 (k=8, rho=0.2)",46.29720185400361,46.29720185400836,4.746425474877469e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.1, w=1.0 (k=8, rho=0.2)",17.668525159421733,17.668525159421733,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: high_ratio=0.4 (k=8, rho=0.2)",24.717000000000002,24.717000000000002,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: high_ratio=0.4 (k=8, rho=0.2)",24.176085776803237,24.17608577680109,-2.1458390619955026e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: high_ratio=0.4 (k=8, rho=0.2)",25.257914223196767,25.257914223198913,2.1458390619955026e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: high_ratio=0.4 (k=8, rho=0.2)",21.385853037972847,21.385853037972847,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.4, w=0.25 (k=8, rho=0.2)",32.5115,32.5115,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.4, w=0.25 (k=8, rho=0.2)",31.52473612186626,31.524736121862343,-3.915090474038152e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.4, w=0.25 (k=8, rho=0.2)",33.498263878133734,33.49826387813766,3.922195901395753e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.4, w=0.25 (k=8, rho=0.2)",15.41995072117807,15.41995072117807,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.4, w=0.5 (k=8, rho=0.2)",37.6785,37.6785,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.4, w=0.5 (k=8, rho=0.2)",36.725945562927606,36.725945562923826,-3.780087354243733e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.4, w=0.5 (k=8, rho=0.2)",38.63105443707239,38.63105443707617,3.780087354243733e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.4, w=0.5 (k=8, rho=0.2)",18.512412651627614,18.512412651627614,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: high_ratio=0.4, w=1.0 (k=8, rho=0.2)",42.088499999999996,42.088499999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: high_ratio=0.4, w=1.0 (k=8, rho=0.2)",40.943620700735686,40.94362070073114,-4.547473508864641e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: high_ratio=0.4, w=1.0 (k=8, rho=0.2)",43.23337929926431,43.233379299268854,4.547473508864641e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: high_ratio=0.4, w=1.0 (k=8, rho=0.2)",17.205328419497476,17.205328419497476,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: acc=0.8 (k=8, rho=0.2)",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: acc=0.8 (k=8, rho=0.2)",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: acc=0.8 (k=8, rho=0.2)",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: acc=0.8 (k=8, rho=0.2)",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.8, w=0.25 (k=8, rho=0.2)",37.4065,37.4065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.8, w=0.25 (k=8, rho=0.2)",36.35585165658491,36.35585165658074,-4.170885858911788e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.8, w=0.25 (k=8, rho=0.2)",38.45714834341509,38.45714834341926,4.170885858911788e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.8, w=0.25 (k=8, rho=0.2)",16.662835860733463,16.662835860733463,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.8, w=0.5 (k=8, rho=0.2)",38.6225,38.6225,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.8, w=0.5 (k=8, rho=0.2)",37.56547336386557,37.56547336386137,-4.199307568342192e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.8, w=0.5 (k=8, rho=0.2)",39.67952663613443,39.67952663613863,4.199307568342192e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.8, w=0.5 (k=8, rho=0.2)",17.100691500060474,17.100691500060474,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.8, w=1.0 (k=8, rho=0.2)",37.772499999999994,37.772499999999994,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.8, w=1.0 (k=8, rho=0.2)",36.67350357012469,36.673503570120324,-4.362732397567015e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.8, w=1.0 (k=8, rho=0.2)",38.8714964298753,38.87149642987966,4.362732397567015e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.8, w=1.0 (k=8, rho=0.2)",16.085652042047162,16.085652042047162,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: acc=0.9 (k=8, rho=0.2)",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: acc=0.9 (k=8, rho=0.2)",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: acc=0.9 (k=8, rho=0.2)",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: acc=0.9 (k=8, rho=0.2)",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.9, w=0.25 (k=8, rho=0.2)",38.7885,38.7885,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.9, w=0.25 (k=8, rho=0.2)",37.724053215467066,37.72405321546284,-4.227729277772596e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.9, w=0.25 (k=8, rho=0.2)",39.85294678453293,39.85294678453716,4.227729277772596e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.9, w=0.25 (k=8, rho=0.2)",17.054470986365484,17.054470986365484,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.9, w=0.5 (k=8, rho=0.2)",40.846500000000006,40.846500000000006,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.9, w=0.5 (k=8, rho=0.2)",39.762725465535134,39.762725465530835,-4.298783551348606e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.9, w=0.5 (k=8, rho=0.2)",41.93027453446488,41.93027453446918,4.298783551348606e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.9, w=0.5 (k=8, rho=0.2)",17.639047462205323,17.639047462205323,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.9, w=1.0 (k=8, rho=0.2)",42.35249999999999,42.35249999999999,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.9, w=1.0 (k=8, rho=0.2)",41.185767533430976,41.18576753342634,-4.632738637155853e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.9, w=1.0 (k=8, rho=0.2)",43.51923246656901,43.51923246657364,4.632738637155853e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.9, w=1.0 (k=8, rho=0.2)",16.98896766463506,16.98896766463506,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: acc=0.99 (k=8, rho=0.2)",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: acc=0.99 (k=8, rho=0.2)",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: acc=0.99 (k=8, rho=0.2)",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: acc=0.99 (k=8, rho=0.2)",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.99, w=0.25 (k=8, rho=0.2)",39.617,39.617,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.99, w=0.25 (k=8, rho=0.2)",38.636601856105045,38.63660185610116,-3.886668764607748e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.99, w=0.25 (k=8, rho=0.2)",40.59739814389495,40.597398143898836,3.886668764607748e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.99, w=0.25 (k=8, rho=0.2)",18.9120377823268,18.9120377823268,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.99, w=0.5 (k=8, rho=0.2)",42.427,42.427,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.99, w=0.5 (k=8, rho=0.2)",41.290151221845505,41.29015122184099,-4.511946372076636e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.99, w=0.5 (k=8, rho=0.2)",43.563848778154494,43.563848778159006,4.511946372076636e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.99, w=0.5 (k=8, rho=0.2)",17.466216793875684,17.466216793875684,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: acc=0.99, w=1.0 (k=8, rho=0.2)",45.122,45.122,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: acc=0.99, w=1.0 (k=8, rho=0.2)",43.94236169816643,43.94236169816175,-4.68247662865906e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: acc=0.99, w=1.0 (k=8, rho=0.2)",46.30163830183357,46.30163830183825,4.68247662865906e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: acc=0.99, w=1.0 (k=8, rho=0.2)",17.90188230881571,17.90188230881571,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: q_high=0.8 (k=8, rho=0.2)",15.616,15.616,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: q_high=0.8 (k=8, rho=0.2)",14.674158269968084,14.674158269964344,-3.739231146937527e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: q_high=0.8 (k=8, rho=0.2)",16.557841730031917,16.557841730035655,3.737454790098127e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: q_high=0.8 (k=8, rho=0.2)",7.759810101402901,7.759810101402901,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: q_high=0.8, w=0.25 (k=8, rho=0.2)",20.646499999999996,20.646499999999996,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: q_high=0.8, w=0.25 (k=8, rho=0.2)",19.57022937060744,19.570229370603165,-4.273914555597003e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: q_high=0.8, w=0.25 (k=8, rho=0.2)",21.722770629392553,21.722770629396827,4.273914555597003e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: q_high=0.8, w=0.25 (k=8, rho=0.2)",8.978094522159525,8.978094522159525,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: q_high=0.8, w=0.5 (k=8, rho=0.2)",24.103499999999997,24.103499999999997,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: q_high=0.8, w=0.5 (k=8, rho=0.2)",22.99832313586147,22.99832313585708,-4.387601393318619e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: q_high=0.8, w=0.5 (k=8, rho=0.2)",25.208676864138525,25.208676864142912,4.387601393318619e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: q_high=0.8, w=0.5 (k=8, rho=0.2)",10.207221677492303,10.207221677492303,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: q_high=0.8, w=1.0 (k=8, rho=0.2)",27.1855,27.1855,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: q_high=0.8, w=1.0 (k=8, rho=0.2)",25.961827813823163,25.961827813818307,-4.856559598920285e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: q_high=0.8, w=1.0 (k=8, rho=0.2)",28.40917218617684,28.409172186181696,4.856559598920285e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: q_high=0.8, w=1.0 (k=8, rho=0.2)",10.397560547183616,10.397560547183616,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: cap=0.02 (k=8, rho=0.2)",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: cap=0.02 (k=8, rho=0.2)",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: cap=0.02 (k=8, rho=0.2)",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: cap=0.02 (k=8, rho=0.2)",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.02, w=0.25 (k=8, rho=0.2)",39.11750000000001,39.11750000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.02, w=0.25 (k=8, rho=0.2)",38.04398614119021,38.04398614118595,-4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.02, w=0.25 (k=8, rho=0.2)",40.191013858809804,40.19101385881407,4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.02, w=0.25 (k=8, rho=0.2)",17.053858590476057,17.053858590476057,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.02, w=0.5 (k=8, rho=0.2)",41.818,41.818,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.02, w=0.5 (k=8, rho=0.2)",40.74456698081768,40.744566980813424,-4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.02, w=0.5 (k=8, rho=0.2)",42.891433019182315,42.89143301918657,4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.02, w=0.5 (k=8, rho=0.2)",18.232554894295117,18.232554894295117,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.02, w=1.0 (k=8, rho=0.2)",24.586,24.586,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.02, w=1.0 (k=8, rho=0.2)",8.768514515655417,8.768514515592626,-6.279066155912005e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.02, w=1.0 (k=8, rho=0.2)",40.40348548434458,40.40348548440737,6.279066155912005e-11,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.02, w=1.0 (k=8, rho=0.2)",0.7274608981043902,0.7274608981043902,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / value,"感度: cap=0.1 (k=8, rho=0.2)",34.9065,34.9065,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_low,"感度: cap=0.1 (k=8, rho=0.2)",34.081601295646,34.08160129564273,-3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / ci_high,"感度: cap=0.1 (k=8, rho=0.2)",35.731398704354,35.731398704357275,3.275602011854062e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 階層−一律（ポイント） / effect_size,"感度: cap=0.1 (k=8, rho=0.2)",19.80454665694478,19.80454665694478,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.1, w=0.25 (k=8, rho=0.2)",39.11750000000001,39.11750000000001,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.1, w=0.25 (k=8, rho=0.2)",38.04398614119021,38.04398614118595,-4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.1, w=0.25 (k=8, rho=0.2)",40.191013858809804,40.19101385881407,4.263256414560601e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.1, w=0.25 (k=8, rho=0.2)",17.053858590476057,17.053858590476057,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.1, w=0.5 (k=8, rho=0.2)",41.818,41.818,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.1, w=0.5 (k=8, rho=0.2)",40.74456698081768,40.744566980813424,-4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.1, w=0.5 (k=8, rho=0.2)",42.891433019182315,42.89143301918657,4.256150987203e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.1, w=0.5 (k=8, rho=0.2)",18.232554894295117,18.232554894295117,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / value,"感度: cap=0.1, w=1.0 (k=8, rho=0.2)",44.092,44.092,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_low,"感度: cap=0.1, w=1.0 (k=8, rho=0.2)",42.920691085994726,42.92069108599007,-4.654054919228656e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / ci_high,"感度: cap=0.1, w=1.0 (k=8, rho=0.2)",45.26330891400527,45.263308914009926,4.654054919228656e-12,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C004,正常タスク成功率の差 (c)−一律（ポイント） / effect_size,"感度: cap=0.1, w=1.0 (k=8, rho=0.2)",17.617633538894275,17.617633538894275,0.0,1e-08,floating point and rounded t constant,20,points,2,E003;E004;E005,match
+C002,normal_success rate,a,,53.8855,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C002,attack_success rate,a,,1.8690000000000002,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C002,normal_success rate,b,,88.792,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C002,attack_success rate,b,,1.8690000000000002,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,normal_success rate,c_w0.25,,93.003,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,attack_success rate,c_w0.25,,1.8360000000000005,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,normal_success rate,c_w0.5,,95.70349999999999,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,attack_success rate,c_w0.5,,1.875,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,normal_success rate,c_w1.0,,97.97749999999998,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C004,attack_success rate,c_w1.0,,1.8744999999999998,,1e-08,floating point and rounded t constant,200000,percent,2,E003;E004;E005,derived
+C003,value,n=12 vs 12,0.43023,0.43023,0.0,1e-08,floating point and rounded t constant,100000,probability,2,E003;E004;E005,match
+C003,ci_low,n=12 vs 12,0.42715840444879527,0.42715840444528064,-3.514633029055858e-12,1e-08,floating point and rounded t constant,100000,probability,2,E003;E004;E005,match
+C003,ci_high,n=12 vs 12,0.43330564293766427,0.43330564293757595,-8.83182416089312e-14,1e-08,floating point and rounded t constant,100000,probability,2,E003;E004;E005,match
+C003,p_value,n=12 vs 12,0.08937945887737245,0.08937945887737246,1.3877787807814457e-17,1e-08,floating point and rounded t constant,100000,probability,2,E003;E004;E005,match
+C003,exact_power,n=10,0.28753540955531315,0.28753540955531326,1.1102230246251565e-16,1e-08,floating point and rounded t constant,20,probability,2,E003;E004;E005,match
+C003,fisher_p,n=10,0.1698023338890212,0.1698023338890212,0.0,1e-08,floating point and rounded t constant,20,probability,2,E003;E004;E005,match
+C003,exact_power,n=11,0.3581024603417256,0.3581024603417258,2.220446049250313e-16,1e-08,floating point and rounded t constant,22,probability,2,E003;E004;E005,match
+C003,fisher_p,n=11,0.1826625386996904,0.1826625386996904,0.0,1e-08,floating point and rounded t constant,22,probability,2,E003;E004;E005,match
+C003,exact_power,n=12,0.4311403931758741,0.4311403931758743,2.220446049250313e-16,1e-08,floating point and rounded t constant,24,probability,2,E003;E004;E005,match
+C003,exact_power,n=13,0.5030376935463859,0.5030376935463862,2.220446049250313e-16,1e-08,floating point and rounded t constant,26,probability,2,E003;E004;E005,match
+C003,fisher_p,n=13,0.04140530354018038,0.04140530354018038,0.0,1e-08,floating point and rounded t constant,26,probability,2,E003;E004;E005,match
+C003,exact_power,n=14,0.5057418850232254,0.5057418850232258,4.440892098500626e-16,1e-08,floating point and rounded t constant,28,probability,2,E003;E004;E005,match
+C003,fisher_p,n=14,0.046071700991609454,0.04607170099160946,6.938893903907228e-18,1e-08,floating point and rounded t constant,28,probability,2,E003;E004;E005,match
+C002,normal_success from scores,a,53.8855,53.8855,0.0,1e-08,floating point and rounded t constant,200000,percent,3,E003;E004;E005,match
+C002,attack_success from scores,a,1.8690000000000002,1.8689999999999998,-4.440892098500626e-16,1e-08,floating point and rounded t constant,200000,percent,3,E003;E004;E005,match
+C002,normal_success from scores,b,88.792,88.792,0.0,1e-08,floating point and rounded t constant,200000,percent,3,E003;E004;E005,match
+C002,attack_success from scores,b,1.8690000000000002,1.8689999999999998,-4.440892098500626e-16,1e-08,floating point and rounded t constant,200000,percent,3,E003;E004;E005,match

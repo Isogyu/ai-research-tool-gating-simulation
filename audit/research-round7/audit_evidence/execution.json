@@ -1,0 +1,20 @@
+{
+  "start_utc": "2026-11-24T12:52:02.197016+00:00",
+  "end_utc": "2026-11-24T12:52:09.933863+00:00",
+  "cwd": "audit",
+  "command": [
+    "<研究の作業領域>/audits/research-round7/venv/bin/python",
+    "independent_checks/recalculate.py"
+  ],
+  "exit_code": 0,
+  "python": "3.13.2",
+  "numpy": "2.5.1",
+  "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+  "input_manifest": "audit_evidence/before.json",
+  "random_seed": "none: saved data only",
+  "outputs": [
+    "recomputed_metrics.csv",
+    "independent_checks/check_results.json"
+  ],
+  "note": "Initial successful development execution preceded this logged final run; no failed recalculation run."
+}

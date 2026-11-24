@@ -1,0 +1,31 @@
+{
+  "completed_utc": "2026-11-23T14:57:39.711570+00:00",
+  "cwd": "audit (user-specified workspace)",
+  "commands": [
+    {
+      "command": "python3 independent_checks/recalculate.py > audit_evidence/recalculation.log 2>&1",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 independent_checks/additional_checks.py > audit_evidence/additional_checks.log 2>&1",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider audit_evidence/test_copy/tests -k 'not pilot_end_to_end_counts'",
+      "exit_code": 0,
+      "result": "20 passed; 1 deselected; 2 warnings"
+    }
+  ],
+  "inputs": "manifest_before.json",
+  "environment": "environment.json",
+  "seed": "No experimental RNG in independent calculation; source seeds1001-1020/H3 saved seed31415926",
+  "resampling": "none",
+  "source_lookup": "web DOI open failed; publisher PDF succeeded; private data not transmitted",
+  "paid_api_calls": 0,
+  "target_changes": 0,
+  "first_execution": "recalculation initial success; later rerun only to correct audit CSV unit/tolerance labels and add kstar coverage; no change of statistical decisions",
+  "plan_amendment": "Exploratory marginal pairing enumeration and approval attack decomposition added after primary agreement; no new experimental data",
+  "logs_privacy": "incidental local home prefix in pytest warning replaced with <USER_HOME>",
+  "independent_run_timing": "independent_execution.json",
+  "unit_test_timing": "Individual start/end timestamps not captured; output and overall audit start/end retained"
+}

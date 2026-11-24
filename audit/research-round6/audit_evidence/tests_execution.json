@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-23T17:28:02.146078+00:00",
+  "command": [
+    "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit/../venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit/independent_checks/pytest_tmp"
+  ],
+  "cwd": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit/independent_checks/test_copy",
+  "exit_code": 0
+}

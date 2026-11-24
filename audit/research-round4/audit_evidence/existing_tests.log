@@ -1,0 +1,18 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../../../../.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1464
+  <HOME>/.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+../../../../../../.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1464
+  <HOME>/.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+../../../../../../.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/cacheprovider.py:469
+  <HOME>/.pyenv/versions/3.13.2/lib/python3.13/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: cache could not write path <HOME>/autonomous-ai-research/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '<HOME>/autonomous-ai-research/.pytest_cache/v/cache/nodeids'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 3 warnings in 0.11s

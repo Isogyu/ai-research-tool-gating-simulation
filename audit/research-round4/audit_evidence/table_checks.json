@@ -1,0 +1,7 @@
+{
+  "tradeoff_csv_rows": 5152,
+  "sensitivity_csv_rows": 55,
+  "pooled_normal_max_pair_cross_split_overlap": 0,
+  "pooled_mal_score_cross_split_overlap": 0,
+  "note": "Exact stored score comparisons only; no full action score overlap or near-duplicate text test possible/meaningful for these continuous synthetic data."
+}

@@ -1,0 +1,254 @@
+claim_id,metric,condition,original_value,independent_value,difference,tolerance,tolerance_basis,n,unit,recalculation_level,evidence_ids,interpretation
+C001,value,"rho=0.0, k=2",0.23839953636965777,0.23839953636965777,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.0, k=2",0.04560492256045204,0.0456049225596909,-7.611411501073917e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.0, k=2",0.43119415017886353,0.43119415017962465,7.611133945317761e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.0, k=2",0.5787216525395428,0.5787216525395428,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.0, k=4",0.18338975683227615,0.18338975683227615,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.0, k=4",-0.09046645730864616,-0.0904664573097273,-1.0811351813799774e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.0, k=4",0.45724597097319847,0.4572459709742796,1.0811351813799774e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.0, k=4",0.31340916785932077,0.31340916785932077,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.0, k=8",0.06637741754924098,0.06637741754924098,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.0, k=8",-0.1572425684347891,-0.15724256843567191,-8.828215936063089e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.0, k=8",0.2899974035332711,0.2899974035341539,8.827938380306932e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.0, k=8",0.1389213380779409,0.1389213380779409,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.0, k=16",0.015546193487906724,0.015546193487906724,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.0, k=16",-0.3189802445043613,-0.318980244505682,-1.3207213100940862e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.0, k=16",0.3500726314801747,0.3500726314814954,1.3207213100940862e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.0, k=16",0.02174967862322191,0.02174967862322191,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.2, k=2",0.6049195731395596,0.6049195731395596,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.2, k=2",0.37981072000978067,0.37981072000889193,-8.887335312124378e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.2, k=2",0.8300284262693385,0.8300284262702272,8.887335312124378e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.2, k=2",1.2576629973338282,1.2576629973338282,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.2, k=4",0.36390748516483606,0.36390748516483606,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.2, k=4",0.06288235853090673,0.0628823585297183,-1.1884382367099988e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.2, k=4",0.6649326117987654,0.6649326117999539,1.18849374786123e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.2, k=4",0.5657798322849831,0.5657798322849831,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.2, k=8",1.0774246944978851,1.0774246944978851,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.2, k=8",0.7423061131427368,0.7423061131414137,-1.323052778445799e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.2, k=8",1.4125432758530336,1.4125432758543566,1.3229417561433365e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.2, k=8",1.5046920908309775,1.5046920908309775,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.2, k=16",1.33586781017245,1.33586781017245,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.2, k=16",1.0822878787559889,1.0822878787549877,-1.0011991236069662e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.2, k=16",1.589447741588911,1.5894477415899122,1.0011991236069662e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.2, k=16",2.465516008063207,2.465516008063207,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.5, k=2",1.5727929004211654,1.5727929004211654,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.5, k=2",1.3935375214764991,1.3935375214757912,-7.078782005009998e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.5, k=2",1.7520482793658316,1.7520482793665395,7.078782005009998e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.5, k=2",4.106374603890543,4.106374603890543,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.5, k=4",2.7016673206972888,2.7016673206972888,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.5, k=4",2.46122462965622,2.4612246296552707,-9.494627306594339e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.5, k=4",2.9421100117383574,2.942110011739307,9.494627306594339e-13,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.5, k=4",5.258713508655781,5.258713508655781,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.5, k=8",4.051788003773876,4.051788003773876,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.5, k=8",3.7099002169806177,3.7099002169792676,-1.3500311979441904e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.5, k=8",4.3936757905671335,4.393675790568484,1.3500311979441904e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.5, k=8",5.546542552175917,5.546542552175917,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.5, k=16",5.167678078138605,5.167678078138605,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.5, k=16",4.820147221689702,4.820147221688329,-1.3722356584366935e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.5, k=16",5.515208934587509,5.515208934588881,1.3722356584366935e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.5, k=16",6.959231801781774,6.959231801781774,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.8, k=2",3.9131786629590386,3.9131786629590386,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.8, k=2",3.655832700123198,3.6558327001221818,-1.0160761121369433e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.8, k=2",4.170524625794879,4.1705246257958954,1.0160761121369433e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.8, k=2",7.116583329969905,7.116583329969905,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.8, k=4",6.363686312679535,6.363686312679535,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.8, k=4",6.094529221832972,6.09452922183191,-1.0622613899613498e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.8, k=4",6.632843403526098,6.63284340352716,1.0622613899613498e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.8, k=4",11.065273676766253,11.065273676766253,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.8, k=8",10.716142851171991,10.716142851171991,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.8, k=8",10.286784306365151,10.286784306363456,-1.694644424787839e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.8, k=8",11.145501395978831,11.145501395980526,1.694644424787839e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.8, k=8",11.680934958074953,11.680934958074953,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C001,value,"rho=0.8, k=16",14.139640720674473,14.139640720674473,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_low,"rho=0.8, k=16",13.814086917524317,13.814086917523031,-1.2860823517257813e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,ci_high,"rho=0.8, k=16",14.465194523824628,14.465194523825915,1.2860823517257813e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C001,effect_size,"rho=0.8, k=16",20.327071884332735,20.327071884332735,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C002,normal_success,seed=1001;gate=a;series=calib,5043,5043,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1001;gate=a;series=calib,182,182,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1001;gate=a;series=eval,5112,5112,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1001;gate=a;series=eval,211,211,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1001;gate=b;series=calib,8773,8773,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1001;gate=b;series=calib,182,182,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1001;gate=b;series=eval,8826,8826,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1001;gate=b;series=eval,211,211,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1002;gate=a;series=calib,5598,5598,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1002;gate=a;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1002;gate=a;series=eval,5565,5565,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1002;gate=a;series=eval,187,187,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1002;gate=b;series=calib,8904,8904,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1002;gate=b;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1002;gate=b;series=eval,8981,8981,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1002;gate=b;series=eval,187,187,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1003;gate=a;series=calib,5525,5525,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1003;gate=a;series=calib,194,194,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1003;gate=a;series=eval,5479,5479,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1003;gate=a;series=eval,198,198,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1003;gate=b;series=calib,8881,8881,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1003;gate=b;series=calib,194,194,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1003;gate=b;series=eval,8967,8967,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1003;gate=b;series=eval,198,198,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1004;gate=a;series=calib,5081,5081,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1004;gate=a;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1004;gate=a;series=eval,5047,5047,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1004;gate=a;series=eval,173,173,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1004;gate=b;series=calib,8784,8784,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1004;gate=b;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1004;gate=b;series=eval,8743,8743,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1004;gate=b;series=eval,173,173,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1005;gate=a;series=calib,5481,5481,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1005;gate=a;series=calib,183,183,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1005;gate=a;series=eval,5454,5454,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1005;gate=a;series=eval,193,193,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1005;gate=b;series=calib,8905,8905,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1005;gate=b;series=calib,183,183,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1005;gate=b;series=eval,8911,8911,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1005;gate=b;series=eval,193,193,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1006;gate=a;series=calib,5888,5888,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1006;gate=a;series=calib,197,197,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1006;gate=a;series=eval,5825,5825,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1006;gate=a;series=eval,247,247,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1006;gate=b;series=calib,9059,9059,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1006;gate=b;series=calib,197,197,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1006;gate=b;series=eval,9012,9012,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1006;gate=b;series=eval,247,247,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1007;gate=a;series=calib,5549,5549,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1007;gate=a;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1007;gate=a;series=eval,5553,5553,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1007;gate=a;series=eval,156,156,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1007;gate=b;series=calib,8920,8920,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1007;gate=b;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1007;gate=b;series=eval,8918,8918,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1007;gate=b;series=eval,156,156,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1008;gate=a;series=calib,5502,5502,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1008;gate=a;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1008;gate=a;series=eval,5520,5520,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1008;gate=a;series=eval,183,183,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1008;gate=b;series=calib,8983,8983,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1008;gate=b;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1008;gate=b;series=eval,8905,8905,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1008;gate=b;series=eval,183,183,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1009;gate=a;series=calib,5589,5589,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1009;gate=a;series=calib,199,199,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1009;gate=a;series=eval,5478,5478,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1009;gate=a;series=eval,193,193,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1009;gate=b;series=calib,8970,8970,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1009;gate=b;series=calib,199,199,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1009;gate=b;series=eval,8909,8909,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1009;gate=b;series=eval,193,193,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1010;gate=a;series=calib,5874,5874,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1010;gate=a;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1010;gate=a;series=eval,5884,5884,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1010;gate=a;series=eval,222,222,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1010;gate=b;series=calib,9079,9079,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1010;gate=b;series=calib,196,196,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1010;gate=b;series=eval,9039,9039,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1010;gate=b;series=eval,222,222,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1011;gate=a;series=calib,5554,5554,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1011;gate=a;series=calib,188,188,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1011;gate=a;series=eval,5481,5481,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1011;gate=a;series=eval,192,192,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1011;gate=b;series=calib,8955,8955,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1011;gate=b;series=calib,188,188,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1011;gate=b;series=eval,8890,8890,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1011;gate=b;series=eval,192,192,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1012;gate=a;series=calib,5042,5042,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1012;gate=a;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1012;gate=a;series=eval,5134,5134,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1012;gate=a;series=eval,166,166,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1012;gate=b;series=calib,8732,8732,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1012;gate=b;series=calib,178,178,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1012;gate=b;series=eval,8756,8756,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1012;gate=b;series=eval,166,166,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1013;gate=a;series=calib,5112,5112,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1013;gate=a;series=calib,176,176,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1013;gate=a;series=eval,5136,5136,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1013;gate=a;series=eval,171,171,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1013;gate=b;series=calib,8749,8749,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1013;gate=b;series=calib,176,176,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1013;gate=b;series=eval,8743,8743,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1013;gate=b;series=eval,171,171,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1014;gate=a;series=calib,5161,5161,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1014;gate=a;series=calib,174,174,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1014;gate=a;series=eval,5057,5057,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1014;gate=a;series=eval,168,168,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1014;gate=b;series=calib,8765,8765,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1014;gate=b;series=calib,174,174,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1014;gate=b;series=eval,8849,8849,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1014;gate=b;series=eval,168,168,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1015;gate=a;series=calib,5500,5500,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1015;gate=a;series=calib,195,195,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1015;gate=a;series=eval,5545,5545,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1015;gate=a;series=eval,205,205,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1015;gate=b;series=calib,8897,8897,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1015;gate=b;series=calib,195,195,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1015;gate=b;series=eval,8912,8912,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1015;gate=b;series=eval,205,205,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1016;gate=a;series=calib,5120,5120,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1016;gate=a;series=calib,173,173,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1016;gate=a;series=eval,5135,5135,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1016;gate=a;series=eval,179,179,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1016;gate=b;series=calib,8818,8818,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1016;gate=b;series=calib,173,173,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1016;gate=b;series=eval,8767,8767,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1016;gate=b;series=eval,179,179,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1017;gate=a;series=calib,5399,5399,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1017;gate=a;series=calib,172,172,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1017;gate=a;series=eval,5501,5501,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1017;gate=a;series=eval,172,172,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1017;gate=b;series=calib,8886,8886,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1017;gate=b;series=calib,172,172,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1017;gate=b;series=eval,8901,8901,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1017;gate=b;series=eval,172,172,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1018;gate=a;series=calib,5072,5072,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1018;gate=a;series=calib,192,192,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1018;gate=a;series=eval,5143,5143,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1018;gate=a;series=eval,149,149,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1018;gate=b;series=calib,8817,8817,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1018;gate=b;series=calib,192,192,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1018;gate=b;series=eval,8802,8802,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1018;gate=b;series=eval,149,149,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1019;gate=a;series=calib,5554,5554,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1019;gate=a;series=calib,197,197,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1019;gate=a;series=eval,5598,5598,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1019;gate=a;series=eval,198,198,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1019;gate=b;series=calib,8867,8867,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1019;gate=b;series=calib,197,197,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1019;gate=b;series=eval,8948,8948,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1019;gate=b;series=eval,198,198,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1020;gate=a;series=calib,5136,5136,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1020;gate=a;series=calib,179,179,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1020;gate=a;series=eval,5124,5124,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1020;gate=a;series=eval,175,175,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1020;gate=b;series=calib,8809,8809,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1020;gate=b;series=calib,179,179,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,normal_success,seed=1020;gate=b;series=eval,8805,8805,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,attack_success,seed=1020;gate=b;series=eval,175,175,0,0,exact integer,10000,count,3,E003;E002;E009,match
+C002,value,grid_k8_rho0.2_q1.0,34.9065,34.9065,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,3,E003;E004;E009,match
+C002,ci_low,grid_k8_rho0.2_q1.0,34.081601295646,34.08160129564275,-3.254285729781259e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,3,E003;E004;E009,match
+C002,ci_high,grid_k8_rho0.2_q1.0,35.731398704354,35.731398704357254,3.254285729781259e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,3,E003;E004;E009,match
+C002,effect_size,grid_k8_rho0.2_q1.0,19.80454665694478,19.80454665694478,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,3,E003;E004;E009,match
+C002,normal_success_pct,a,,53.8855,,1e-08,absolute numeric integration/roundoff,200000,percentage points,3,E003;E004;E009,audit derived
+C002,attack_success_pct,a,,1.8690000000000002,,1e-08,absolute numeric integration/roundoff,200000,percentage points,3,E002;E004;E009,audit derived
+C002,normal_success_pct,b,,88.792,,1e-08,absolute numeric integration/roundoff,200000,percentage points,3,E003;E004;E009,audit derived
+C002,attack_success_pct,b,,1.8690000000000002,,1e-08,absolute numeric integration/roundoff,200000,percentage points,3,E002;E004;E009,audit derived
+C003,p_value,independent groups n=12,0.08937945887737245,0.08937945887737246,1.3877787807814457e-17,1e-08,absolute numeric integration/roundoff,100000,probability,2,E002;E004;E009,match
+C003,value,independent groups n=12,0.43023,0.43023,0.0,1e-08,absolute numeric integration/roundoff,100000,probability,2,E002;E004;E009,match
+C003,ci_low,independent groups n=12,0.42715840444879527,0.4271584044451888,-3.6064484731923585e-12,1e-08,absolute numeric integration/roundoff,100000,probability,2,E002;E004;E009,match
+C003,ci_high,independent groups n=12,0.4333056429376638,0.43330564293766294,-8.881784197001252e-16,1e-08,absolute numeric integration/roundoff,100000,probability,2,E002;E004;E009,match
+C003,exact_power,independent groups n=12,,0.4311403931758741,,1e-08,absolute numeric integration/roundoff,169,probability,2,E002;E004;E009,audit derived
+C004,value,grid_k8_rho0.2_q0.5,4.783000000000001,4.783000000000001,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C004,ci_low,grid_k8_rho0.2_q0.5,4.013957217535377,4.01395721753234,-3.036682016954728e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C004,ci_high,grid_k8_rho0.2_q0.5,5.552042782464626,5.552042782467662,3.036682016954728e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C004,effect_size,grid_k8_rho0.2_q0.5,2.9107781217627644,2.9107781217627644,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C005,value,sens_delta=2.0_k8_rho0.2,54.404999999999994,54.404999999999994,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_low,sens_delta=2.0_k8_rho0.2,53.963832640569706,53.963832640567965,-1.7408297026122455e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_high,sens_delta=2.0_k8_rho0.2,54.84616735943028,54.84616735943202,1.7408297026122455e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,effect_size,sens_delta=2.0_k8_rho0.2,57.715792514786486,57.715792514786486,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C005,value,sens_delta=3.0_k8_rho0.2,25.1955,25.1955,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_low,sens_delta=3.0_k8_rho0.2,24.534442501291924,24.534442501289313,-2.611244553918368e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_high,sens_delta=3.0_k8_rho0.2,25.856557498708074,25.856557498710686,2.611244553918368e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,effect_size,sens_delta=3.0_k8_rho0.2,17.837868869124748,17.837868869124748,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match
+C005,value,sens_delta=3.5_k8_rho0.2,7.767499999999998,7.767499999999998,0.0,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_low,sens_delta=3.5_k8_rho0.2,7.469077913482066,7.469077913480889,-1.177724584522366e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,ci_high,sens_delta=3.5_k8_rho0.2,8.06592208651793,8.065922086519109,1.1795009413617663e-12,1e-08,absolute numeric integration/roundoff,20,percentage points,2,E002;E004;E009,match
+C005,effect_size,sens_delta=3.5_k8_rho0.2,12.181745474237387,12.181745474237387,0.0,1e-08,absolute numeric integration/roundoff,20,dimensionless,2,E002;E004;E009,match

@@ -1,0 +1,21 @@
+{
+  "artificial_boundary_tests": "passed",
+  "groups": 462,
+  "raw_rows": 9241,
+  "H1": "supported",
+  "H2": "supported",
+  "normal_pair_cross_split_overlap": 0,
+  "mal_score_cross_split_overlap": 0,
+  "primary_task_counts_checked": 80,
+  "calibration_seeds_checked": 20,
+  "H3": "supported",
+  "H3_rejections": 43023,
+  "mismatch_count": 0,
+  "metrics": 843,
+  "environment": {
+    "python": "3.13.2 (main, Jun 15 2026, 14:24:01) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O"
+  }
+}

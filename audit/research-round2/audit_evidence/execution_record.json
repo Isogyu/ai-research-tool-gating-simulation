@@ -1,0 +1,33 @@
+{
+  "completed_utc": "2026-11-23T14:39:40.103298+00:00",
+  "cwd": "audit (user designated)",
+  "inputs": "input_manifest.json",
+  "environment": "recalculation_summary.json#/environment",
+  "commands": [
+    {
+      "command": "python3 independent_checks/recalculate.py",
+      "exit_code": 0,
+      "stdout_stderr": "recalculation.log"
+    },
+    {
+      "command": "python3 independent_checks/check_approval.py",
+      "exit_code": 0,
+      "stdout_stderr": "approval.log"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider independent_checks/isolated_target/tests -k 'not pilot_end_to_end'",
+      "exit_code": 0,
+      "stdout_stderr": "pytest.log"
+    },
+    {
+      "command": "python3 independent_checks/finish_audit.py",
+      "exit_code": 0,
+      "outputs": "claims.csv/evidence.csv/issues.csv/condition_means.json"
+    }
+  ],
+  "seeds": "saved main 1001..1020; H3 stored 31415926",
+  "additional_paid_api_calls": 0,
+  "external_experiment_jobs": 0,
+  "source_access": "source_review.md; web open DOI failed, publisher open/find succeeded, screenshot failed",
+  "preservation": "preservation.json"
+}

@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-23T14:50:02.931969+00:00",
+  "python": "3.13.2 (main, Jun 15 2026, 14:24:01) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+  "commit": "f03aa3ce5e040cc3abd9b8c766f38fd2f6a2429e"
+}

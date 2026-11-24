@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-11-23T17:16:01.811867+00:00",
+  "cwd": ".",
+  "python": "../venv/bin/python",
+  "input_hashes": "before.json",
+  "environment": "environment.json",
+  "start_times": "not separately recorded; completion times are log file mtimes",
+  "records": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ../venv/bin/python -m pytest audit_evidence/test_copy/tests -q -p no:cacheprovider --basetemp=audit_evidence/pytest_tmp",
+      "exit_code": 0,
+      "stdout_stderr": "audit_evidence/pytest.log",
+      "result": "21 passed, 2 config warnings",
+      "completed_utc_from_log_mtime": "2026-11-23T17:13:02.598832+00:00"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ../venv/bin/python independent_checks/recalculate.py",
+      "exit_code": 0,
+      "stdout_stderr": "audit_evidence/recalculation.log",
+      "result": "11107 comparisons; 0 mismatches",
+      "completed_utc_from_log_mtime": "2026-11-23T17:14:52.165446+00:00"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ../venv/bin/python independent_checks/integrity.py",
+      "exit_code": 0,
+      "stdout_stderr": "audit_evidence/integrity.log",
+      "completed_utc_from_log_mtime": "2026-11-23T17:15:40.946943+00:00"
+    }
+  ]
+}

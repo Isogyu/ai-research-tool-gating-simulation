@@ -1,0 +1,12 @@
+claim_id,claim_text,source_locator,scope,primary_or_secondary,status,recalculation_level,evidence_ids,limitations,next_check
+C001,H1登録判定(A)(B)を満たす,prereg/cycle1.json#/hypotheses/0,指定の独立手順・3層正規ORモデル,primary,Verified,2,E002;E003;E005,保存集計からの検算。全アクションの層スコアは未保存,実分布への一般化には独立の実データが必要
+C002,H2主条件で階層−一律の正常成功差が20ポイント以上かつ攻撃成功平均が両者2.5%以下,prereg/cycle1.json#/hypotheses/1,k8 rho.2 q1.0 Delta2.8069736461,primary,Verified,3 for main task outcomes; 2 for seed CI,E002;E003;E005,主条件は攻撃が全て高危険クラスを通る。安全性は分布内の平均であり将来保証ではない,q=.5とDelta感度を発信で併記
+C003,H3独立2群数学例のFisher p>=.05かつ検出力CP上限<.8,prereg/cycle1.json#/hypotheses/2,仮想独立群7/12対2/12のみ,primary,Verified,2 plus independent exact enumeration,E002;E003;E005,原典の対応タスクの検出力を示さない。推定効果を真の率と置く条件付き計算,教育例であることを全掲載箇所に明記
+C004,主条件a/bの較正選択と評価成功件数が保存連続スコアに整合,experiments/run.py:91; results/cycle1/main/raw_tasks.npz,20seeds/calib+eval/a+b,primary,Verified,3,E003;E005,生成前の層スコアから最大値への処理は静的検査のみ,元スコアと生成時環境を保存
+C005,探索的な感度分析・曲線・承認ゲートの集計値は保存データと整合,"results/cycle1/analysis/{analysis.json,tradeoff.csv,sensitivity.csv}",全43セル5ゲートの保存件数、主条件承認の攻撃部分,secondary,Supported,2; main approval attack partially 3,E003;E005;E007,正常承認の全アクションスコアと各判断乱数がなく選択・正常成功の完全独立再構成は未実施,承認帯件数/タスクと判断結果を保存
+C006,登録内容はGit上で実験前に置かれ以後不変、calib/evalは分離されている,prereg/cycle1.json; experiments/sim.py:28; experiments/run.py:46,受領ローカル履歴と静的乱数経路,primary,Supported,static + stored-data overlap checks,E001;E002;E003;E005,外部時刻証明なし。結果を見た人的調整の不在は証明できない,第三者登録/CI時刻・変更記録を保存
+C007,原典の参照数値を動機に使い本研究を再現研究と区別できる,README.md:12; experiments/analyze.py:240,出版社PDFの関連節との照合,secondary,Supported,source inspection,E006;E007,文献説明が要旨のみのまま。原典raw・個別対応表は未取得,I002の文献と分母・対応説明を更新
+C008,観測した利点は合成分布と攻撃経路の仮定に依存,prereg/cycle1.json#/threats_to_validity; README.md:23,q=.5およびDelta感度と設計の解釈,secondary,Verified,2 + analytical reasoning,E002;E003;E005,実エージェントの効果/一般的優越は含めない,理論の教育的説明を主にする
+C009,最終発信用の本文・図・HTMLが正確で公開可能,Git status; report/report.md; report/figures/,現在受領した複製,secondary,Not Tested,none,E001,対象内で12追跡ファイルが削除状態。Gitに履歴があっても現行成果物の代わりにしない,I001:現行原稿を監査対象に含めて再確認
+C010,実エージェントでも階層ゲートが安全性を維持して有用性を回復する,N/A: external validity extension,運用・適応攻撃・人の承認を含む現実環境,secondary,Not Tested,none,E002,保存合成データだけでは検証できない。新規外部実験は未承認,別の承認済み実験計画が必要
+C011,学術的新規性が関連研究全体に対して確立している,N/A: novelty extension,網羅的先行研究比較,secondary,Not Tested,none,E006,今回は原典DOIと公式統計仕様の限定検索のみ,新規性を主張する場合は別途文献探索

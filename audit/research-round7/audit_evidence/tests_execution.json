@@ -1,0 +1,21 @@
+{
+  "start_utc": "2026-11-24T12:51:35.747194+00:00",
+  "end_utc": "2026-11-24T12:51:41.793877+00:00",
+  "command": [
+    "<研究の作業領域>/audits/research-round7/venv/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "<監査の作業場所>/independent_checks/test_tmp"
+  ],
+  "cwd": "independent_checks/test_copy",
+  "exit_code": 0,
+  "python": "3.13.2",
+  "numpy": "2.5.1",
+  "pytest": "9.2.0",
+  "scope": "existing tests including local pilot end-to-end on isolated copy"
+}

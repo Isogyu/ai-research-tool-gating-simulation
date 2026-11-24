@@ -1,0 +1,18 @@
+{
+  "題名": "AgentShield Hybrid Runtime Firewall Architecture for Secure Tool Governance in Agentic Large Language Model Systems",
+  "arxiv_id": null,
+  "doi": "10.22266/ijies2026.1231.11",
+  "url": "https://doi.org/10.22266/ijies2026.1231.11",
+  "公開日": "2026-12-31（情報源に登録された日付。未来の日付なので、論文集や号の刊行予定日とみられる。実際の公開日は本文で確かめること）",
+  "本文の入手状況": "fulltext_read",
+  "取得記録": [
+    {
+      "source": "openalex",
+      "source_id": "W7235568065",
+      "url": "https://doi.org/10.22266/ijies2026.1231.11",
+      "retrieved_at": "2026-11-23 22:10:55.289611+00:00"
+    }
+  ],
+  "注": "このシステムが論文 API（arXiv / OpenAlex / Semantic Scholar）から取得した書誌情報。本文は取得していない",
+  "要旨": "（公開候補には含めていない。原論文の要旨は取得元で読める）"
+}

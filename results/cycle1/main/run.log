@@ -1,0 +1,6 @@
+exit=0 duration=191.9s sandbox=docker
+--- stdout ---
+done: stage=main rows=9241 elapsed=190.76s delta=2.8070
+
+--- stderr ---
+

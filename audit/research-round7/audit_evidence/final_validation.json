@@ -1,0 +1,9 @@
+{
+  "claims": 5,
+  "evidence": 12,
+  "issues": 2,
+  "metric_rows": 253,
+  "status_values": "valid",
+  "evidence_references_and_hashes": "valid",
+  "preservation": "unchanged"
+}

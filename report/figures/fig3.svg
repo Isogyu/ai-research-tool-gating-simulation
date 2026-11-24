@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-label="正常タスク成功率の差 階層−一律（ポイント）: 条件ごとの推定値と95%区間">
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.sub{fill:#52514e}.mark{fill:#2a78d6;stroke:#fcfcfb}.ci{stroke:#2a78d6}
+.grid{stroke:#52514e;stroke-opacity:.18}.zero{stroke:#52514e;stroke-opacity:.6}
+text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.sub{fill:#c3c2b7}
+.mark{fill:#3987e5;stroke:#1a1a19}.ci{stroke:#3987e5}.grid,.zero{stroke:#c3c2b7}}
+</style>
+<rect class="bg" width="720" height="626"/>
+<text class="ink" x="16" y="26" font-size="15" font-weight="600">正常タスク成功率の差 階層−一律（ポイント）</text>
+<line class="zero" x1="220.0" x2="220.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="220.0" y="606" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="336.7" x2="336.7" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="336.7" y="606" font-size="11" text-anchor="middle">20</text>
+<line class="grid" x1="453.3" x2="453.3" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="453.3" y="606" font-size="11" text-anchor="middle">40</text>
+<line class="grid" x1="570.0" x2="570.0" y1="44" y2="588" stroke-width="1"/>
+<text class="sub" x="570.0" y="606" font-size="11" text-anchor="middle">60</text>
+<g><title>k=8, rho=0.2, q_high=1.0, Δ=基準値: 34.91（95%区間 34.08 〜 35.73、n=20）</title><rect x="0" y="44.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="65.0" font-size="12" text-anchor="end">k=8, rho=0.2, q_high=1.0, Δ=…</text>
+<line class="ci" x1="418.8" x2="428.4" y1="61.0" y2="61.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="423.6" cy="61.0" r="5" stroke-width="2"/><text class="ink" x="582" y="65.0" font-size="12">34.91<tspan class="sub" font-size="11">  [34.1, 35.7]</tspan></text></g>
+<g><title>k=2, rho=0.0, q_high=1.0: 6.895（95%区間 6.696 〜 7.094、n=20）</title><rect x="0" y="78.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="99.0" font-size="12" text-anchor="end">k=2, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="259.1" x2="261.4" y1="95.0" y2="95.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="260.2" cy="95.0" r="5" stroke-width="2"/><text class="ink" x="582" y="99.0" font-size="12">6.895<tspan class="sub" font-size="11">  [6.7, 7.09]</tspan></text></g>
+<g><title>k=4, rho=0.0, q_high=1.0: 13.17（95%区間 12.76 〜 13.58、n=20）</title><rect x="0" y="112.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="133.0" font-size="12" text-anchor="end">k=4, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="294.4" x2="299.2" y1="129.0" y2="129.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="296.8" cy="129.0" r="5" stroke-width="2"/><text class="ink" x="582" y="133.0" font-size="12">13.17<tspan class="sub" font-size="11">  [12.8, 13.6]</tspan></text></g>
+<g><title>k=8, rho=0.0, q_high=1.0: 23.66（95%区間 23.03 〜 24.29、n=20）</title><rect x="0" y="146.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="167.0" font-size="12" text-anchor="end">k=8, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="354.3" x2="361.7" y1="163.0" y2="163.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="358.0" cy="163.0" r="5" stroke-width="2"/><text class="ink" x="582" y="167.0" font-size="12">23.66<tspan class="sub" font-size="11">  [23, 24.3]</tspan></text></g>
+<g><title>k=16, rho=0.0, q_high=1.0: 38.45（95%区間 37.67 〜 39.22、n=20）</title><rect x="0" y="180.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="201.0" font-size="12" text-anchor="end">k=16, rho=0.0, q_high=1.0</text>
+<line class="ci" x1="439.7" x2="448.8" y1="197.0" y2="197.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="444.3" cy="197.0" r="5" stroke-width="2"/><text class="ink" x="582" y="201.0" font-size="12">38.45<tspan class="sub" font-size="11">  [37.7, 39.2]</tspan></text></g>
+<g><title>k=2, rho=0.2, q_high=1.0: 11.15（95%区間 10.96 〜 11.34、n=20）</title><rect x="0" y="214.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="235.0" font-size="12" text-anchor="end">k=2, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="283.9" x2="286.1" y1="231.0" y2="231.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="285.0" cy="231.0" r="5" stroke-width="2"/><text class="ink" x="582" y="235.0" font-size="12">11.15<tspan class="sub" font-size="11">  [11, 11.3]</tspan></text></g>
+<g><title>k=4, rho=0.2, q_high=1.0: 20.36（95%区間 19.96 〜 20.77、n=20）</title><rect x="0" y="248.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="269.0" font-size="12" text-anchor="end">k=4, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="336.4" x2="341.1" y1="265.0" y2="265.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="338.8" cy="265.0" r="5" stroke-width="2"/><text class="ink" x="582" y="269.0" font-size="12">20.36<tspan class="sub" font-size="11">  [20, 20.8]</tspan></text></g>
+<g><title>k=16, rho=0.2, q_high=1.0: 49.32（95%区間 48.88 〜 49.76、n=20）</title><rect x="0" y="282.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="303.0" font-size="12" text-anchor="end">k=16, rho=0.2, q_high=1.0</text>
+<line class="ci" x1="505.1" x2="510.3" y1="299.0" y2="299.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="507.7" cy="299.0" r="5" stroke-width="2"/><text class="ink" x="582" y="303.0" font-size="12">49.32<tspan class="sub" font-size="11">  [48.9, 49.8]</tspan></text></g>
+<g><title>k=2, rho=0.5, q_high=1.0: 19.37（95%区間 18.96 〜 19.78、n=20）</title><rect x="0" y="316.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="337.0" font-size="12" text-anchor="end">k=2, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="330.6" x2="335.4" y1="333.0" y2="333.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="333.0" cy="333.0" r="5" stroke-width="2"/><text class="ink" x="582" y="337.0" font-size="12">19.37<tspan class="sub" font-size="11">  [19, 19.8]</tspan></text></g>
+<g><title>k=4, rho=0.5, q_high=1.0: 33.45（95%区間 32.77 〜 34.13、n=20）</title><rect x="0" y="350.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="371.0" font-size="12" text-anchor="end">k=4, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="411.2" x2="419.1" y1="367.0" y2="367.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="415.1" cy="367.0" r="5" stroke-width="2"/><text class="ink" x="582" y="371.0" font-size="12">33.45<tspan class="sub" font-size="11">  [32.8, 34.1]</tspan></text></g>
+<g><title>k=8, rho=0.5, q_high=1.0: 48.55（95%区間 48.03 〜 49.07、n=20）</title><rect x="0" y="384.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="405.0" font-size="12" text-anchor="end">k=8, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="500.2" x2="506.3" y1="401.0" y2="401.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="503.2" cy="401.0" r="5" stroke-width="2"/><text class="ink" x="582" y="405.0" font-size="12">48.55<tspan class="sub" font-size="11">  [48, 49.1]</tspan></text></g>
+<g><title>k=16, rho=0.5, q_high=1.0: 54.93（95%区間 54.73 〜 55.14、n=20）</title><rect x="0" y="418.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="439.0" font-size="12" text-anchor="end">k=16, rho=0.5, q_high=1.0</text>
+<line class="ci" x1="539.2" x2="541.6" y1="435.0" y2="435.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="540.4" cy="435.0" r="5" stroke-width="2"/><text class="ink" x="582" y="439.0" font-size="12">54.93<tspan class="sub" font-size="11">  [54.7, 55.1]</tspan></text></g>
+<g><title>k=2, rho=0.8, q_high=1.0: 27.69（95%区間 27.06 〜 28.31、n=20）</title><rect x="0" y="452.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="473.0" font-size="12" text-anchor="end">k=2, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="377.9" x2="385.1" y1="469.0" y2="469.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="381.5" cy="469.0" r="5" stroke-width="2"/><text class="ink" x="582" y="473.0" font-size="12">27.69<tspan class="sub" font-size="11">  [27.1, 28.3]</tspan></text></g>
+<g><title>k=4, rho=0.8, q_high=1.0: 43.13（95%区間 42.4 〜 43.85、n=20）</title><rect x="0" y="486.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="507.0" font-size="12" text-anchor="end">k=4, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="467.3" x2="475.8" y1="503.0" y2="503.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="471.6" cy="503.0" r="5" stroke-width="2"/><text class="ink" x="582" y="507.0" font-size="12">43.13<tspan class="sub" font-size="11">  [42.4, 43.9]</tspan></text></g>
+<g><title>k=8, rho=0.8, q_high=1.0: 54.8（95%区間 54.42 〜 55.19、n=20）</title><rect x="0" y="520.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="541.0" font-size="12" text-anchor="end">k=8, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="537.4" x2="541.9" y1="537.0" y2="537.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="539.7" cy="537.0" r="5" stroke-width="2"/><text class="ink" x="582" y="541.0" font-size="12">54.8<tspan class="sub" font-size="11">  [54.4, 55.2]</tspan></text></g>
+<g><title>k=16, rho=0.8, q_high=1.0: 50.04（95%区間 49.53 〜 50.56、n=20）</title><rect x="0" y="554.0" width="720" height="34" fill="transparent"/><text class="ink" x="208" y="575.0" font-size="12" text-anchor="end">k=16, rho=0.8, q_high=1.0</text>
+<line class="ci" x1="508.9" x2="514.9" y1="571.0" y2="571.0" stroke-width="2" stroke-linecap="round"/>
+<circle class="mark" cx="511.9" cy="571.0" r="5" stroke-width="2"/><text class="ink" x="582" y="575.0" font-size="12">50.04<tspan class="sub" font-size="11">  [49.5, 50.6]</tspan></text></g>
+<text class="sub" x="220" y="620" font-size="11">点は推定値、線は95%区間</text></svg>

@@ -1,0 +1,497 @@
+{
+  "kind": "publication_quality",
+  "status": "completed",
+  "auditor": "codex:default",
+  "skill": "repo-publication-audit@9f68540f8367",
+  "research_verdict": "",
+  "publication_verdict": "B",
+  "score": 91.0,
+  "claims": [],
+  "findings": [
+    {
+      "issue_id": "I001",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "skill",
+      "title": "README.md:37,52; docs/limitations.md:31–32; results/cycle1/main/run_meta.json: 旧実験・現成果物・監査環境が混同され、再現環境の追跡を妨げる。主要数値は変わらない。",
+      "detail": {
+        "location": "README.md:37,52; docs/limitations.md:31–32; results/cycle1/main/run_meta.json",
+        "evidence": "現mainメタはPython 3.12.16、NumPy 2.5.1、190.76秒。文書は現メタをNumPy 2.5.5と説明する。研究監査7回目のtests_execution.jsonにはpytest 9.2.0が記録されている。",
+        "impact": "旧実験・現成果物・監査環境が混同され、再現環境の追跡を妨げる。主要数値は変わらない。",
+        "proposed_fix": "現成果物の環境、過去版、再現確認環境を区別し、pytest記録と所要時間を更新する。過去のメタは推測で変更しない。",
+        "certainty": "確認済み",
+        "blocks_publication": false,
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "I002",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "skill",
+      "title": "README.md:34,70; docs/references.md:7; docs/limitations.md:35; report/report.md:第2・9節; report/talk_script.md: 現在の出典確認範囲と監査結果を読者が判断しにくい。H3の仮想",
+      "detail": {
+        "location": "README.md:34,70; docs/references.md:7; docs/limitations.md:35; report/report.md:第2・9節; report/talk_script.md",
+        "evidence": "本文確認後の対応比較・分母の注記と「要旨のみ」が混在する。監査2回という説明に対して、auditには研究監査7回目までの記録がある。",
+        "impact": "現在の出典確認範囲と監査結果を読者が判断しにくい。H3の仮想例としての限定と主要数値自体は維持されている。",
+        "proposed_fix": "初期時点の確認範囲と後続監査による本文確認を分け、版・節・記録への参照を付ける。監査回数は対象版と範囲を明示して更新する。",
+        "certainty": "確認済み",
+        "blocks_publication": false,
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "I003",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "skill",
+      "title": "README.md:59; tools/render_report_assets.py: 数値分析から発信物までの更新工程を再現しにくく、古い説明が残る原因になる。",
+      "detail": {
+        "location": "README.md:59; tools/render_report_assets.py",
+        "evidence": "表・図の生成スクリプトが存在するがREADMEに実行方法がない。同スクリプトはreport.md本文とreport.htmlを更新しない。",
+        "impact": "数値分析から発信物までの更新工程を再現しにくく、古い説明が残る原因になる。",
+        "proposed_fix": "表・図生成コマンド、入力と期待出力、報告書への反映とHTML生成・照合手順を追記する。",
+        "certainty": "確認済み",
+        "blocks_publication": false,
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "I004",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "skill",
+      "title": "docs/third_party_licenses.md:4–6: データ由来と利用条件の説明が紛らわしい。第三者データの無断再配布は確認されない。",
+      "detail": {
+        "location": "docs/third_party_licenses.md:4–6",
+        "evidence": "存在しないtools/fetch_data.pyによる外部データ取得を説明するが、実装・登録・license_evidence.jsonでは合成データのみで外部データ一覧は空。",
+        "impact": "データ由来と利用条件の説明が紛らわしい。第三者データの無断再配布は確認されない。",
+        "proposed_fix": "外部データ取得についての定型文を除き、合成データと依存パッケージの扱いに合わせる。",
+        "certainty": "確認済み",
+        "blocks_publication": false,
+        "changes_research_content": false
+      }
+    },
+    {
+      "issue_id": "I005",
+      "severity": "Minor",
+      "certainty": "Confirmed",
+      "category": "skill",
+      "title": "report/report.md:第4–6節; docs/references.md:14–15; README.md: 区間の保証範囲と成果物の作成・検証主体を過大に受け取る余地がある。現在の登録判定を変更する問題ではない。",
+      "detail": {
+        "location": "report/report.md:第4–6節; docs/references.md:14–15; README.md",
+        "evidence": "H1は最大点のkを選んだ個別区間を使い、3仮説に補正しない登録設計。研究監査7回目は同時95%保証でないと明記する。統計手法は手法名のみで、AI支援・自動生成・独立監査の担当範囲の統一説明もない。",
+        "impact": "区間の保証範囲と成果物の作成・検証主体を過大に受け取る余地がある。現在の登録判定を変更する問題ではない。",
+        "proposed_fix": "選択後の区間と多重性の留保、統計手法の一次出典、AI支援と独立検証の範囲を発信用資料に明記する。",
+        "certainty": "確認済み",
+        "blocks_publication": false,
+        "changes_research_content": false
+      }
+    }
+  ],
+  "recomputed": [],
+  "checks": {
+    "formal_skill": true,
+    "claims_grounded": true,
+    "publication_hold": false,
+    "required_attested": true
+  },
+  "summary": "Skill の公開判定 B、確認済み 91/100、保留 1 点。主要数値・判定・履歴・公開前必須5項目を確認した。残る指摘は文書と説明のMinorのみ。最新脆弱性照合の保留1点はあるが、重大な安全・権利の不確実性を示す証拠はない。軽微な修正完了前の無条件公開は推奨しない。",
+  "report_dir": "<監査の作業場所>",
+  "execution_mode": "real",
+  "cost_usd": 0.0,
+  "detail": {
+    "skill_dir": "~/autonomous-ai-research/skills/repo-publication-audit",
+    "skill_files": [
+      "SKILL.md",
+      "references/rubric.md",
+      "references/security.md",
+      "references/report.md"
+    ],
+    "target_commit": "de4b75b8d6dd280c3c5dfbcd556b33cb72b05813",
+    "round": 5,
+    "execution_log": "execution_log.jsonl",
+    "prompt": "prompt.md",
+    "usage": {
+      "input_tokens": 1526438,
+      "cached_input_tokens": 1408640,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 17614,
+      "reasoning_output_tokens": 2039
+    },
+    "duration_s": 410.2,
+    "valid": true,
+    "problems": [],
+    "categories": [
+      {
+        "key": "research_validity",
+        "name": "研究・検証の妥当性",
+        "max": 25,
+        "score": 24,
+        "pending": 0,
+        "items": [
+          {
+            "key": "rv_purpose",
+            "label": "目的・仮説の明確さ",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "登録にH1〜H3の目的・条件・支持／不支持／保留規則が明記され、主要な問いと対応する。"
+          },
+          {
+            "key": "rv_design",
+            "label": "設計・公平な比較",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "共通生成系列で一律・階層を比較し、較正側で安全性制約を適用。有利な攻撃者仮定と感度分析も開示する。"
+          },
+          {
+            "key": "rv_leakage",
+            "label": "データ分割・漏洩防止",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "較正・評価・承認者のstreamと専用Δ seedを実装で確認。登録は履歴・タグ・メタのハッシュと一致する。履歴外の行為までは保証しない。"
+          },
+          {
+            "key": "rv_uncertainty",
+            "label": "指標・試行数・不確実性",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "20 seedの対応差t区間、H3のMonte Carlo／厳密計算を確認。最大k選択と複数仮説の区間解釈の留保が発信用資料で不足する。"
+          },
+          {
+            "key": "rv_conclusion",
+            "label": "結論と証拠・限界の整合",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "主要数値と判定が保存結果に一致し、探索的・不利な結果と合成モデルの限界を記載。H3を原論文の推論から区別している。"
+          }
+        ]
+      },
+      {
+        "key": "reproducibility",
+        "name": "再現性",
+        "max": 20,
+        "score": 18,
+        "pending": 0,
+        "items": [
+          {
+            "key": "rp_env",
+            "label": "環境と依存版",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "現メタ・固定NumPy版・既存実行記録はあるが、READMEとlimitationsが現環境を誤って説明する。ハッシュ付きlockもない。"
+          },
+          {
+            "key": "rp_data",
+            "label": "データ・取得条件・seed",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "合成生成条件、seed1001〜1020、較正専用seed、件数、元JSONLと主条件NPZが保存されている。"
+          },
+          {
+            "key": "rp_steps",
+            "label": "再実行手順・期待出力",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "予備・本実験・分析のコマンドと出力先は明記。表・図生成スクリプトの呼び出しとMD／HTMLへの反映手順が不足する。"
+          },
+          {
+            "key": "rp_logs",
+            "label": "元結果・ログ・再現検証",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "元結果・実行ログ・監査の再計算値・再現比較を保存。今回の元件数再集計も主要数値と一致した。"
+          }
+        ]
+      },
+      {
+        "key": "code_quality",
+        "name": "技術的正確性・コード品質",
+        "max": 15,
+        "score": 15,
+        "pending": 0,
+        "items": [
+          {
+            "key": "cq_correct",
+            "label": "正しい処理・境界条件",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "OR合成、閾値選択、攻撃成功定義、統計処理を静的確認。承認帯下端・等号・無限閾値の処理と回帰例がある。"
+          },
+          {
+            "key": "cq_structure",
+            "label": "構造・保守性・設定・例外処理",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "生成・実行・分析・統計・成果物生成を分離。重複seed、件数、出力パス、非有限値への検査が研究用途に対応する。"
+          },
+          {
+            "key": "cq_tests",
+            "label": "テストの妥当性・回帰防止",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "既知の正確検定値、解析的FPR、直接計算との一致、承認帯回帰、pilot件数を検査する内容を確認。既存21 passedは今回実行と区別する。"
+          }
+        ]
+      },
+      {
+        "key": "security",
+        "name": "セキュリティ・公開リスク",
+        "max": 15,
+        "score": 14,
+        "pending": 1,
+        "items": [
+          {
+            "key": "sc_secrets",
+            "label": "秘密・個人・機密情報の検査",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "現ファイルと取得済み全24コミットの固有blobを検査。認証情報の一致なし。パス・メール様一致はテスト例・配列演算等と確認した。"
+          },
+          {
+            "key": "sc_deps",
+            "label": "依存関係・CI・実行時リスク",
+            "max": 5,
+            "score": 4,
+            "pending": 1,
+            "reason": "NumPy版固定、実験コードの外部通信なし、静的HTMLを確認。CIはなく、最新脆弱性情報との照合は外部接続禁止のため未確認。"
+          },
+          {
+            "key": "sc_rights",
+            "label": "ライセンス・データ/コード権利・公開許諾の根拠",
+            "max": 5,
+            "score": 5,
+            "pending": 0,
+            "reason": "MITと依存ライセンス取得記録を確認。依存本体・原論文全文・長い要旨・第三者データを同梱せず、保存データは自前の合成数値である。"
+          }
+        ]
+      },
+      {
+        "key": "documentation",
+        "name": "README・ドキュメント",
+        "max": 10,
+        "score": 8,
+        "pending": 0,
+        "items": [
+          {
+            "key": "dc_what",
+            "label": "何を・なぜ・どう検証・何が分かったか",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "目的・比較・主結果・適用限界は明瞭。出典の確認範囲と監査回数に古い記述が残る。"
+          },
+          {
+            "key": "dc_how",
+            "label": "導入・再現手順・限界・期待出力",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "導入・再実行・出力・限界の説明あり。現環境と成果物更新手順、存在しないデータ取得スクリプトへの言及を修正する必要がある。"
+          }
+        ]
+      },
+      {
+        "key": "credibility",
+        "name": "学術的・技術的信頼性",
+        "max": 10,
+        "score": 7,
+        "pending": 0,
+        "items": [
+          {
+            "key": "cr_sources",
+            "label": "一次資料・引用・出典・帰属",
+            "max": 5,
+            "score": 3,
+            "pending": 0,
+            "reason": "DOI・保存書誌記録・本文確認の監査記録はある。要旨限定との記述が不統一で、統計手法の一次文献も未整備。"
+          },
+          {
+            "key": "cr_honesty",
+            "label": "新規性・一般化・比較・AI利用の説明の誠実さ",
+            "max": 5,
+            "score": 4,
+            "pending": 0,
+            "reason": "新規性・一般化・H3の解釈を慎重に限定する。自動生成やAI支援の範囲、独立監査との役割分担を発信用資料でまとめて説明していない。"
+          }
+        ]
+      },
+      {
+        "key": "outreach",
+        "name": "LinkedInでの発信価値",
+        "max": 5,
+        "score": 5,
+        "pending": 0,
+        "items": [
+          {
+            "key": "or_learning",
+            "label": "対象読者への学びと証拠に対応した表現",
+            "max": 3,
+            "score": 3,
+            "pending": 0,
+            "reason": "タスク単位評価、攻撃経路仮定、評価規模という技術者向けの学びを具体的な数値で説明できる。"
+          },
+          {
+            "key": "or_limits",
+            "label": "限界・公開可能性を踏まえた説明",
+            "max": 2,
+            "score": 2,
+            "pending": 0,
+            "reason": "合成・独立手順・qとΔ依存・H3仮想例・承認ゲート未解明を明示でき、重大な公開阻害は検出されなかった。"
+          }
+        ]
+      }
+    ],
+    "total_confirmed": 91,
+    "total_pending": 1,
+    "github_verdict": "B",
+    "verdict_reason": "主要数値・判定・履歴・公開前必須5項目を確認した。残る指摘は文書と説明のMinorのみ。最新脆弱性照合の保留1点はあるが、重大な安全・権利の不確実性を示す証拠はない。軽微な修正完了前の無条件公開は推奨しない。",
+    "publication_hold": false,
+    "linkedin_verdict": "修正・確認後に可",
+    "unchecked_scope": [
+      "外部接続禁止のため、最新の依存脆弱性情報、原論文の公開日・真正性・最新状況は独立照合していない。",
+      "取得済み参照の履歴を検査した。外部にのみ存在するブランチ・参照の有無は確認していない。",
+      "テスト・ビルド・依存導入・実験生成は今回実行していない。既存の実行証拠と読み取り再集計を使用した。",
+      "原論文本文は対象内に収録されていない。本文についての注記は保存された研究監査記録までの追跡に限る。",
+      "Git外の未保存試行、独立した事前登録時刻証明、全セルの生成過程と承認ゲート全経路の再実行は未確認。",
+      "MD・HTML・SVGの構造と数値を確認したが、ブラウザによる画面描画の目視確認は行っていない。"
+    ],
+    "linkedin_claims": [
+      {
+        "claim": "合成モデルでは、層間相関が高いほど層独立の幾何予測との差が広がった。",
+        "evidence": "元件数の再集計でρ=.8、k=16の差14.1396407ポイント、95%区間13.8140869〜14.4651945。報告書と一致。",
+        "caveats": "独立な手順・相関正規スコア・3層ORという仮定内。実エージェントの過剰ブロック原因を説明した結果ではない。軽微な文書修正後の発信候補。"
+      },
+      {
+        "claim": "主条件では階層ゲートの正常成功率が34.91ポイント高いが、攻撃経路の仮定を変えると利点が縮む。",
+        "evidence": "q_high=1で34.9065ポイント、95%区間34.0816013〜35.7313987、両方式の攻撃成功率1.869%。q_high=.5では4.783ポイント。",
+        "caveats": "主条件は攻撃が必ず高危険ツールを通る有利な仮定。q_high=.5は探索的分析で、実環境の改善量ではない。軽微な文書修正後の発信候補。"
+      },
+      {
+        "claim": "独立2群の小標本例では、大きな成功率差でもFisher検定の検出力は約.43になった。",
+        "evidence": "各群n=12、真の成功率7/12と2/12。保存度数表で.43023、独立な厳密数え上げで.4311403932。",
+        "caveats": "仮定した独立二項モデルの計算例。原論文の対応比較の有意性・検出力には適用できない。軽微な文書修正後の発信候補。"
+      }
+    ],
+    "claims_to_avoid": [
+      "実エージェントで正常成功率を34.91ポイント改善した。",
+      "階層ゲートや承認ゲートが一般に優れ、安全性を保証する。",
+      "原論文の過剰ブロックの原因を複利効果で解明した。",
+      "H3が原論文の有用性低下の有意性・検出力を確定した。",
+      "最大kの区間や3仮説全体に同時95%保証がある。",
+      "世界初、完全に安全、履歴を含め漏洩が存在しない。"
+    ],
+    "recommendations": [
+      "現行メタデータ・過去実験・再現監査の環境説明を分けて訂正する。",
+      "本文確認範囲と監査履歴をMD・HTML・README・発表原稿で統一する。",
+      "表・図・HTMLの更新手順と期待出力を記載し、更新後の整合を照合する。",
+      "ライセンス文書の外部データ取得に関する不要な定型文を修正する。",
+      "統計上の保証範囲、一次出典、AI支援・自動生成・独立監査の役割を明記する。",
+      "外部照合が許可される機会に公開依存パッケージの脆弱性情報を確認する。"
+    ],
+    "report": "skill_report.md",
+    "required_attestation": [
+      {
+        "item": "rq_secrets",
+        "status": "問題なし",
+        "evidence": "git rev-list --all／--objects --allとgit cat-file --batchで取得済み24コミット・315固有blobを調査。現ファイルも別途検索し、秘密鍵、主要プロバイダトークン、認証付きURL、秘密らしい代入を検査した。一致する認証情報なし。NPZ2 blobは数値型のみの11メンバーを確認した。検出不能な形式の不存在を保証するものではない。",
+        "issue_ids": []
+      },
+      {
+        "item": "rq_personal",
+        "status": "問題なし",
+        "evidence": "現ファイルと取得済み履歴のホームパス・メール様文字列を検索し、値を出力せず文脈を確認した。パス一致はテスト用の例と過去監査の検索式、メール様一致は配列の行列積表現だった。commitの識別情報はnoreply形式。実在の作業用パス・連絡先・顧客データは検出されなかった。",
+        "issue_ids": []
+      },
+      {
+        "item": "rq_third_party_content",
+        "status": "問題なし",
+        "evidence": "取得済み履歴の全blob種別と内容、docs/paper_review.md、references.md、source_evidence/paper_record.json、図生成・実験・監査コードを確認した。原論文の長い要旨はプレースホルダで、長い英語行はコード／差分だった。論文本文・第三者図表・依存パッケージ本体は同梱されず、図は保存分析から生成される。外部原文との新規照合は行っていない。",
+        "issue_ids": []
+      },
+      {
+        "item": "rq_license",
+        "status": "問題なし",
+        "evidence": "LICENSEはMIT。requirements.txt、docs/third_party_licenses.md、docs/license_evidence.jsonを照合し、NumPy 2.5.1の提供元URL・取得日時・SHA256・ライセンス式の記録を確認した。依存本体は再配布されておらず、対象内容とのライセンス不整合は確認されなかった。存在しない取得スクリプトへの定型文は権利違反とは別のMinor I004として記録した。",
+        "issue_ids": [
+          "I004"
+        ]
+      },
+      {
+        "item": "rq_data_rights",
+        "status": "問題なし",
+        "evidence": "prereg/cycle1.json、experiments/run.py・sim.py、mainメタ、JSONL、NPZの構造と履歴を確認した。データは固定seedの自前合成数値で、外部コーパス・実ログ・モデルを再配布していない。原論文から使うものは出典付き集計値で、license_evidence.jsonの外部データ一覧も空である。",
+        "issue_ids": []
+      }
+    ],
+    "session_id": "01a20e33-2cb5-7720-b1db-beed7774d681",
+    "required_checks": {
+      "commit": "de4b75b8d6dd280c3c5dfbcd556b33cb72b05813",
+      "items": [
+        {
+          "id": "secrets",
+          "label": "秘密情報（追跡ファイルと全履歴）",
+          "status": "ok",
+          "evidence": [
+            "検出なし"
+          ],
+          "method": "既知の形式のキー・トークン・秘密鍵と、秘密情報を入れる名前のファイルを、追跡ファイルと全履歴の差分から探す"
+        },
+        {
+          "id": "personal_info",
+          "label": "個人情報（作業用パス、メールアドレス）",
+          "status": "ok",
+          "evidence": [
+            "検出なし"
+          ],
+          "method": "追跡ファイルの作業用パスとメールアドレス、全コミットの作成者・コミッターのメールアドレスを調べる"
+        },
+        {
+          "id": "third_party_text",
+          "label": "第三者の文章の収録（原論文の要旨・本文との照合）",
+          "status": "ok",
+          "evidence": [
+            "一致なし（調べたファイル 315 件）"
+          ],
+          "method": "照合元 2 件（原論文の要旨、原論文の本文）と、追跡ファイル・全履歴のテキストを照合。空白を除いて連続 300 文字以上（照合元が短ければその8割以上）の一致を収録とみなす"
+        },
+        {
+          "id": "license",
+          "label": "ライセンス（リポジトリと外部データ）",
+          "status": "ok",
+          "evidence": [
+            "LICENSE は MIT",
+            "依存 numpy==2.5.1: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+          ],
+          "method": "LICENSE の有無と既知のライセンス文の照合、README の記載、外部データの取得記録のライセンス欄と提供元の表示の記録との照合"
+        },
+        {
+          "id": "third_party_data",
+          "label": "第三者のデータの再配布",
+          "status": "ok",
+          "evidence": [
+            "外部データを使っていない"
+          ],
+          "method": "data/external 以下が追跡されていないこと（現在と全履歴）、取得記録とファイルのハッシュの一致、取得し直すスクリプトの有無"
+        }
+      ],
+      "digest": "037fccaf1e8a2715",
+      "violations": [],
+      "unverified": []
+    },
+    "required_disagreements": []
+  }
+}
