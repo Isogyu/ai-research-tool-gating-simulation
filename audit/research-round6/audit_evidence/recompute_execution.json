@@ -1,10 +1,10 @@
 {
   "utc": "2026-11-23T17:32:11.379554+00:00",
   "command": [
-    "<監査の作業場所>/../venv/bin/python",
+    "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit/../venv/bin/python",
     "independent_checks/recompute.py"
   ],
-  "cwd": "<監査の作業場所>",
+  "cwd": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit",
   "python": "3.13.2 (main, Jun 15 2026, 14:24:01) [Clang 16.0.0 (clang-1600.0.26.6)]",
   "numpy": "2.5.1",
   "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O",

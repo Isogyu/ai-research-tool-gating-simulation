@@ -8554,7 +8554,7 @@
     "ledgers_well_formed": true
   },
   "summary": "数値対比833件は許容差内で一致し、主条件の改善差34.9065ポイントと閾値選択も再現した。検査範囲でリークは未発見。ただし発信用原稿・図の欠落が続き、I001（Major）は未解消。必須5成果物・独立計算コード・監査報告を保存し、対象ファイルの保全を確認した。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round4/audit",
   "execution_mode": "real",
   "cost_usd": 0.0
 }

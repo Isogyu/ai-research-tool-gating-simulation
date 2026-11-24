@@ -1,4 +1,4 @@
 Traceback (most recent call last):
-  File "<監査の作業場所>/independent_checks/recalculate.py", line 7, in <module>
+  File "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round1/audit/independent_checks/recalculate.py", line 7, in <module>
     import scipy
 ModuleNotFoundError: No module named 'scipy'

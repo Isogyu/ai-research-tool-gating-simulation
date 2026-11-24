@@ -1,0 +1,17 @@
+{
+  "note": "外部データと依存パッケージのライセンスについて、提供元の表示を取得した記録。データと依存パッケージそのものは、このリポジトリに含めていない。",
+  "repository_license": "MIT",
+  "data": [],
+  "dependencies": [
+    {
+      "name": "numpy",
+      "version": "2.5.1",
+      "record_url": "https://pypi.org/pypi/numpy/2.5.1/json",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "confirmed": true,
+      "retrieved_at": "2026-11-24T12:55:33+00:00",
+      "record_sha256": "f588d9e93af624da8e2959a8ef4b7f3590e389028e81d7c73396d85fcbed440d",
+      "from": "license_expression"
+    }
+  ]
+}

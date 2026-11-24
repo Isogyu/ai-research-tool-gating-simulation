@@ -123056,7 +123056,7 @@
     "ledgers_well_formed": true
   },
   "summary": "必須の5成果物と独立再計算コードを作成。主条件の改善幅34.9065ポイントを再現し、数値比較11429項目は一致した。承認帯の境界不具合と原典の分母・対応構造の解釈問題を確認。検査範囲でリークは見つからず、対象ファイルの保全も確認した。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round1/audit",
   "execution_mode": "real",
   "cost_usd": 0.0
 }

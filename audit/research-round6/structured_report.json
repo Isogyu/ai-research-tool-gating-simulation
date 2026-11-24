@@ -5555,7 +5555,7 @@
     "ledgers_well_formed": true
   },
   "summary": "指定成果物を作成。数値比較544行は許容差内で一致し、既存テスト21件も成功。H2の改善幅34.9065ポイントを確認した。原論文本文で判明した対応構造・分母をH3の解釈に反映する修正が必要。検査範囲内でリークは未発見。対象27ファイルとGit状態の保全比較は一致。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit",
   "execution_mode": "real",
   "cost_usd": 0.0,
   "detail": {}

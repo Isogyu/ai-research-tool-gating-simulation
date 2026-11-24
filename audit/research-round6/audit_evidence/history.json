@@ -3,7 +3,7 @@
     "command": [
       "git",
       "-C",
-      "<監査対象>",
+      "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/target",
       "log",
       "--reverse",
       "--format=%h %aI %cI %s"
@@ -15,7 +15,7 @@
     "command": [
       "git",
       "-C",
-      "<監査対象>",
+      "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/target",
       "diff",
       "e369c29",
       "HEAD",
@@ -29,7 +29,7 @@
     "command": [
       "git",
       "-C",
-      "<監査対象>",
+      "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/target",
       "diff",
       "75724dc",
       "2e22bba",

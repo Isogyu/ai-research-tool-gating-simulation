@@ -1,9 +1,9 @@
 {
   "command": [
-    "<監査の作業場所>/../venv/bin/python",
+    "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit/../venv/bin/python",
     "independent_checks/integrity.py"
   ],
-  "cwd": "<監査の作業場所>",
+  "cwd": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round6/audit",
   "utc": "2026-11-23T17:30:11.543218+00:00",
   "exit_code": 0
 }

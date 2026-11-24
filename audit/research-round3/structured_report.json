@@ -115174,7 +115174,7 @@
     "ledgers_well_formed": true
   },
   "summary": "必須成果物を現在の作業場所に保存した。11,500行の数値対比は許容差内で一致。主条件の改善は34.9065ポイントだった。対象95ファイルとGit状態は前後不変。リークを示す証拠は見つからなかったが、不存在の保証ではない。受領複製では最終原稿・図が削除状態のため、発信判定を保留した。詳細はexecutive_summary.mdとaudit_report.mdに記録した。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round3/audit",
   "execution_mode": "real",
   "cost_usd": 0.0
 }

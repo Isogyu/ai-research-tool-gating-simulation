@@ -111161,7 +111161,7 @@
     "ledgers_well_formed": true
   },
   "summary": "H1〜H3を独立再計算で確認。数値対比11,107件で不一致なし、既存テスト21件成功。原典の対応構造・分母について出典で確認できない断定をI501（Minor）として記録した。これを修正し、合成モデルの限界を明記すれば発信可能。指定成果物を保存し、対象27ファイルとGit状態の保全を確認した。リークは検査範囲内で未発見。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round5/audit",
   "execution_mode": "real",
   "cost_usd": 0.0,
   "detail": {}

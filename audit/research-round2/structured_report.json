@@ -13957,7 +13957,7 @@
     "ledgers_well_formed": true
   },
   "summary": "指定成果物を作成。主条件の改善幅34.9065ポイントを独立再計算で確認した。前回のI001・I002は解消。文書の更新漏れをI201（Minor）として記録した。対象24ファイルとGit状態は監査前後で不変。リークは検査範囲内で未発見であり、不存在の保証ではない。",
-  "report_dir": "<監査の作業場所>",
+  "report_dir": "~/autonomous-ai-research/workspaces/RP-20261123-7ee32c/audits/research-round2/audit",
   "execution_mode": "real",
   "cost_usd": 0.0
 }
